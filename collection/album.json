@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "id": "wacky-packs",
+  "repo": "https://github.com/griffinbeels/wacky_packs",
+  "owner": "Kim",
+  "aliases": ["kim", "kimmery"],
+  "question": "Are you Griffin's mom?",
+  "dedication": "For Kim, who started collecting at four.",
+  "cover": ["6148-1","6148-2","6171-4"],
+  "extras": ["6190","6191","6192"],
+  "auctionNotes": [
+    {"date":"2026-04-16","venue":"Heritage Auctions","usd":300,"note":"164 cards from Series 1–7. They had some wear.","url":"https://entertainment.ha.com/itm/memorabilia/trading-cards/1973-1974-topps-wacky-packages-series-1-7-assortment-164-cards/a/43232-74092.s"},
+    {"date":"2026-04-16","venue":"Heritage Auctions","usd":204,"note":"252 cards from Series 8–10. They also had some wear.","url":"https://entertainment.ha.com/itm/memorabilia/trading-cards/1974-topps-wacky-packages-series-8-10-assortment-252-cards/a/43232-74093.s"},
+    {"date":"2025-11-16","venue":"The Collector Connection","usd":249.10,"note":"300 different stickers from Series 2–15. The lot had no withdrawn titles or scarce backs.","url":"https://thecollectorconnection.com/bids/bidplace?itemid=89648"}
+  ],
+  "checklistSource": "https://wackypackages.org/checklists/",
+  "printingSource": "https://wackypackages.org/checklists/shortprints.html",
+  "stickersWithPuzzles": {
+    "ans2": {
+      "source": "https://www.nslists.com/wackyan2.htm",
+      "names": {"Green":"Buzzooka","Red":"Count Funkula","Blue":"Bling Dings"},
+      "boards": {
+        "Green": [8, 34, 23, 11, 52, 5, 50, 29, 13],
+        "Red": [43, 53, 7, 27, 16, 37, 1, 54, 42],
+        "Blue": [4, 46, 18, 10, 36, 49, 26, 14, 21]
+      }
+    }
+  }
+}

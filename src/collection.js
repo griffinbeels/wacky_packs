@@ -1,0 +1,166 @@
+import {quantity,boardStatus,filterCards,quoteFor,cents,posNames} from './model.js'
+import {escape as esc,thumb,link,plural,icon,dollars,action} from './ui.js'
+import {empty} from './album.js'
+import {date,evidence} from './evidence.js'
+
+export function picture(model,p,board,interactive=false){
+  return `<span class="mosaic ${board.wide?'landscape':''}">
+  ${board.cards.map(c=>{
+    const n=quantity(c,p)
+    const copy=c.copies[0]
+    const label=esc(c.name+', '+posNames[c.pos]+'. '+(n?plural(n,'copy','copies'):'Missing'))
+    const type=interactive?'button':'span'
+    return `<${type} ${interactive?`data-act="card" data-id="${c.id}" title="${label}" aria-label="${label}"`:''} class="tile ${n?'owned':'empty'}">
+      ${copy&&n?thumb(copy.photo,'','art rot'+(copy.rotate||0)):
+        `<span class="tile-num">${n?icon('check',18):''} ${c.pos}</span>`}
+    </${type}>`
+  }).join('')}</span>`
+}
+function progress(s){
+  return `<span class="seal ${s.complete?'done':''}">${s.complete?icon('check',17)+' Complete':s.slots+' / 9'}</span>`
+}
+function amounts(s){
+  return `<div class="amounts">
+    <div><span>9 singles</span> <b>${dollars(s.singles)}</b></div>
+    <div><span>Full puzzle</span> <b>${dollars(s.whole)}</b></div>
+  </div>`
+}
+function tile(model,p,s){
+  const {board}=s
+  return `<article class="board-card">
+    <button data-act="puzzle" data-id="${board.id}" class="board-link" aria-label="Open ${esc(board.name)}, ${s.slots} of 9">
+      <span class="board-art">${picture(model,p,board)}</span>
+      <span class="board-caption"><span class="board-name display">${esc(board.name)}</span>${progress(s)}</span>
+      <span class="series-year">${esc(model.series[board.series].name)} · ${model.series[board.series].year} ${icon('right',17)}</span>
+    </button>
+    ${amounts(s)}
+  </article>`
+}
+function modern(model,p){
+  const groups=model.album.stickersWithPuzzles||{}
+  return Object.keys(groups).map(id=>{
+    const family=groups[id]
+    const set=model.series[id]
+    return `<section class="modern">
+      <h2>${esc(set.name)} · ${set.year}</h2>
+      <p>These puzzle pieces are on sticker backs. We used the ${link(family.source,'printed numbers')} to place them. The photos show the fronts. Each sticker counts once.</p>
+      <div class="number-puzzles">${model.modern.filter(b=>b.series===id).map(({color,name,members})=>{
+        const filled=members.filter(c=>quantity(c,p)>0).length
+        return `<div>
+          <h3>${esc(name)}</h3><small>${esc(color)} puzzle · ${filled} of 9</small>
+          <div class="number-board">${members.map(c=>{
+            const n=quantity(c,p)
+            return `<button data-act="card" data-id="${c.id}" aria-label="${esc(c.name+', #'+c.number+(n?', in binder':', missing'))}" class="${n?'got':''}">${n?icon('check',17):''}#${esc(c.number)}</button>`
+          }).join('')}</div>
+        </div>`
+      }).join('')}</div>
+    </section>`
+  }).join('')
+}
+export function puzzles(model,p,s){
+  const sorted=s.puzzles.slice().sort((a,b)=>Number(!!b.complete)-Number(!!a.complete)||b.slots-a.slots||Number(!!b.unplaced)-Number(!!a.unplaced))
+  const known=sorted.filter(row=>row.slots || row.unplaced)
+  const unseen=sorted.filter(row=>!row.slots&&!row.unplaced)
+  const others=model.cards.filter(c=>c.kind==='unknown'&&quantity(c,p))
+  const grid=items=>`<div class="board-grid">${items.map(row=>tile(model,p,row)).join('')}</div>`
+  return `<div class="section-intro"><h2>Nine cards, one picture!</h2>
+    <p>Turn over nine checklists and line them up. Tap a puzzle to see the pieces, the gaps and the prices.</p></div>
+    ${known.length?grid(known):grid(sorted)}
+    ${others.length?`<aside class="mystery"><h3>Where do these go?</h3><p>Both sides would help place these blue pieces.</p>
+      ${others.map(c=>`<button data-act="card" data-id="${c.id}">${thumb(c.copies[0].photo)}<span>${esc(c.name)} ${icon('right',16)}</span></button>`).join('')}
+    </aside>`:''}
+    ${known.length&&unseen.length?`<details class="absent-boards"><summary>Other vintage puzzles (${unseen.length})</summary>${grid(unseen)}</details>`:''}
+    ${modern(model,p)}`
+}
+export function boardRoom(model,p,board){
+  const s=boardStatus(model,board,p)
+  const set=model.series[board.series]
+  const delta=s.difference
+  const extras=s.owned-s.slots
+  const checklist=board.list
+  return `<div class="joined">
+    <section class="assembly">
+      ${picture(model,p,board,true)}
+      <div class="assembly-actions">${action('assemble','Put it together','puzzle','bevel')}
+        ${action('expand-puzzle','Zoom in','zoom','bevel',false)}</div>
+      <p>Tap a square to see that piece.</p>
+    </section>
+    <div class="notes">
+      <div class="series-year">${esc(set.name)} · ${esc(set.released)}</div>
+      <div class="board-caption"><h2>${esc(board.name)}</h2>${progress(s)}</div>
+      <p>${esc(board.story)}</p>
+      <section class="checklist">
+        <h3>${s.complete?plural(s.complete,'full puzzle'):s.slots+' of 9 pieces'}</h3>
+        ${s.missing.length?`<p>Still needed</p><div class="missing">${s.missing.map(n=>action('card',n+' · '+posNames[n],null,'bevel',true,'data-id="'+board.cards[n-1].id+'"')).join('')}</div>`:''}
+        ${extras?`<p>${plural(extras,'extra piece')} beyond the first copy of each position.</p>`:''}
+        ${checklist&&(s.unplaced||!p.readOnly)?action('card',s.unplaced?plural(s.unplaced,'checklist')+' with hidden art':'Add a checklist with hidden art','list','textlink',true,'data-id="'+checklist.id+'"'):''}
+        ${p.owner&&board.note?'<p>'+esc(board.note)+'</p>':''}
+        <p>${link(board.url,'See the collector’s reference')}</p>
+      </section>
+      <section class="comparison">
+        <h3>What could one set bring?</h3>
+        ${amounts(s)}
+        ${delta!=null?`<p>${!delta?'Both estimates are the same.':'A full puzzle sold for about <b>'+dollars(Math.abs(delta))+' '+(delta>0?'more':'less')+'</b> than the nine single prices added up.'}</p>`:''}
+        <p>${s.complete?'This compares one of each piece. Extras stay separate.':'These are reference prices for all nine positions. Missing pieces stay out of your total.'}</p>
+        ${s.owned?`<p>The ${s.matched} priced pieces here add up to <b>${dollars(s.pricedPieces)}</b>, including extras.</p>`:''}
+      </section>
+      ${evidence(model,board.price,true)}
+      <details><summary>All nine single prices</summary>
+        ${board.cards.map(c=>`<button class="piece-price" data-act="card" data-id="${c.id}"><span>${c.pos} · ${posNames[c.pos]}</span><b>${dollars(cents(quoteFor(model,c,0,p)))} ${icon('right',16)}</b></button>`).join('')}
+      </details>
+    </div>
+  </div>`
+}
+function auctionNotes(model){
+  const sales=model.album.auctionNotes
+  if(!sales?.length)return ''
+  return `<details class="auction"><summary>What did other collections sell for?</summary>
+    <p>Each group had different cards and wear. These auction results give context. They stay out of this binder’s estimate.</p>
+    ${sales.map(a=>`<div class="lot"><b>${dollars(Math.round(a.usd*100))}</b> ${esc(a.note)}<br>${link(a.url,a.venue+' · '+date(a.date))}</div>`).join('')}
+    </details>`
+}
+
+export function value(model,p,s){
+  if(!s.n)return empty(model,p)
+  const sections=Object.values(s.bySeries).sort((a,b)=>b.cost-a.cost)
+  const high=filterCards(model,p,{order:'high',show:'owned'}).filter(c=>cents(quoteFor(model,c,0,p))!=null).slice(0,4)
+  const complete=s.puzzles.filter(row=>row.complete&&row.whole!=null)
+  return `<div class="section-intro"><h2>What’s in this binder?</h2>
+    <p>${plural(s.stickers,'sticker')} and ${plural(s.n-s.stickers,'puzzle card')}. Prices in US dollars, checked ${date(model.market.asOf)}.</p>
+    </div>
+    <div class="value-columns">
+      <div>
+        <div class="totals">
+          <section><h3>Sold one by one</h3><strong>${s.priced?dollars(s.cost):'—'}</strong><p>${s.priced} of ${s.n} cards priced</p></section>
+          ${complete.length?`<section><h3>With whole puzzles</h3><strong>${dollars(s.grouped)}</strong><p>${plural(complete.reduce((n,row)=>n+row.complete,0),'complete set')} counted together</p></section>`:''}
+        </div>
+        <p class="explain">${s.priced-s.proxy} cards have matching sales. ${s.proxy} use similar sales. ${s.older} rely on sales before ${model.market.asOf.slice(0,4)}.</p>
+        ${s.unpriced.length?action('filter','See '+(s.n-s.priced)+' without prices','search','textlink',true,'data-show="unknown"'):''}
+        <p class="caution">One offer for this binder may be lower. Most prices come from one Wacky Mall seller. Wear, writing and backs can change the price.</p>
+        ${auctionNotes(model)}
+        <details class="method"><summary>How the estimate works</summary>
+          <p>We use the middle price of the recorded sales. Two middle prices get averaged. Open a card for the dates and sources. The prices stay fixed until the next review.</p>
+          <p>We count each card once. The sticker side and checklist side can both have a photo. An extra copy adds another price. No price means we leave that card out.</p>
+          <p>These photos cannot tell us an exact grade. Prices leave out shipping, fees and taxes.</p>
+          ${p.owner?'<p>Kim’s photographed copies come first. Lowering the count removes the last copy first. Additional puzzle pieces use the usual rate for that position.</p>':''}
+        </details>
+        ${complete.length?`<section class="compare-sets"><h2>Puzzle prices</h2>
+          <p>The second estimate replaces each set of nine with one whole-puzzle price. Extra pieces still count on their own.</p>
+          <div class="price-table">
+            <div class="price-head"><span>Picture</span><span>9 singles</span><span>Full set</span></div>
+            ${complete.map(row=>`<button data-act="puzzle" data-id="${row.board.id}"><span>${esc(row.board.name)}</span><span>${dollars(row.singles)}</span><span>${dollars(row.whole)} ${icon('right',16)}</span></button>`).join('')}
+          </div></section>`:''}
+      </div>
+      <div>
+        ${high.length?`<h3>Highest single prices</h3><div class="top-cards">${high.map(c=>`<button data-act="card" data-id="${c.id}">
+          ${c.copies.length?thumb(c.copies[0].photo):icon('list',42)}<span>${esc(c.name)}</span><b>${dollars(cents(quoteFor(model,c,0,p)))}</b>
+        </button>`).join('')}</div>${action('filter','See all by price','sort','textlink',true,'data-show="owned" data-order="high"')}`:''}
+        <h3 class="series-header">Totals by series</h3>
+        <div class="price-table series-table">
+          <div class="price-head"><span>Series</span><span>Priced</span><span>Singles</span></div>
+          ${sections.map(row=>`<button data-act="filter" data-show="owned" data-series="${row.id}">
+          <span>${esc(row.name)}</span><span>${row.priced} / ${row.n}</span><span>${dollars(row.priced?row.cost:null)} ${icon('right',16)}</span></button>`).join('')}
+        </div>
+      </div>
+    </div>`
+}
