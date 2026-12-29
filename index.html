@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#065890">
+  <meta name="description" content="Turn the pages of a vintage Wacky Packages sticker album. Explore the original stickers, put the puzzles together and start your own binder.">
+  <meta name="referrer" content="no-referrer">
+  <title>Wacky Packages Sticker Album</title>
+  <link rel="icon" type="image/webp" href="art/icon.webp">
+  <link rel="preload" href="fonts/bangers.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/album.css">
+  <link rel="stylesheet" href="css/catalogue.css">
+  <link rel="stylesheet" href="css/collection.css">
+  <link rel="stylesheet" href="css/inspect.css">
+  <script defer src="catalogue.js"></script>
+  <script defer src="binder.js"></script>
+</head>
+<body>
+  <div class="wall" aria-hidden="true"></div>
+  <div id="root">
+    <main class="loading"><img alt="Wacky Packages" src="art/wacky-packages.png" width="126" height="119">
+      <p>Opening the album…</p>
+      <noscript>Turn on JavaScript to open this binder.</noscript>
+    </main>
+  </div>
+  <div id="layer"></div>
+  <div id="messages" class="sr" role="status" aria-live="polite"></div>
+  <div id="toast" hidden></div>
+</body>
+</html>
