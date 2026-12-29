@@ -1,0 +1,160 @@
+{
+  "gadzooka": {
+    "name": "Gadzooka",
+    "series": "os1",
+    "product": "Bazooka bubble gum",
+    "wide": true,
+    "story": "A boy blows a bubble in class. The teacher is furious. Topps used this take on its own gum brand for the first series.",
+    "url": "https://wackypackages.org/checklists/1st_front_smaller_images.html",
+    "pieces": {}
+  },
+  "sugarmess": {
+    "name": "Sugarmess",
+    "series": "os2",
+    "product": "Sugarless bubble gum",
+    "wide": true,
+    "story": "Gadzooka turns sugarless gum into a one-ton pack of sugar. A checklist came in each pack. Run Tony stayed on the list even after Topps stopped including the sticker.",
+    "note": "A collector checked boxes on the orange list. We can see the list, but the puzzle side faces into the pocket.",
+    "url": "https://wackypackages.org/stickers/2nd_series/puzzle.html",
+    "pieces": {},
+    "unplaced": [{"photo":"6151-1","rotate":270,"marked":true}]
+  },
+  "beanball": {
+    "name": "Beanball",
+    "series": "os3",
+    "product": "Topps baseball cards",
+    "story": "A ball hits an ape at bat. The pack promises that every card inside is the same. Topps was poking fun at its own baseball cards.",
+    "note": "The red corners match the top and bottom of the left edge. The orange checklist may have a different piece on its back.",
+    "url": "https://wackypackages.org/stickers/3rd_series/puzzle.html",
+    "pieces": {
+      "1": [{"photo":"6150-6"}],
+      "7": [{"photo":"6150-5"}]
+    },
+    "unplaced": [{"photo":"6156-1","rotate":270,"marked":true}]
+  },
+  "worm": {
+    "name": "Wormy Packages",
+    "series": "os4",
+    "product": "Wacky Packages",
+    "story": "Topps turned its own yellow wrapper into a worm farm. A toothpaste tube and a jar each sprout a worm. The gum is fresh from the dirt.",
+    "note": "Three lists name Choke Wagon and Bum Chex. Six name Mess Clairoil and Windhex instead. Topps changed the list after replacing two stickers. The picture fits across both versions.",
+    "url": "https://wackypackages.org/stickers/4th_series/puzzle.html",
+    "pieces": {
+      "1": [{"photo":"6177-1","back":"6180-3","variant":"Mess Clairoil and Windhex"},{"photo":"6169-7"},{"photo":"6176-9"}],
+      "2": [{"photo":"6177-2","back":"6180-2","variant":"Choke Wagon and Bum Chex"},{"photo":"6150-7"},{"photo":"6169-8"},{"photo":"6176-1"},{"photo":"6176-2"}],
+      "3": [{"photo":"6177-3","back":"6180-1","variant":"Mess Clairoil and Windhex"}],
+      "4": [{"photo":"6177-4","back":"6180-6","variant":"Mess Clairoil and Windhex"},{"photo":"6176-7"},{"photo":"6176-8"}],
+      "5": [{"photo":"6177-5","back":"6180-5","variant":"Mess Clairoil and Windhex"},{"photo":"6150-8"},{"photo":"6150-9"},{"photo":"6155-8"},{"photo":"6169-9"},{"photo":"6176-6"}],
+      "6": [{"photo":"6177-6","back":"6180-4","variant":"Choke Wagon and Bum Chex"}],
+      "7": [{"photo":"6177-7","back":"6180-9","variant":"Choke Wagon and Bum Chex"},{"photo":"6169-4"}],
+      "8": [{"photo":"6177-8","back":"6180-8","variant":"Mess Clairoil and Windhex"}],
+      "9": [{"photo":"6177-9","back":"6180-7","variant":"Mess Clairoil and Windhex","marked":true}]
+    },
+    "unplaced": [{"photo":"6159-1","rotate":90,"marked":true,"variant":"Mess Clairoil and Windhex"}]
+  },
+  "big-baddy": {
+    "name": "Big Baddy",
+    "series": "os5",
+    "wide": true,
+    "product": "Big Buddy bubble gum",
+    "story": "The long gum stick becomes a schoolyard bully with a ruler. Look for the kids at the top right. One of the jokes on the wrapper is the rotten flavor.",
+    "note": "The blank line below Cram on the list is real. Topps dropped Nastee Crush before release and left the space open.",
+    "url": "https://wackypackages.org/stickers/5th_series/puzzle.html",
+    "pieces": {
+      "1": [{"photo":"6181-7","back":"6182-9","marked":true}],
+      "2": [{"photo":"6181-4","back":"6182-6"},{"photo":"6175-9"}],
+      "3": [{"photo":"6181-1","back":"6182-3"},{"photo":"6175-6","rotate":270},{"photo":"6176-4"}],
+      "4": [{"photo":"6181-8","back":"6182-8"}],
+      "5": [{"photo":"6181-5","back":"6182-5"},{"photo":"6175-8"}],
+      "6": [{"photo":"6181-2","back":"6182-2"},{"photo":"6176-5"}],
+      "7": [{"photo":"6181-9","back":"6182-7"},{"photo":"6169-6"},{"photo":"6175-7"}],
+      "8": [{"photo":"6181-6","back":"6182-4","backRotate":90}],
+      "9": [{"photo":"6181-3","back":"6182-1","backRotate":90},{"photo":"6169-5","note":"The white border and blue field match this corner. The checklist would help confirm it.","uncertain":true}]
+    },
+    "unplaced": [{"photo":"6163-1","rotate":90,"marked":true}]
+  },
+  "mold-rush": {
+    "name": "Mold Rush",
+    "series": "os6",
+    "product": "Gold Rush bubble gum",
+    "story": "The little sack of gold nugget gum has gone moldy. Green spots grow on the prospector, right down to his hat.",
+    "note": "All 12 blue checklists show Goodman’s and Spills Bad. Those names were printing errors. Topps later changed them to Goonman’s and Spills Bros.",
+    "url": "https://wackypackages.org/stickers/6th_series/puzzle.html",
+    "pieces": {
+      "1": [{"photo":"6183-1","back":"6184-3","variant":"Goodman’s and Spills Bad"},{"photo":"6174-4"},{"photo":"6174-5"}],
+      "2": [{"photo":"6183-2","back":"6184-2","variant":"Goodman’s and Spills Bad"},{"photo":"6158-7"},{"photo":"6158-8"},{"photo":"6162-2"},{"photo":"6174-8"},{"photo":"6174-9"}],
+      "3": [{"photo":"6183-3","back":"6184-1","variant":"Goodman’s and Spills Bad"},{"photo":"6174-3"},{"photo":"6174-6"}],
+      "4": [{"photo":"6183-4","back":"6184-6","variant":"Goodman’s and Spills Bad"},{"photo":"6162-3"},{"photo":"6162-4"},{"photo":"6170-8"},{"photo":"6173-9"}],
+      "5": [{"photo":"6183-5","back":"6184-5","variant":"Goodman’s and Spills Bad"}],
+      "6": [{"photo":"6183-6","back":"6184-4","variant":"Goodman’s and Spills Bad"},{"photo":"6155-9"},{"photo":"6158-5"},{"photo":"6158-6"},{"photo":"6174-1"},{"photo":"6174-7"}],
+      "7": [{"photo":"6183-7","back":"6184-9","variant":"Goodman’s and Spills Bad"}],
+      "8": [{"photo":"6183-8","back":"6184-8","variant":"Goodman’s and Spills Bad"},{"photo":"6158-9"},{"photo":"6170-7"},{"photo":"6174-2"}],
+      "9": [{"photo":"6183-9","back":"6184-7","variant":"Goodman’s and Spills Bad"}]
+    },
+    "unplaced": [
+      {"photo":"6167-1","rotate":90,"marked":true,"variant":"Goodman’s and Spills Bad"},
+      {"photo":"6186-2","rotate":270,"variant":"Goodman’s and Spills Bad","note":"The other side of this pocket shows a Hookey piece. The blue list belongs to a separate card."},
+      {"photo":"6186-3","rotate":270,"variant":"Goodman’s and Spills Bad","note":"The other side of this pocket shows a Hookey piece. The blue list belongs to a separate card."}
+    ]
+  },
+  "boozo": {
+    "name": "Boozo",
+    "series": "os7",
+    "wide": true,
+    "product": "Bozo gum",
+    "reference": "https://www.lostwackys.com/Wacky-Packages/7th-series/Boozo-wacky-packages.htm",
+    "story": "A roll of bubble gum offers five flavors, including gin and scotch. Topps printed the picture on the back of green checklists.",
+    "note": "Look at the top left and top middle of the blue binder page. Two pink Hookey pieces sit there. Turn the page sideways and the missing Boozo pieces are on the right.",
+    "url": "https://wackypackages.org/stickers/7th_series/puzzle.html",
+    "pieces": {
+      "1": [{"photo":"6185-7","back":"6186-9"}],
+      "2": [{"photo":"6185-4","back":"6186-6","marked":true}],
+      "4": [{"photo":"6185-8","back":"6186-8","marked":true}],
+      "5": [{"photo":"6185-5","back":"6186-5"},{"photo":"6162-5"}],
+      "7": [{"photo":"6185-9","back":"6186-7"},{"photo":"6162-7"}],
+      "8": [{"photo":"6185-6","back":"6186-4","marked":true},{"photo":"6162-8"}],
+      "9": [{"photo":"6185-3","back":"6186-1"}]
+    }
+  },
+  "kong-fu": {
+    "name": "Kong Fu",
+    "series": "os8",
+    "product": "Kung Fu trading cards",
+    "story": "A gorilla in red takes a swing at a martial artist. The checklist on the other side came in two finishes. One is bright red and glossy.",
+    "url": "https://wackypackages.org/stickers/8th_series/",
+    "pieces": {}
+  },
+  "hookey": {
+    "name": "Hookey",
+    "series": "os9",
+    "product": "Topps hockey cards",
+    "story": "A boy skips school to play hockey. A truant officer catches him by the collar. The pack offers five excuses and even an absence note.",
+    "note": "One yellow checklist has boxes filled in by hand. Look for Delinquent Spinich in the middle column. The spelling mistake came from Topps.",
+    "url": "https://wackypackages.org/stickers/9th_series/",
+    "pieces": {
+      "1": [{"photo":"6187-1","back":"6188-3"},{"photo":"6185-1"}],
+      "2": [{"photo":"6187-2","back":"6188-2"},{"photo":"6185-2"}],
+      "3": [{"photo":"6187-3","back":"6188-1"}],
+      "4": [{"photo":"6187-4","back":"6188-6"},{"photo":"6166-4"},{"photo":"6166-5"},{"photo":"6166-6"}],
+      "5": [{"photo":"6187-5","back":"6188-5"},{"photo":"6166-8"},{"photo":"6169-2"}],
+      "6": [{"photo":"6187-6","back":"6188-4"}],
+      "7": [{"photo":"6187-7","back":"6188-9","note":"A fingertip covers part of the corner in the photograph."}],
+      "8": [{"photo":"6187-8","back":"6188-8","marked":true},{"photo":"6166-7"},{"photo":"6166-9"}],
+      "9": [{"photo":"6187-9","back":"6188-7"}]
+    },
+    "unplaced": [{"photo":"6171-1","rotate":90,"marked":true}]
+  },
+  "badzooka": {
+    "name": "Badzooka",
+    "series": "os10",
+    "wide": true,
+    "product": "Bazooka bubble gum",
+    "story": "A worker takes a pick to a stick of gum. The pack turns Bazooka into an extra tough chew.",
+    "note": "The orange checklist leaves a gap where Pupsi used to be. This same pocket shows the bottom left of the wrapper when the page turns.",
+    "url": "https://wackypackages.org/stickers/10th_series/puzzle.html",
+    "pieces": {
+      "7": [{"photo":"6176-3","back":"6175-1","backRotate":90,"marked":true,"variant":"Without Pupsi"}],
+      "8": [{"photo":"6162-9"}]
+    }
+  }
+}

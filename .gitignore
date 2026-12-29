@@ -13,3 +13,9 @@ originals/
 *.HEIC
 IMG_*.JPG
 IMG_*.jpg
+
+# Local-only working directories (worktrees, round ledgers, plans, tasks).
+.claude/worktrees/
+.worktrees/
+docs/superpowers/
+.superpowers/

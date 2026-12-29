@@ -1,0 +1,1692 @@
+{
+  "os1-band-ache": {
+    "name": "Band-Ache",
+    "series": "os1",
+    "product": "Band-Aid bandages",
+    "sources": [
+      "https://wackypacks.com/stickers/1st_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os1-breadcrust-hash": {
+    "name": "Breadcrust Hash",
+    "series": "os1",
+    "product": "Broadcast corned beef hash",
+    "sources": [
+      "https://wackypacks.com/stickers/1st_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os1-camals": {
+    "name": "Camals",
+    "series": "os1",
+    "product": "Camel cigarettes",
+    "sources": [
+      "https://wackypacks.com/stickers/1st_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os1-chock-full-o-bolts": {
+    "name": "Chock Full O' Bolts",
+    "series": "os1",
+    "product": "Chock full o’Nuts coffee",
+    "sources": [
+      "https://wackypacks.com/stickers/1st_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os1-cover-ghoul": {
+    "name": "Cover Ghoul",
+    "series": "os1",
+    "product": "CoverGirl makeup",
+    "sources": [
+      "https://wackypacks.com/stickers/1st_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os1-crust": {
+    "name": "Crust",
+    "series": "os1",
+    "product": "Crest toothpaste",
+    "sources": [
+      "https://wackypacks.com/stickers/1st_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os1-gadzooka": {
+    "name": "Gadzooka",
+    "series": "os1",
+    "product": "Bazooka bubble gum",
+    "sources": [
+      "https://wackypacks.com/stickers/1st_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os1-kook-aid": {
+    "name": "Kook-Aid",
+    "series": "os1",
+    "product": "Kool-Aid",
+    "sources": [
+      "https://wackypacks.com/stickers/1st_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os1-lavirus": {
+    "name": "Lavirus",
+    "series": "os1",
+    "product": "Lavoris mouthwash",
+    "sources": [
+      "https://wackypacks.com/stickers/1st_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os1-liptorn": {
+    "name": "Liptorn",
+    "series": "os1",
+    "product": "Lipton soup",
+    "sources": [
+      "https://wackypacks.com/stickers/1st_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os1-mutts": {
+    "name": "Mutt's",
+    "series": "os1",
+    "product": "Mott’s apple juice",
+    "sources": [
+      "https://wackypacks.com/stickers/1st_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os1-paul-maul": {
+    "name": "Paul Maul",
+    "series": "os1",
+    "product": "Pall Mall cigarettes",
+    "sources": [
+      "https://wackypacks.com/stickers/1st_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os1-quacker-oats": {
+    "name": "Quacker Oats",
+    "series": "os1",
+    "product": "Quaker Oats",
+    "sources": [
+      "https://wackypacks.com/stickers/1st_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os3-busted-finger": {
+    "name": "Busted-Finger",
+    "series": "os3",
+    "product": "Butterfinger candy bar",
+    "sources": [
+      "https://wackypacks.com/stickers/3rd_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os3-choke-king": {
+    "name": "Choke King",
+    "series": "os3",
+    "product": "Chun King",
+    "sources": [
+      "https://wackypacks.com/stickers/3rd_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os3-crakola": {
+    "name": "Crakola",
+    "series": "os3",
+    "product": "Crayola crayons",
+    "sources": [
+      "https://wackypacks.com/stickers/3rd_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os3-drowny": {
+    "name": "Drowny",
+    "series": "os3",
+    "product": "Downy fabric softener",
+    "sources": [
+      "https://wackypacks.com/stickers/3rd_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os3-hawaiian-punks": {
+    "name": "Hawaiian Punks",
+    "series": "os3",
+    "product": "Hawaiian Punch",
+    "sources": [
+      "https://wackypacks.com/stickers/3rd_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os3-hired": {
+    "name": "Hired",
+    "series": "os3",
+    "product": "Hires root beer",
+    "sources": [
+      "https://wackypacks.com/stickers/3rd_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os3-motorzola": {
+    "name": "Motorzola",
+    "series": "os3",
+    "product": "Mazola oil",
+    "sources": [
+      "https://wackypacks.com/stickers/3rd_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os3-rabid-shave": {
+    "name": "Rabid Shave",
+    "series": "os3",
+    "product": "Rapid Shave",
+    "sources": [
+      "https://wackypacks.com/stickers/3rd_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os3-sweat-hard": {
+    "name": "Sweat-Hard",
+    "series": "os3",
+    "product": "SweetHeart soap",
+    "sources": [
+      "https://wackypacks.com/stickers/3rd_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os4-bum-chex": {
+    "name": "Bum Chex",
+    "series": "os4",
+    "product": "Wheat Chex cereal",
+    "sources": [
+      "https://wackypacks.com/stickers/4th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os4-freetoes": {
+    "name": "Freetoes",
+    "series": "os4",
+    "product": "Fritos corn chips",
+    "sources": [
+      "https://wackypacks.com/stickers/4th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os4-quake-n-ache": {
+    "name": "Quake 'n Ache",
+    "series": "os4",
+    "product": "Shake ’n Bake",
+    "sources": [
+      "https://wackypacks.com/stickers/4th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os4-windhex": {
+    "name": "Windhex",
+    "series": "os4",
+    "product": "Windex",
+    "sources": [
+      "https://wackypacks.com/stickers/4th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os5-secrets": {
+    "name": "Secrets",
+    "series": "os5",
+    "product": "Sucrets",
+    "sources": [
+      "https://wackypacks.com/stickers/5th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os5-sicken-of-the-sea": {
+    "name": "Sicken of the Sea",
+    "series": "os5",
+    "product": "Chicken of the Sea tuna",
+    "sources": [
+      "https://wackypacks.com/stickers/5th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os5-white-fowl": {
+    "name": "White Fowl",
+    "series": "os5",
+    "product": "White Owl cigars",
+    "sources": [
+      "https://wackypacks.com/stickers/5th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os6-baby-runt": {
+    "name": "Baby Runt",
+    "series": "os6",
+    "product": "Baby Ruth candy bar",
+    "sources": [
+      "https://wackypacks.com/stickers/6th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os6-bit-o-money": {
+    "name": "Bit-O-Money",
+    "series": "os6",
+    "product": "Bit-O-Honey candy",
+    "sources": [
+      "https://wackypacks.com/stickers/6th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os6-blisterine": {
+    "name": "Blisterine",
+    "series": "os6",
+    "product": "Listerine mouthwash",
+    "sources": [
+      "https://wackypacks.com/stickers/6th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os6-broomo-seltzer": {
+    "name": "Broomo Seltzer",
+    "series": "os6",
+    "product": "Bromo-Seltzer",
+    "sources": [
+      "https://wackypacks.com/stickers/6th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os6-bum-bums": {
+    "name": "Bum Bums",
+    "series": "os6",
+    "product": "Dum Dums candy",
+    "sources": [
+      "https://wackypacks.com/stickers/6th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os6-clammy": {
+    "name": "Clammy",
+    "series": "os6",
+    "product": "Camay soap",
+    "sources": [
+      "https://wackypacks.com/stickers/6th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os6-ditch-boy": {
+    "name": "Ditch Boy",
+    "series": "os6",
+    "product": "Dutch Boy paint",
+    "sources": [
+      "https://wackypacks.com/stickers/6th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os6-monotony": {
+    "name": "Monotony",
+    "series": "os6",
+    "product": "Monopoly game",
+    "sources": [
+      "https://wackypacks.com/stickers/6th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os6-my-sink": {
+    "name": "My Sink",
+    "series": "os6",
+    "product": "My Sin perfume",
+    "sources": [
+      "https://wackypacks.com/stickers/6th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os6-peter-pain": {
+    "name": "Peter Pain",
+    "series": "os6",
+    "product": "Peter Pan peanut butter",
+    "sources": [
+      "https://wackypacks.com/stickers/6th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os6-play-dumb": {
+    "name": "Play Dumb",
+    "series": "os6",
+    "product": "Play-Doh",
+    "sources": [
+      "https://wackypacks.com/stickers/6th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os6-soft-head": {
+    "name": "Soft-Head",
+    "series": "os6",
+    "product": "GE Soft White lightbulbs",
+    "sources": [
+      "https://wackypacks.com/stickers/6th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os6-sugar-cigar-crisp": {
+    "name": "Sugar Cigar Crisp",
+    "series": "os6",
+    "product": "Super Sugar Crisp cereal",
+    "sources": [
+      "https://wackypacks.com/stickers/6th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os6-what-mans": {
+    "name": "What Man's",
+    "series": "os6",
+    "product": "Whitman’s Sampler chocolates",
+    "sources": [
+      "https://wackypacks.com/stickers/6th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os7-big-banana": {
+    "name": "Big Banana",
+    "series": "os7",
+    "product": "Bic Banana pen",
+    "sources": [
+      "https://wackypacks.com/stickers/7th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os7-big-muc": {
+    "name": "Big Muc",
+    "series": "os7",
+    "product": "McDonald’s Big Mac",
+    "sources": [
+      "https://wackypacks.com/stickers/7th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os7-blank-crows": {
+    "name": "Blank Crows",
+    "series": "os7",
+    "product": "Black Crows candy",
+    "sources": [
+      "https://wackypacks.com/stickers/7th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os7-blast-blew-ribbon": {
+    "name": "Blast Blew Ribbon",
+    "series": "os7",
+    "product": "Pabst Blue Ribbon beer",
+    "sources": [
+      "https://wackypacks.com/stickers/7th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os7-boozo": {
+    "name": "Boozo",
+    "series": "os7",
+    "product": "Bozo gum",
+    "sources": [
+      "https://wackypacks.com/stickers/7th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os7-caged": {
+    "name": "Caged",
+    "series": "os7",
+    "product": "Cadet dog food",
+    "sources": [
+      "https://wackypacks.com/stickers/7th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os7-contrac": {
+    "name": "Contrac",
+    "series": "os7",
+    "product": "Contac",
+    "sources": [
+      "https://wackypacks.com/stickers/7th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os7-creature-crackers": {
+    "name": "Creature Crackers",
+    "series": "os7",
+    "product": "Sunshine animal crackers",
+    "sources": [
+      "https://wackypacks.com/stickers/7th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os7-dimwit-sugar-dots": {
+    "name": "Dimwit Sugar Dots",
+    "series": "os7",
+    "product": "Domino sugar",
+    "sources": [
+      "https://wackypacks.com/stickers/7th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os7-el-polluto": {
+    "name": "El Polluto",
+    "series": "os7",
+    "product": "El Producto cigars",
+    "sources": [
+      "https://wackypacks.com/stickers/7th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os7-emptimo": {
+    "name": "Emptimo",
+    "series": "os7",
+    "product": "Optimo cigars",
+    "sources": [
+      "https://wackypacks.com/stickers/7th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os7-feetena": {
+    "name": "Feetena",
+    "series": "os7",
+    "product": "Wheatena cereal",
+    "sources": [
+      "https://wackypacks.com/stickers/7th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os7-fibbys": {
+    "name": "Fibby's",
+    "series": "os7",
+    "product": "Libby’s juice",
+    "sources": [
+      "https://wackypacks.com/stickers/7th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os7-gurgle-cereal": {
+    "name": "Gurgle Cereal",
+    "series": "os7",
+    "product": "Gerber barley cereal",
+    "sources": [
+      "https://wackypacks.com/stickers/7th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os7-hag-hag": {
+    "name": "Hag & Hag",
+    "series": "os7",
+    "product": "Half and Half tobacco",
+    "sources": [
+      "https://wackypacks.com/stickers/7th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os7-hurtz-baked-bears": {
+    "name": "Hurtz Baked Bears",
+    "series": "os7",
+    "product": "Heinz baked beans",
+    "sources": [
+      "https://wackypacks.com/stickers/7th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os7-hurtz-tomato-ketchup": {
+    "name": "Hurtz Tomato Ketchup",
+    "series": "os7",
+    "product": "Heinz tomato ketchup",
+    "sources": [
+      "https://wackypacks.com/stickers/7th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os7-loggs": {
+    "name": "L'oggs",
+    "series": "os7",
+    "product": "L’eggs pantyhose",
+    "sources": [
+      "https://wackypacks.com/stickers/7th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os7-marshmallow-flopp": {
+    "name": "Marshmallow Flopp",
+    "series": "os7",
+    "product": "Marshmallow Fluff",
+    "sources": [
+      "https://wackypacks.com/stickers/7th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os7-mr-goodbye": {
+    "name": "Mr. Goodbye",
+    "series": "os7",
+    "product": "Mr. Goodbar",
+    "sources": [
+      "https://wackypacks.com/stickers/7th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os7-murial-bland": {
+    "name": "Murial Bland",
+    "series": "os7",
+    "product": "Muriel Blends cigars",
+    "sources": [
+      "https://wackypacks.com/stickers/7th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os7-oh-hairy": {
+    "name": "Oh Hairy",
+    "series": "os7",
+    "product": "Oh Henry! candy bar",
+    "sources": [
+      "https://wackypacks.com/stickers/7th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os7-slopicana": {
+    "name": "Slopicana",
+    "series": "os7",
+    "product": "Tropicana juice",
+    "sources": [
+      "https://wackypacks.com/stickers/7th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os7-soggy-babies": {
+    "name": "Soggy Babies",
+    "series": "os7",
+    "product": "Sugar Babies candy",
+    "sources": [
+      "https://wackypacks.com/stickers/7th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os7-sorry-wrap": {
+    "name": "Sorry Wrap",
+    "series": "os7",
+    "product": "Saran Wrap",
+    "sources": [
+      "https://wackypacks.com/stickers/7th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os7-top-slob": {
+    "name": "Top Slob",
+    "series": "os7",
+    "product": "Top Job cleaner",
+    "sources": [
+      "https://wackypacks.com/stickers/7th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os8-bam": {
+    "name": "Bam",
+    "series": "os8",
+    "product": "Pam cooking spray",
+    "sources": [
+      "https://wackypacks.com/stickers/8th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os8-biva": {
+    "name": "Biva",
+    "series": "os8",
+    "product": "Viva towels",
+    "sources": [
+      "https://wackypacks.com/stickers/8th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os8-bone-ami": {
+    "name": "Bone Ami",
+    "series": "os8",
+    "product": "Bon Ami cleanser",
+    "sources": [
+      "https://wackypacks.com/stickers/8th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os8-burpsi-cola": {
+    "name": "Burpsi-Cola",
+    "series": "os8",
+    "product": "Pepsi-Cola",
+    "sources": [
+      "https://wackypacks.com/stickers/8th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os8-canadian-clod": {
+    "name": "Canadian Clod",
+    "series": "os8",
+    "product": "Canadian Club whisky",
+    "sources": [
+      "https://wackypacks.com/stickers/8th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os8-cheep": {
+    "name": "Cheep",
+    "series": "os8",
+    "product": "Cheer laundry detergent",
+    "sources": [
+      "https://wackypacks.com/stickers/8th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os8-choke-up": {
+    "name": "Choke-Up",
+    "series": "os8",
+    "product": "Close-Up toothpaste",
+    "sources": [
+      "https://wackypacks.com/stickers/8th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os8-daffy": {
+    "name": "Daffy",
+    "series": "os8",
+    "product": "Davis baking powder",
+    "sources": [
+      "https://wackypacks.com/stickers/8th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os8-dr-popper": {
+    "name": "Dr. Popper",
+    "series": "os8",
+    "product": "Dr Pepper",
+    "sources": [
+      "https://wackypacks.com/stickers/8th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os8-hardly-wrap": {
+    "name": "Hardly Wrap",
+    "series": "os8",
+    "product": "Handi-Wrap",
+    "sources": [
+      "https://wackypacks.com/stickers/8th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os8-hex-lax": {
+    "name": "Hex-Lax",
+    "series": "os8",
+    "product": "Ex-Lax",
+    "sources": [
+      "https://wackypacks.com/stickers/8th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os8-hopeless-snow-balls": {
+    "name": "Hopeless Snow Balls",
+    "series": "os8",
+    "product": "Hostess Sno Balls",
+    "sources": [
+      "https://wackypacks.com/stickers/8th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os8-ivery-snow": {
+    "name": "Ivery Snow",
+    "series": "os8",
+    "product": "Ivory Snow",
+    "sources": [
+      "https://wackypacks.com/stickers/8th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os8-kentucky-fried-fingers": {
+    "name": "Kentucky Fried Fingers",
+    "series": "os8",
+    "product": "Kentucky Fried Chicken",
+    "sources": [
+      "https://wackypacks.com/stickers/8th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os8-kleenaxe": {
+    "name": "Kleenaxe",
+    "series": "os8",
+    "product": "Kleenex tissues",
+    "sources": [
+      "https://wackypacks.com/stickers/8th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os8-knots": {
+    "name": "Knots",
+    "series": "os8",
+    "product": "Knox gelatin",
+    "sources": [
+      "https://wackypacks.com/stickers/8th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os8-lipoff-cup-a-slop": {
+    "name": "Lipoff Cup-a-Slop",
+    "series": "os8",
+    "product": "Lipton Cup-a-Soup",
+    "sources": [
+      "https://wackypacks.com/stickers/8th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os8-mop-glop": {
+    "name": "Mop & Glop",
+    "series": "os8",
+    "product": "Mop & Glo",
+    "sources": [
+      "https://wackypacks.com/stickers/8th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os8-paid-killers": {
+    "name": "Paid Killers",
+    "series": "os8",
+    "product": "Raid",
+    "sources": [
+      "https://wackypacks.com/stickers/8th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os8-rolaches": {
+    "name": "Rolaches",
+    "series": "os8",
+    "product": "Rolaids",
+    "sources": [
+      "https://wackypacks.com/stickers/8th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os8-scary-lee": {
+    "name": "Scary Lee",
+    "series": "os8",
+    "product": "Sara Lee",
+    "sources": [
+      "https://wackypacks.com/stickers/8th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os8-scorch": {
+    "name": "Scorch",
+    "series": "os8",
+    "product": "Scope mouthwash",
+    "sources": [
+      "https://wackypacks.com/stickers/8th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os8-shot-tissue": {
+    "name": "Shot Tissue",
+    "series": "os8",
+    "product": "Scott toilet tissue",
+    "sources": [
+      "https://wackypacks.com/stickers/8th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os8-smoochers": {
+    "name": "Smoocher's",
+    "series": "os8",
+    "product": "Smucker’s jam",
+    "sources": [
+      "https://wackypacks.com/stickers/8th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os8-std-oil-shortage": {
+    "name": "STD Oil Shortage",
+    "series": "os8",
+    "product": "STP Oil Treatment",
+    "sources": [
+      "https://wackypacks.com/stickers/8th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os8-suffertone": {
+    "name": "Suffertone",
+    "series": "os8",
+    "product": "Coppertone",
+    "sources": [
+      "https://wackypacks.com/stickers/8th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os8-yicks": {
+    "name": "Yicks",
+    "series": "os8",
+    "product": "Vicks cough drops",
+    "sources": [
+      "https://wackypacks.com/stickers/8th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os8-yubum": {
+    "name": "Yubum",
+    "series": "os8",
+    "product": "Yuban coffee",
+    "sources": [
+      "https://wackypacks.com/stickers/8th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os9-messy-marker": {
+    "name": "Messy Marker",
+    "series": "os9",
+    "product": "Magic Marker",
+    "sources": [
+      "https://wackypackages.org/stickers/9th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os9-mrs-smalls": {
+    "name": "Mrs. Small's",
+    "series": "os9",
+    "product": "Mrs. Paul’s fish",
+    "sources": [
+      "https://wackypackages.org/stickers/9th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os9-paper-wate": {
+    "name": "Paper Wate",
+    "series": "os9",
+    "product": "Paper Mate pen",
+    "sources": [
+      "https://wackypackages.org/stickers/9th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os9-pigpen-oil": {
+    "name": "Pigpen Oil",
+    "series": "os9",
+    "product": "3-IN-ONE Oil",
+    "sources": [
+      "https://wackypackages.org/stickers/9th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os10-badzooka": {
+    "name": "Badzooka",
+    "series": "os10",
+    "product": "Bazooka bubble gum",
+    "sources": [
+      "https://wackypacks.com/stickers/10th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os10-bigtumi": {
+    "name": "Bigtumi",
+    "series": "os10",
+    "product": "Buitoni spaghetti sauce",
+    "sources": [
+      "https://wackypacks.com/stickers/10th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os10-casket": {
+    "name": "Casket",
+    "series": "os10",
+    "product": "Cascade dish detergent",
+    "sources": [
+      "https://wackypacks.com/stickers/10th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os10-caraid": {
+    "name": "Caraid",
+    "series": "os10",
+    "product": "Curad bandages",
+    "sources": [
+      "https://wackypacks.com/stickers/10th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os10-clunky": {
+    "name": "Clunky",
+    "series": "os10",
+    "product": "Chunky candy bar",
+    "sources": [
+      "https://wackypacks.com/stickers/10th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os10-coffin-mate": {
+    "name": "Coffin-Mate",
+    "series": "os10",
+    "product": "Coffee mate",
+    "sources": [
+      "https://wackypacks.com/stickers/10th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os10-fishey-prize": {
+    "name": "Fishey-Prize",
+    "series": "os10",
+    "product": "Fisher-Price toys",
+    "sources": [
+      "https://wackypacks.com/stickers/10th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os10-greaseline": {
+    "name": "Greaseline",
+    "series": "os10",
+    "product": "Vaseline",
+    "sources": [
+      "https://wackypacks.com/stickers/10th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os10-hairy-lee": {
+    "name": "Hairy Lee",
+    "series": "os10",
+    "product": "Sara Lee cake",
+    "sources": [
+      "https://wackypacks.com/stickers/10th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os10-heavy": {
+    "name": "Heavy",
+    "series": "os10",
+    "product": "Hefty trash bags",
+    "sources": [
+      "https://wackypacks.com/stickers/10th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os10-life-servers": {
+    "name": "Life Servers",
+    "series": "os10",
+    "product": "Life Savers candy",
+    "sources": [
+      "https://wackypacks.com/stickers/10th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os10-lox": {
+    "name": "Lox",
+    "series": "os10",
+    "product": "Lux soap",
+    "sources": [
+      "https://wackypacks.com/stickers/10th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os10-milk-of-amnesia": {
+    "name": "Milk of Amnesia",
+    "series": "os10",
+    "product": "Phillips’ Milk of Magnesia",
+    "sources": [
+      "https://wackypacks.com/stickers/10th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os10-mold-power": {
+    "name": "Mold Power",
+    "series": "os10",
+    "product": "Cold Power detergent",
+    "sources": [
+      "https://wackypacks.com/stickers/10th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os10-mountain-goo": {
+    "name": "Mountain Goo",
+    "series": "os10",
+    "product": "Mountain Dew",
+    "sources": [
+      "https://wackypacks.com/stickers/10th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os10-oscar-moron": {
+    "name": "Oscar Moron",
+    "series": "os10",
+    "product": "Oscar Mayer bacon",
+    "sources": [
+      "https://wackypacks.com/stickers/10th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os10-painters": {
+    "name": "Painters",
+    "series": "os10",
+    "product": "Planters mixed nuts",
+    "sources": [
+      "https://wackypacks.com/stickers/10th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os10-pepto-dismal": {
+    "name": "Pepto-Dismal",
+    "series": "os10",
+    "product": "Pepto-Bismol",
+    "sources": [
+      "https://wackypacks.com/stickers/10th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os10-pooped-ridge-farms": {
+    "name": "Pooped Ridge Farms",
+    "series": "os10",
+    "product": "Pepperidge Farm",
+    "sources": [
+      "https://wackypacks.com/stickers/10th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os10-pupsi-cola": {
+    "name": "Pupsi-Cola",
+    "series": "os10",
+    "product": "Pepsi-Cola",
+    "sources": [
+      "https://wackypacks.com/stickers/10th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os10-scary-jane": {
+    "name": "Scary Jane",
+    "series": "os10",
+    "product": "Mary Jane candy",
+    "sources": [
+      "https://wackypacks.com/stickers/10th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os10-stove-glop": {
+    "name": "Stove Glop",
+    "series": "os10",
+    "product": "Stove Top stuffing",
+    "sources": [
+      "https://wackypacks.com/stickers/10th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os10-sunsweat": {
+    "name": "Sunsweat",
+    "series": "os10",
+    "product": "Sunsweet prune juice",
+    "sources": [
+      "https://wackypacks.com/stickers/10th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os10-tic-toc": {
+    "name": "Tic-Toc",
+    "series": "os10",
+    "product": "Tic Tac mints",
+    "sources": [
+      "https://wackypacks.com/stickers/10th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os10-underworld": {
+    "name": "Underworld",
+    "series": "os10",
+    "product": "Underwood ham",
+    "sources": [
+      "https://wackypacks.com/stickers/10th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "os10-uncle-bums": {
+    "name": "Uncle Bum's",
+    "series": "os10",
+    "product": "Uncle Ben’s rice",
+    "sources": [
+      "https://wackypacks.com/stickers/10th_series/",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "wb1-ajerx": {
+    "name": "Ajerx",
+    "series": "wb1",
+    "product": "Ajax cleanser",
+    "sources": [
+      "https://wackypacks.com/stickers/wonderbread/wb1.html",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "wb1-awful-bits": {
+    "name": "Awful Bits",
+    "series": "wb1",
+    "product": "Post Alpha-Bits cereal",
+    "sources": [
+      "https://wackypacks.com/stickers/wonderbread/wb1.html",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "wb1-blecch": {
+    "name": "Blecch",
+    "series": "wb1",
+    "product": "Breck shampoo",
+    "sources": [
+      "https://wackypacks.com/stickers/wonderbread/wb1.html",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "wb1-blunder-bread": {
+    "name": "Blunder Bread",
+    "series": "wb1",
+    "product": "Wonder Bread",
+    "sources": [
+      "https://wackypacks.com/stickers/wonderbread/wb1.html",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "wb1-boohoo": {
+    "name": "Boohoo",
+    "series": "wb1",
+    "product": "Yoo-hoo chocolate drink",
+    "sources": [
+      "https://wackypacks.com/stickers/wonderbread/wb1.html",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "wb1-botch-tape": {
+    "name": "Botch Tape",
+    "series": "wb1",
+    "product": "Scotch tape",
+    "sources": [
+      "https://wackypacks.com/stickers/wonderbread/wb1.html",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "wb1-busted-finger": {
+    "name": "Busted-Finger",
+    "series": "wb1",
+    "product": "Butterfinger candy bar",
+    "sources": [
+      "https://wackypacks.com/stickers/wonderbread/wb1.html",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "wb1-crust": {
+    "name": "Crust",
+    "series": "wb1",
+    "product": "Crest toothpaste",
+    "sources": [
+      "https://wackypacks.com/stickers/wonderbread/wb1.html",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "wb1-drowny": {
+    "name": "Drowny",
+    "series": "wb1",
+    "product": "Downy fabric softener",
+    "sources": [
+      "https://wackypacks.com/stickers/wonderbread/wb1.html",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "wb1-fink": {
+    "name": "Fink",
+    "series": "wb1",
+    "product": "Wink soda",
+    "sources": [
+      "https://wackypacks.com/stickers/wonderbread/wb1.html",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "wb1-fish-bone": {
+    "name": "Fish-Bone",
+    "series": "wb1",
+    "product": "Wish-Bone salad dressing",
+    "sources": [
+      "https://wackypacks.com/stickers/wonderbread/wb1.html",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "wb1-fright-guard": {
+    "name": "Fright Guard",
+    "series": "wb1",
+    "product": "Right Guard deodorant",
+    "sources": [
+      "https://wackypacks.com/stickers/wonderbread/wb1.html",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "wb1-gloom": {
+    "name": "Gloom",
+    "series": "wb1",
+    "product": "Gleem toothpaste",
+    "sources": [
+      "https://wackypacks.com/stickers/wonderbread/wb1.html",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "wb1-jail-o": {
+    "name": "Jail-O",
+    "series": "wb1",
+    "product": "Jell-O",
+    "sources": [
+      "https://wackypacks.com/stickers/wonderbread/wb1.html",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "wb1-liptorn": {
+    "name": "Liptorn",
+    "series": "wb1",
+    "product": "Lipton soup",
+    "sources": [
+      "https://wackypacks.com/stickers/wonderbread/wb1.html",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "wb1-log-cave-in": {
+    "name": "Log Cave In",
+    "series": "wb1",
+    "product": "Log Cabin syrup",
+    "sources": [
+      "https://wackypacks.com/stickers/wonderbread/wb1.html",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "wb1-mrs-klean": {
+    "name": "Mrs. Klean",
+    "series": "wb1",
+    "product": "Mr. Clean",
+    "sources": [
+      "https://wackypacks.com/stickers/wonderbread/wb1.html",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "wb1-mutts": {
+    "name": "Mutt's",
+    "series": "wb1",
+    "product": "Mott’s apple juice",
+    "sources": [
+      "https://wackypacks.com/stickers/wonderbread/wb1.html",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "wb1-neveready": {
+    "name": "Neveready",
+    "series": "wb1",
+    "product": "Eveready batteries",
+    "sources": [
+      "https://wackypacks.com/stickers/wonderbread/wb1.html",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "wb1-plastered-peanuts": {
+    "name": "Plastered Peanuts",
+    "series": "wb1",
+    "product": "Planters peanuts",
+    "sources": [
+      "https://wackypacks.com/stickers/wonderbread/wb1.html",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "wb1-rabid-shave": {
+    "name": "Rabid Shave",
+    "series": "wb1",
+    "product": "Rapid Shave",
+    "sources": [
+      "https://wackypacks.com/stickers/wonderbread/wb1.html",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "wb1-sledge": {
+    "name": "Sledge",
+    "series": "wb1",
+    "product": "Pledge furniture polish",
+    "sources": [
+      "https://wackypacks.com/stickers/wonderbread/wb1.html",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "wb1-wormy-packages": {
+    "name": "Wormy Packages",
+    "series": "wb1",
+    "product": "Topps Wacky Packages",
+    "sources": [
+      "https://wackypacks.com/stickers/wonderbread/wb1.html",
+      "https://wackypacks.com/stickers/real_products_text.html"
+    ]
+  },
+  "ans2-goodbye-kitty": {
+    "name": "Goodbye Kitty",
+    "series": "ans2",
+    "product": "Hello Kitty",
+    "sources": [
+      "https://wackypacks.com/stickers/2nd_2005/",
+      "https://wackypacks.com/realproductsscans/2005/"
+    ],
+    "number": "1"
+  },
+  "ans2-blisterine-pocket-pox": {
+    "name": "Blisterine Pocket Pox",
+    "series": "ans2",
+    "product": "Listerine PocketPaks",
+    "sources": [
+      "https://wackypacks.com/stickers/2nd_2005/",
+      "https://wackypacks.com/realproductsscans/2005/"
+    ],
+    "number": "3"
+  },
+  "ans2-stiffer-dusters": {
+    "name": "Stiffer Dusters",
+    "series": "ans2",
+    "product": "Swiffer Dusters",
+    "sources": [
+      "https://wackypacks.com/stickers/2nd_2005/",
+      "https://wackypacks.com/realproductsscans/2005/"
+    ],
+    "number": "4"
+  },
+  "ans2-organ-spray": {
+    "name": "Organ Spray",
+    "series": "ans2",
+    "product": "Ocean Spray juice",
+    "sources": [
+      "https://wackypacks.com/stickers/2nd_2005/",
+      "https://wackypacks.com/realproductsscans/2005/"
+    ],
+    "number": "5"
+  },
+  "ans2-fool-iced-tea": {
+    "name": "Fool Iced Tea",
+    "series": "ans2",
+    "product": "Cool iced tea",
+    "sources": [
+      "https://wackypacks.com/stickers/2nd_2005/",
+      "https://wackypacks.com/realproductsscans/2005/"
+    ],
+    "number": "7"
+  },
+  "ans2-tired": {
+    "name": "Tired",
+    "series": "ans2",
+    "product": "Tide detergent",
+    "sources": [
+      "https://wackypacks.com/stickers/2nd_2005/",
+      "https://wackypacks.com/realproductsscans/2005/"
+    ],
+    "number": "8"
+  },
+  "ans2-starducks-coffee": {
+    "name": "Starducks Coffee",
+    "series": "ans2",
+    "product": "Starbucks coffee",
+    "sources": [
+      "https://wackypacks.com/stickers/2nd_2005/",
+      "https://wackypacks.com/realproductsscans/2005/"
+    ],
+    "number": "10"
+  },
+  "ans2-thefty": {
+    "name": "Thefty",
+    "series": "ans2",
+    "product": "Hefty trash bags",
+    "sources": [
+      "https://wackypacks.com/stickers/2nd_2005/",
+      "https://wackypacks.com/realproductsscans/2005/"
+    ],
+    "number": "13"
+  },
+  "ans2-snoritos": {
+    "name": "Snoritos",
+    "series": "ans2",
+    "product": "Doritos tortilla chips",
+    "sources": [
+      "https://wackypacks.com/stickers/2nd_2005/",
+      "https://wackypacks.com/realproductsscans/2005/"
+    ],
+    "number": "14"
+  },
+  "ans2-slobway": {
+    "name": "Slobway",
+    "series": "ans2",
+    "product": "Subway sandwiches",
+    "sources": [
+      "https://wackypacks.com/stickers/2nd_2005/",
+      "https://wackypacks.com/realproductsscans/2005/"
+    ],
+    "number": "16"
+  },
+  "ans2-fedup": {
+    "name": "FedUp",
+    "series": "ans2",
+    "product": "FedEx",
+    "sources": [
+      "https://wackypacks.com/stickers/2nd_2005/",
+      "https://wackypacks.com/realproductsscans/2005/"
+    ],
+    "number": "18"
+  },
+  "ans2-sweatin-fish": {
+    "name": "Sweatin' Fish",
+    "series": "ans2",
+    "product": "Swedish Fish candy",
+    "sources": [
+      "https://wackypacks.com/stickers/2nd_2005/",
+      "https://wackypacks.com/realproductsscans/2005/"
+    ],
+    "number": "21"
+  },
+  "ans2-spores": {
+    "name": "S'pores",
+    "series": "ans2",
+    "product": "Hershey’s S’mores",
+    "sources": [
+      "https://wackypacks.com/stickers/2nd_2005/",
+      "https://wackypacks.com/realproductsscans/2005/"
+    ],
+    "number": "23"
+  },
+  "ans2-aquafinal": {
+    "name": "Aquafinal",
+    "series": "ans2",
+    "product": "Aquafina bottled water",
+    "sources": [
+      "https://wackypacks.com/stickers/2nd_2005/",
+      "https://wackypacks.com/realproductsscans/2005/"
+    ],
+    "number": "26"
+  },
+  "ans2-albertos-bo5": {
+    "name": "Alberto's BO5",
+    "series": "ans2",
+    "product": "Alberto VO5",
+    "sources": [
+      "https://wackypacks.com/stickers/2nd_2005/",
+      "https://wackypacks.com/realproductsscans/2005/"
+    ],
+    "number": "27"
+  },
+  "ans2-mrs-rash": {
+    "name": "Mrs. Rash",
+    "series": "ans2",
+    "product": "Mrs. Dash seasoning",
+    "sources": [
+      "https://wackypacks.com/stickers/2nd_2005/",
+      "https://wackypacks.com/realproductsscans/2005/"
+    ],
+    "number": "28"
+  },
+  "ans2-orangutina": {
+    "name": "Orangutina",
+    "series": "ans2",
+    "product": "Orangina",
+    "sources": [
+      "https://wackypacks.com/stickers/2nd_2005/",
+      "https://wackypacks.com/realproductsscans/2005/"
+    ],
+    "number": "29"
+  },
+  "ans2-chokin-in-the-sea": {
+    "name": "Chokin' in the Sea",
+    "series": "ans2",
+    "product": "Chicken of the Sea tuna",
+    "sources": [
+      "https://wackypacks.com/stickers/2nd_2005/",
+      "https://wackypacks.com/realproductsscans/2005/"
+    ],
+    "number": "31"
+  },
+  "ans2-pig-newtons": {
+    "name": "Pig Newtons",
+    "series": "ans2",
+    "product": "Fig Newtons",
+    "sources": [
+      "https://wackypacks.com/stickers/2nd_2005/",
+      "https://wackypacks.com/realproductsscans/2005/"
+    ],
+    "number": "33"
+  },
+  "ans2-punchables": {
+    "name": "Punchables",
+    "series": "ans2",
+    "product": "Lunchables",
+    "sources": [
+      "https://wackypacks.com/stickers/2nd_2005/",
+      "https://wackypacks.com/realproductsscans/2005/"
+    ],
+    "number": "34"
+  },
+  "ans2-old-metal-files": {
+    "name": "Old Metal Files",
+    "series": "ans2",
+    "product": "Gold Medal flour",
+    "sources": [
+      "https://wackypacks.com/stickers/2nd_2005/",
+      "https://wackypacks.com/realproductsscans/2005/"
+    ],
+    "number": "36"
+  },
+  "ans2-creeps": {
+    "name": "Creeps",
+    "series": "ans2",
+    "product": "Peeps marshmallows",
+    "sources": [
+      "https://wackypacks.com/stickers/2nd_2005/",
+      "https://wackypacks.com/realproductsscans/2005/"
+    ],
+    "number": "37"
+  },
+  "ans2-soggy-bottom-wet-pants": {
+    "name": "Soggy Bottom Wet Pants",
+    "series": "ans2",
+    "product": "SpongeBob SquarePants doll",
+    "sources": [
+      "https://wackypacks.com/stickers/2nd_2005/",
+      "https://wackypacks.com/realproductsscans/2005/"
+    ],
+    "number": "42"
+  },
+  "ans2-blister": {
+    "name": "Blister",
+    "series": "ans2",
+    "product": "Twister game",
+    "sources": [
+      "https://wackypacks.com/stickers/2nd_2005/",
+      "https://wackypacks.com/realproductsscans/2005/"
+    ],
+    "number": "43"
+  },
+  "ans2-epoxy": {
+    "name": "EpOxy",
+    "series": "ans2",
+    "product": "Oxy acne treatment",
+    "sources": [
+      "https://wackypacks.com/stickers/2nd_2005/",
+      "https://wackypacks.com/realproductsscans/2005/"
+    ],
+    "number": "46"
+  },
+  "ans2-little-geezers": {
+    "name": "Little Geezer's",
+    "series": "ans2",
+    "product": "Little Caesars pizza",
+    "sources": [
+      "https://wackypacks.com/stickers/2nd_2005/",
+      "https://wackypacks.com/realproductsscans/2005/"
+    ],
+    "number": "47"
+  },
+  "ans2-gums": {
+    "name": "Gums",
+    "series": "ans2",
+    "product": "Tums",
+    "sources": [
+      "https://wackypacks.com/stickers/2nd_2005/",
+      "https://wackypacks.com/realproductsscans/2005/"
+    ],
+    "number": "49"
+  },
+  "ans2-skunkist": {
+    "name": "Skunkist",
+    "series": "ans2",
+    "product": "Sunkist soda",
+    "sources": [
+      "https://wackypacks.com/stickers/2nd_2005/",
+      "https://wackypacks.com/realproductsscans/2005/"
+    ],
+    "number": "52"
+  },
+  "ans2-hairy-combs": {
+    "name": "Hairy Combs",
+    "series": "ans2",
+    "product": "Honeycomb cereal",
+    "sources": [
+      "https://wackypacks.com/stickers/2nd_2005/",
+      "https://wackypacks.com/realproductsscans/2005/"
+    ],
+    "number": "53"
+  },
+  "ans2-unlucky-charms": {
+    "name": "Unlucky Charms",
+    "series": "ans2",
+    "product": "Lucky Charms cereal",
+    "sources": [
+      "https://wackypacks.com/stickers/2nd_2005/",
+      "https://wackypacks.com/realproductsscans/2005/"
+    ],
+    "number": "54"
+  },
+  "ans2-plop-on-pop": {
+    "name": "Plop on Pop",
+    "series": "ans2",
+    "product": "Hop on Pop book",
+    "sources": [
+      "https://wackypacks.com/stickers/2nd_2005/",
+      "https://wackypacks.com/realproductsscans/2005/"
+    ],
+    "number": "B4"
+  },
+  "ans2-chairman": {
+    "name": "Chairman",
+    "series": "ans2",
+    "product": "Charmin toilet paper",
+    "sources": [
+      "https://wackypacks.com/stickers/2nd_2005/",
+      "https://wackypacks.com/realproductsscans/2005/"
+    ],
+    "number": "B5"
+  },
+  "ans2-done-in": {
+    "name": "Done In",
+    "series": "ans2",
+    "product": "Dannon yogurt",
+    "sources": [
+      "https://wackypacks.com/stickers/2nd_2005/",
+      "https://wackypacks.com/realproductsscans/2005/"
+    ],
+    "number": "B6"
+  },
+  "ans2-snout": {
+    "name": "Snout",
+    "series": "ans2",
+    "product": "Shout stain remover",
+    "sources": [
+      "https://wackypacks.com/stickers/2nd_2005/",
+      "https://wackypacks.com/realproductsscans/2005/"
+    ],
+    "number": "B7"
+  }
+}
