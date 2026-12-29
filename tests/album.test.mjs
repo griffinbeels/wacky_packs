@@ -93,6 +93,20 @@ test('Numbered sticker backs can finish a picture without adding to the card cou
   assert.equal(total.n,9)
   assert.equal(total.cost,total.grouped)
 })
+test('Every known puzzle has a finished reference picture independent of the cards',()=>{
+  const boards=model.boards.concat(model.modern)
+  assert.equal(boards.length,13)
+  assert.equal(new Set(boards.map(b=>b.preview.file)).size,boards.length)
+  for(const board of boards)assert.match(board.preview.source,/^https:\/\//)
+  const without=indexAlbum(assemble({...source,previews:{}}).data)
+  for(const p of [photoAlbum(),makeProfile('River')]){
+    const summary=data=>{
+      const {n,complete,cost,grouped}=summarize(data,p)
+      return [n,complete,cost,grouped]
+    }
+    assert.deepEqual(summary(model),summary(without))
+  }
+})
 test('The builder rejects duplicate photos, missing references and malformed puzzle maps',()=>{
   const broken=structuredClone(source)
   broken.puzzles.worm.pieces[4][0].photo='6148-1'

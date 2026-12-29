@@ -2,6 +2,8 @@
 
 [The first wrapper logo](https://commons.wikimedia.org/wiki/File:Wacky_packages_logo.png) is a Topps mark. The archive credits the original wrappers. This independent fan album has no connection with Topps. The card photographs belong to the photographer. The artwork on the cards belongs to its creators and rights holders. No example card or mark is part of a software license.
 
+[Finished puzzle pictures](puzzle-art.md) come from two collector archives. Each picture links to its source in the zoom view.
+
 [Bangers](https://github.com/googlefonts/bangers) supplies the comic titles under the [SIL Open Font License](../site/fonts/OFL.txt). The [Latin WOFF2 file](https://fonts.gstatic.com/s/bangers/v25/FeVQS0BTqb0h60ACH55Q2J5hm24.woff2) is embedded in `site/css/font.css` so a downloaded site opens with the same lettering. The patterned wallpaper, binder, rings, controls and navigation symbols are local CSS and SVG.
 
 The worm is an original decoration, separate from the collection. The built-in OpenAI image generator created it with transparency. The web copy is [worm.webp](../site/art/worm.webp), with [a small icon](../site/art/icon.webp) for browser tabs. The prompt was

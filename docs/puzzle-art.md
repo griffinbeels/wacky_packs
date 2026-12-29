@@ -4,7 +4,7 @@ Use these pictures to see how the pieces fit. The [preview list](../collection/p
 
 [Lost Wackys](https://www.lostwackys.com/Wacky-Packages/4th-series/puzzlea.htm) shows all nine pieces of each vintage puzzle. The [vintage checklist index](https://wackypackages.org/checklists/) confirms the series and title. The checklist text or paper changed in Series 4, 6, 8 and 10. Each of those series kept the same picture across its two checklists.
 
-Topps printed a small picture of each finished 2005 puzzle on the back of another sticker. The [All-New 2 gallery](https://wackypackages.org/stickers/2nd_2005/) on Greg Grant’s Wacky Packages site shows those backs. See the [sticker numbers](reference.md#the-extra-stickers-from-2005) for the nine pieces in each puzzle.
+Topps printed a small picture of each finished 2005 puzzle on the back of another sticker. The [All-New 2 gallery](https://wackypackages.org/stickers/2nd_2005/) on Greg Grant’s Wacky Packages site shows those backs. See the [sticker numbers](https://www.nslists.com/wackyan2.htm) for the nine pieces in each puzzle.
 
 | Series | Picture and source page | Original scan |
 | --- | --- | --- |

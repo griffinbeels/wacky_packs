@@ -4,7 +4,7 @@ import {readFileSync,writeFileSync} from 'node:fs'
 import {join} from 'node:path'
 
 export function readCollection(root) {
-  const names = ['album','frames','stickers','series','puzzles','unplaced','wants','market']
+  const names = ['album','frames','stickers','series','puzzles','previews','unplaced','wants','market']
   return Object.fromEntries(names.map(key => [
     key, JSON.parse(readFileSync(join(root,'collection',key+'.json'),'utf8'))
   ]))
@@ -13,7 +13,7 @@ export function readCollection(root) {
 const validKey = /^[a-z0-9][a-z0-9-]*$/
 const validRotation = angle => [0,90,180,270].includes(angle ?? 0)
 
-export function assemble({album,frames,stickers,series,puzzles,unplaced,wants,market}) {
+export function assemble({album,frames,stickers,series,puzzles,previews={},unplaced,wants,market}) {
   assert.equal(album.schema, 1)
   assert.equal(frames.version, 1)
   assert.equal(market.currency, 'USD')
@@ -99,11 +99,13 @@ export function assemble({album,frames,stickers,series,puzzles,unplaced,wants,ma
     add({...c,id,kind:'unknown',copies:[{photo:id,rotate:0}],confidence:'uncertain'})
   }
   assert.equal(remaining.size,0,'Uncatalogued photos: '+[...remaining].join(', '))
+  const boardIds=new Set(Object.keys(boards))
   for (const [id,family] of Object.entries(album.stickersWithPuzzles||{})){
     assert(series[id],'Missing sticker family '+id)
     const members = new Set(cards.filter(c=>c.series===id && c.number).map(c=>c.number))
     const used = new Set()
     for(const [name,numbers] of Object.entries(family.boards)){
+      boardIds.add(id+'-'+name.toLowerCase())
       assert(Array.isArray(numbers)&&numbers.length===9,'Invalid '+name+' puzzle layout in '+id)
       for(const number of numbers){
         assert(members.has(String(number))&&!used.has(String(number)),'Unknown or repeated '+id+' number '+number)
@@ -111,11 +113,16 @@ export function assemble({album,frames,stickers,series,puzzles,unplaced,wants,ma
       }
     }
   }
+  for(const [id,art] of Object.entries(previews)){
+    assert(validKey.test(id)&&boardIds.has(id),'Unknown puzzle preview '+id)
+    assert.equal(art.file,'art/puzzles/'+id+'.jpg','Invalid puzzle image path')
+    assert(/^https:\/\//.test(art.source),'Missing puzzle picture source '+id)
+  }
   for(const id of album.cover) assert(order.has(id),'Missing cover photo '+id)
   cards.sort((a,b)=>a.order-b.order)
   const {asOf,currency,sources}=market
   for(const item of Object.values(sources)) if(item.url) assert(/^https?:\/\//.test(item.url))
-  return {data:{album,pages,cards,series,boards,market:{asOf,currency,sources,quotes}},references}
+  return {data:{album,pages,cards,series,boards,previews,market:{asOf,currency,sources,quotes}},references}
 }
 
 // Plain scripts also let someone open a downloaded copy without a local server.

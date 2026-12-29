@@ -2,12 +2,12 @@
 
 [Open the album](https://griffinbeels.github.io/wacky_packs/) · [See Kim’s binder](https://griffinbeels.github.io/wacky_packs/#album) · [Make a separate album](docs/new-album.md)
 
-Kim started collecting when she was four. These 41 photographs keep her binder in page order, right down to the last loose cards. Turn the page, look at the print up close and see which pieces form a picture.
+Kim started collecting when she was four. These 41 photographs keep her binder in page order, right down to the last loose cards. Turn a page, look at the print up close and see which pieces form a picture.
 
 ## Open a binder
 
-* **Kim** can enter Kim or Kimmery and answer **Yes** to “Are you Griffin’s mom?” The site remembers the name on that device.
-* **Friends** can use the view link above. For a fresh binder, enter another name or answer **No**. Search the catalogue and tap **+**. Tap the number between the buttons to enter a count.
+* [Open the album](https://griffinbeels.github.io/wacky_packs/) to start. The site remembers your name on this device.
+* **Friends** can use the view link above. To fill your own binder, search the catalogue and tap **+**. Tap the number between the buttons to enter a count.
 * **Share** makes a view-only link with the name and counts. Send a new link after making changes. The person button lets you save a backup, open a backup or switch collectors. Download a backup before you clear the browser or move to another phone.
 
 There are no accounts or server database. The name question chooses a starting collection. Anyone can see the published photos and starting counts. Edits stay in the browser that made them. A shared link cannot edit the sender’s copy.
@@ -17,9 +17,9 @@ There are no accounts or server database. The name question chooses a starting c
 The photos show **324 physical cards**. The album matches 44 front and back pairs across 368 visible pockets. It counts 212 stickers and 112 puzzle pieces or checklists. That includes 57 extra copies under the same entries. The [sticker guide](docs/reference.md) covers all 396 sticker designs in the 12 issues represented here. All 33 designs from Original Series 2 appear in the photos.
 
 * In **Binder**, swipe or use the arrows to turn a page. Tap a card to zoom, rotate, move the light or flip to a verified back. On supported phones, tap the phone symbol to turn on tilt. Drag works without a motion sensor.
-* In **Catalogue**, search by title, product or year. Sort by year or price, see missing titles and look up the sources behind an edition or rarity. A year gives the first known release of the issue. Some copies need a clearer view of the back.
-* In **Puzzles**, open a picture to see the story, each position and the separate and complete prices. Four pictures fit together. **Wormy Packages** even has two different checklists in the same picture. **Boozo** lacks the top-right and middle-right pieces. Two pieces in that group belong to **Hookey**.
-* In **Value**, compare the two ways to sell the complete puzzles. Open an individual card to check its sale dates and prices.
+* In **Catalogue**, search by title, product or year. Each desktop page has as many whole rows as the window can fit. Open **Sticker checklists** to see your progress. Sort by year or price, see missing titles and look up the sources behind an edition or rarity. A year gives the first known release of the issue. Some copies need a clearer view of the back.
+* In **Puzzles**, choose **Show full puzzle** for a [picture of the finished puzzle](docs/puzzle-art.md). You can zoom in and go back without changing your cards. Tap a puzzle to see each position, the story and the prices. Four pictures fit together. **Wormy Packages** even has two different checklists in the same picture. **Boozo** lacks the top-right and middle-right pieces. Two pieces in that group belong to **Hookey**.
+* In **Value**, choose **Puzzle prices** to compare selling the pieces and whole sets. **By series** breaks down the total. Open an individual card to check its sale dates and prices.
 
 | Complete picture | Nine individual cards | Sold as one set |
 | --- | ---: | ---: |

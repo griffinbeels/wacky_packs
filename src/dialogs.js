@@ -1,10 +1,11 @@
-import {escape as esc,icon,action,announce} from './ui.js'
+import {escape as esc,icon,action,announce,link} from './ui.js'
 import {cardRoom,cardPhoto,art,cardTotal} from './card.js'
 import {boardRoom,picture} from './collection.js'
 import {bindSales} from './evidence.js'
 import {bindTilt} from './tilt.js'
 import {about,profile,sharing,confirmRestore,numberForm} from './settings.js'
 import {quantity} from './model.js'
+import {seriesIndex} from './album.js'
 import {animate,flip} from './interactions.js'
 
 const $=id=>document.getElementById(id)
@@ -22,7 +23,8 @@ function arrange(el){
 }
 function showZoom(model,p,view){
   let image
-  if(view.board)image=picture(model,p,view.board).split('photos/t/').join('photos/')
+  if(view.full)image=`<img class="full-puzzle" src="${esc(view.board.preview.file)}" alt="${esc(view.board.name)} complete puzzle">`
+  else if(view.board)image=picture(model,p,view.board).split('photos/t/').join('photos/')
   else{
     const card=model.byId.get(view.loc.id)
     const {photo,angle}=cardPhoto(card,view.loc)
@@ -34,6 +36,7 @@ function showZoom(model,p,view){
       <button data-act="fit" class="bevel" aria-label="Fit picture to screen">Fit</button>
       ${action('larger','Zoom in','plus','tool',false)}
       <span id="zoom-label">100%</span>
+      ${view.full?link(view.board.preview.source,'Source'):''}
     </div>
     <div class="pan" tabindex="0" aria-label="Scroll to inspect the enlarged picture"><div id="zoom-photo">${image}</div></div>
   </section>`
@@ -51,7 +54,9 @@ export function dialogs(model,getProfile,refresh){
     if(!pic)return
     const area=pic.parentElement
     const wide=!!pic.querySelector('.wide,.landscape')
-    const w=Math.min(area.clientWidth-20,(area.clientHeight-20)*(wide?1.4:5/7))
+    const scan=pic.querySelector('.full-puzzle')
+    const ratio=scan?.naturalWidth?scan.naturalWidth/scan.naturalHeight:wide?1.4:5/7
+    const w=Math.min(area.clientWidth-24,(area.clientHeight-24)*ratio)
     const a=(area.scrollLeft+area.clientWidth/2)/area.scrollWidth
     const b=(area.scrollTop+area.clientHeight/2)/area.scrollHeight
     const level=active().level=Math.max(1,Math.min(5,to))
@@ -80,7 +85,7 @@ export function dialogs(model,getProfile,refresh){
     tilt?.destroy()
     tilt=null
   }
-  function render(back=false,focusAct=''){
+  function render(back=false,focusAct='',focusId=''){
     stop()
     const view=active()
     const p=getProfile()
@@ -89,7 +94,8 @@ export function dialogs(model,getProfile,refresh){
     switch(view.kind){
       case 'card':body=cardRoom(model,p,view);title=card.name;symbol='zoom';break
       case 'puzzle':body=boardRoom(model,p,view.board);title=view.board.name;symbol='puzzle';break
-      case 'zoom':body=showZoom(model,p,view);title=view.board?.name||card.name;symbol='zoom';break
+      case 'zoom':body=showZoom(model,p,view);title=view.full?view.board.name+' · Full puzzle':view.board?.name||card.name;symbol='zoom';break
+      case 'checklists':body=seriesIndex(model,p,view.series);title='Sticker checklists';symbol='list';break
       case 'about':body=about(model);title='Album help';symbol='help';break
       case 'profile':body=profile(p);title='My binder';symbol='user';break
       case 'share':body=sharing(p);title='Share';symbol='share';break
@@ -112,9 +118,20 @@ export function dialogs(model,getProfile,refresh){
     if(view.kind==='zoom'){
       dragPan(layer.querySelector('.pan'))
       zoom(view.level||2)
+      if(view.full){
+        const scan=layer.querySelector('.full-puzzle')
+        const show=()=>{
+          if(!scan.isConnected||active()!==view)return
+          zoom(view.level)
+          animate(scan,[{transform:'scale(.84) rotate(-3deg)',opacity:.4},{transform:'scale(1) rotate(0deg)',opacity:1}],390)
+        }
+        if(scan.naturalWidth)show()
+        else scan.onload=show
+      }
     }
     if(back)target.scrollTop=view.scroll||0
-    const next=layer.querySelector('[data-act="'+focusAct+'"]:not(:disabled)')
+    const identity=focusId?'[data-id="'+focusId+'"]':''
+    const next=layer.querySelector('[data-act="'+focusAct+'"]'+identity+':not(:disabled)')
     if(view.kind==='quantity'){
       $('amount').focus();$('amount').select()
     }else (next||layer.querySelector('[role=dialog]')).focus({preventScroll:true})
@@ -122,16 +139,18 @@ export function dialogs(model,getProfile,refresh){
       {transform:'translateY(14px) scale(.96)',opacity:.94},{transform:'translateY(0) scale(1)',opacity:1}
     ],240)
   }
-  function open(view){
+  // A tap or click does not focus the button in every browser.
+  function open(view,source=document.activeElement){
     if(!stack.length){
-      trigger=document.activeElement
+      trigger=source
       priorOverflow=document.body.style.overflow
       root.setAttribute('aria-hidden','true')
       root.setAttribute('inert','')
       document.body.style.overflow='hidden'
     }else{
       active().scroll=content().scrollTop
-      active().returnAct=document.activeElement?.dataset.act
+      active().returnAct=source?.dataset.act
+      active().returnId=source?.dataset.id
     }
     if(view.kind==='puzzle'&&stack.some(v=>v.kind==='puzzle'&&v.board===view.board)){
       close()
@@ -147,7 +166,7 @@ export function dialogs(model,getProfile,refresh){
   function hideTo(depth){
     if(depth>=stack.length)return
     stack.length=depth
-    if(depth){render(true,active().returnAct||'');return}
+    if(depth){render(true,active().returnAct,active().returnId);return}
     stop()
     const shade=layer.firstElementChild
     shade.classList.add('closing')
@@ -159,8 +178,11 @@ export function dialogs(model,getProfile,refresh){
     root.removeAttribute('aria-hidden')
     root.removeAttribute('inert')
     refresh()
-    if(trigger?.isConnected)trigger.focus({preventScroll:true})
-    else if(trigger?.dataset.id)root.querySelector('[data-id="'+trigger.dataset.id+'"]')?.focus({preventScroll:true})
+    let target=trigger
+    if(!target?.isConnected&&trigger?.dataset.id)target=root.querySelector('[data-id="'+trigger.dataset.id+'"]')
+    // A quantity edit can move a puzzle between groups or remove a filtered row.
+    if(!target?.getClientRects().length)target=root.querySelector('.choice[aria-pressed="true"],#query')||root.querySelector('[aria-current]')
+    target?.focus({preventScroll:true})
     trigger=null
   }
   function close(all=false){
@@ -180,7 +202,7 @@ export function dialogs(model,getProfile,refresh){
     animate(layer.querySelector('.stand'),[{opacity:.35,transform:'translateX('+(step*23)+'px)'},{opacity:1,transform:'none'}],260)
     announce(model.byId.get(view.loc.id).name)
   }
-  function handle(act){
+  function handle(act,source){
     const view=active()
     if(!view)return
     if(act==='following'||act==='prior'){move(act==='following'?1:-1);return}
@@ -200,7 +222,7 @@ export function dialogs(model,getProfile,refresh){
         announce(loc.back?'Back of card':'Front of card')
       }else animate(el,[{transform:'rotate(-90deg) scale(.78)'},{transform:'none'}],360)
     }else if(act==='zoom'||act==='expand-puzzle'){
-      open({kind:'zoom',loc:view.loc,board:view.board})
+      open({kind:'zoom',loc:view.loc,board:view.board},source)
     }else if(act==='larger'||act==='smaller'||act==='fit'){
       zoom(act==='fit'?1:view.level+(act==='larger' ? .5 : -.5))
     }

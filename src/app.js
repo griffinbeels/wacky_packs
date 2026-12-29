@@ -1,9 +1,11 @@
 import {indexAlbum,eligible,summarize,filterCards,quantity,setCount,makePages} from './model.js'
 import {profiles,fromLink,backup,restore} from './profile.js'
 import {welcome} from './welcome.js'
-import {routes,shell,binder,catalogue,results,stats,pageSize,unitLabel,seriesIndex} from './album.js'
+import {routes,shell,binder,catalogue,results,stats,unitLabel,checklistLabel} from './album.js'
+import {fitWindow,fitBook,fitCards} from './layout.js'
 import {announce} from './ui.js'
-import {pop,turn,onSwipe,copyLink} from './interactions.js'
+import {turn} from './turn.js'
+import {pop,onSwipe,copyLink} from './interactions.js'
 import {puzzles,value} from './collection.js'
 import {dialogs} from './dialogs.js'
 
@@ -13,7 +15,7 @@ const store=profiles(model,message=>announce(message,true))
 const wide=matchMedia('(min-width:840px)')
 const fresh=()=>({query:'',series:'',order:'binder',show:'all',start:0})
 const book={spread:wide.matches,page:0,order:'binder'}
-let p,tab='binder',filters=fresh(),answer=false,pending='',previous,dirty=false
+let p,tab='binder',section='',filters=fresh(),answer=false,pending='',previous,dirty=false
 const ui=dialogs(model,()=>p,refresh)
 const $=id=>document.getElementById(id)
 const find=(cmd,scope=root)=>scope.querySelector('[data-act="'+cmd+'"]')
@@ -30,6 +32,7 @@ function load(profile,ask=false){
   pending=''
   answer=ask
   tab='binder'
+  section=''
   filters=fresh()
   book.page=Number.isInteger(profile?.page)?profile.page:0
   book.order='binder'
@@ -46,9 +49,23 @@ function render(){
   }
   const totals=summarize(model,p)
   const panel=tab==='binder'?binder(model,p,book):tab==='catalogue'?catalogue(model,p,filters):
-    tab==='puzzles'?puzzles(model,p,totals):value(model,p,totals)
+    tab==='puzzles'?puzzles(model,p,totals,section):value(model,p,totals,section)
   root.innerHTML=shell(model,p,totals,tab,panel,store.isTemporary())
+  layout(true)
   document.title=p.name+'’s '+routes[tab][0]+' · Wacky Packages'
+}
+function layout(initial=false){
+  if(!p)return
+  fitWindow(root.firstElementChild)
+  if(tab==='binder')fitBook($('book'))
+  if(tab==='catalogue'){
+    const size=fitCards($('cards'))
+    if(initial||size!==filters.size){
+      if(filters.size&&size!==filters.size)filters.start=Math.floor(filters.start/size)*size
+      filters.size=size
+      search('',false)
+    }
+  }
 }
 function refresh(){
   if(!dirty)return
@@ -58,6 +75,7 @@ function refresh(){
 function go(target){
   if(!p || !routes[target])return
   const changed=tab!==target
+  if(changed)section=''
   tab=target
   render()
   window.scrollTo(0,0)
@@ -66,22 +84,32 @@ function go(target){
     announce(routes[target][0])
   }
 }
-function search(keepFocus){
+function search(keepFocus,speak=true){
   if(!p||tab!=='catalogue')return
-  $('results').innerHTML=results(model,p,filters)
-  if(keepFocus)focus(find(keepFocus,$('results')))
-  announce($('results').querySelector('.result-top').innerText)
+  const {pager,entries,count,paged}=results(model,p,filters)
+  $('pager').innerHTML=pager
+  $('cards').innerHTML=entries
+  $('cards').className='entry-list'
+  const bottom=$('results').querySelector('.result-bottom')
+  bottom.innerHTML=paged?pager:''
+  if(keepFocus){
+    const button=find(keepFocus,$('pager'))
+    focus(button&&!button.disabled?button:$('pager').querySelector('button:enabled')||$('query'))
+  }
+  if(speak)announce(count)
 }
 function page(newPage,source){
   if(!p||tab!=='binder'||ui.active()||newPage<0||newPage>=book.pageMax||newPage===book.page)return
   const direction=Math.sign(newPage-book.page)
+  const before=$('book')
   book.page=newPage
   $('panel').innerHTML=binder(model,p,book)
+  fitBook($('book'))
   if(book.order==='binder'){
     p.page=book.page
     store.save(p,{page:true})
   }
-  turn(direction)
+  turn(before,$('book'),direction)
   if(source){
     const el=source==='jump'?$('jump'):find(source)
     focus(el?.disabled?$('jump'):el)
@@ -108,9 +136,7 @@ function updateCounts(c,n){
     pop(value)
   }
   for(const target of document.querySelectorAll('[data-unit="'+c.id+'"]'))target.innerHTML=unitLabel(model,c,n,p,+target.dataset.index)
-  if($('checklists'))$('checklists').innerHTML=seriesIndex(model,p)
-  if($('set-count'))$('set-count').textContent=model.cards.filter(row=>
-    row.kind==='sticker'&&row.series===filters.series&&quantity(row,p)>0).length
+  if($('checklists'))$('checklists').innerHTML=checklistLabel(model,p,filters.series)
   if(ui.active())dirty=true
   // Never let filtering move the next +/- under a finger that is still tapping.
   ui.update(c,n,tally)
@@ -168,13 +194,13 @@ function openCard(button){
   else sequence=[loc]
   let i=sequence.findIndex(x=>x.id===id&&(!loc.photo||x.photo===loc.photo))
   if(i<0){sequence=[loc];i=0}
-  ui.open({kind:'card',sequence,i,loc})
+  ui.open({kind:'card',sequence,i,loc},button)
 }
 document.addEventListener('submit',event=>{
   event.preventDefault()
   if(event.target.id==='name-form'){
     pending=$('your-name').value.trim()
-    if(!pending){announce('Type your first name to open your binder.',true);$('your-name').focus();return}
+    if(!pending){announce('Enter a name.',true);$('your-name').focus();return}
     if(eligible(pending,model.album)){answer=true;render();return}
     load(store.load(pending,false))
   }else if(event.target.id==='quantity-form'){
@@ -187,7 +213,7 @@ document.addEventListener('click',async event=>{
   if(!el||el.disabled||event.defaultPrevented)return
   const {act,id}=el.dataset
   if(ui.active()&&root.contains(el))return
-  if(act==='about'){ui.open({kind:'about'});return}
+  if(act==='about'){ui.open({kind:'about'},el);return}
   if(act==='visit'){startSharingView('#album');return}
   if(act==='resume'){load(previous);return}
   if(act==='my'){startSharingView('');return}
@@ -196,7 +222,7 @@ document.addEventListener('click',async event=>{
   if(act==='close'){ui.close();return}
   if(!p)return
   if(routes[act]){go(act);return}
-  if(act==='profile'||act==='share'){ui.open({kind:act});return}
+  if(act==='profile'||act==='share'){ui.open({kind:act},el);return}
   if(act==='switch'){
     previous=p
     ui.dismiss()
@@ -218,25 +244,37 @@ document.addEventListener('click',async event=>{
     catch(err){if(err.name!=='AbortError')copyLink($('share-link'))}
     return
   }
+  if(act==='checklists'){ui.open({kind:'checklists',series:filters.series},el);return}
   if(act==='find'){catalogueWith({show:'owned'});$('query').focus();return}
   if(act==='reset-filters'){catalogueWith({});return}
   if(act==='prev'||act==='next'){roll(act==='next'?1:-1,act);return}
   if(act==='more-list'||act==='back-list'){
     const next=act==='more-list'&&filters.nextId?
       filterCards(model,p,filters).findIndex(c=>c.id===filters.nextId):-1
-    filters.start=next>=0?next:filters.start+(act==='more-list'?1:-1)*pageSize
+    filters.start=next>=0?next:filters.start+(act==='more-list'?1:-1)*filters.size
     search(act)
-    $('results').scrollIntoView({block:'start'})
+    if(!root.querySelector('.fitted'))$('results').scrollIntoView({block:'start'})
     return
   }
   if(act==='less'||act==='more'||act==='quantity'){
     const c=model.byId.get(el.closest('[data-for]').dataset.for)
-    if(act==='quantity')ui.open({kind:'quantity',card:c})
+    if(act==='quantity')ui.open({kind:'quantity',card:c},el)
     else setQuantity(c,quantity(c,p)+(act==='more'?1:-1))
     return
   }
   if(act==='card'){openCard(el);return}
-  if(act==='puzzle'){ui.open({kind:'puzzle',board:model.boards.find(b=>b.id===id)});return}
+  if(act==='section'){
+    section=el.dataset.key
+    for(const button of root.querySelectorAll('.choice'))button.setAttribute('aria-pressed',String(el===button))
+    for(const group of root.querySelectorAll('[data-section]'))group.hidden=group.dataset.section!==section
+    return
+  }
+  if(act==='reveal'){
+    const board=model.boards.concat(model.modern).find(b=>b.id===id)
+    if(board?.preview)ui.open({kind:'zoom',board,level:1,full:true},el)
+    return
+  }
+  if(act==='puzzle'){ui.open({kind:'puzzle',board:model.boards.find(b=>b.id===id)},el);return}
   if(act==='filter'){
     ui.dismiss()
     catalogueWith({series:el.dataset.series||'',show:el.dataset.show||'all',order:el.dataset.order||'binder'})
@@ -252,9 +290,11 @@ document.addEventListener('change',event=>{
   if(id==='jump')page(+value,'jump')
   else if(id==='book-sort'){
     book.order=value;book.page=value==='binder'?p.page:0
-    render();turn(1);focus($('book-sort'))
+    render();focus($('book-sort'))
   }else if(['series','show','order'].includes(id)){
-    filters[id]=value;filters.start=0;search()
+    filters[id]=value;filters.start=0
+    if(id==='series')$('checklists').innerHTML=checklistLabel(model,p,value)
+    search()
   }else if(id==='file'){upload(event.target.files[0]);event.target.value=''}
   else ui.change(id,value)
 })
@@ -276,6 +316,11 @@ wide.addListener(event=>{
   book.spread=event.matches
   if(p&&tab==='binder'&&!ui.active())render()
   else if(p)dirty=true
+})
+let resize
+window.addEventListener('resize',()=>{
+  cancelAnimationFrame(resize)
+  resize=requestAnimationFrame(()=>layout())
 })
 window.addEventListener('storage',e=>{
   const latest=store.changed(p,e.key)

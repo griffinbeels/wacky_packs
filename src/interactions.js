@@ -5,18 +5,6 @@ export function animate(el,frames,ms=280,delay=0){
   if(!el || !el.animate || reduced())return
   return el.animate(frames,{duration:ms,easing:'cubic-bezier(.3,0,.22,1)',fill:'backwards',delay})
 }
-export function turn(direction){
-  const el=document.getElementById('book')
-  if(!el)return
-  const leaves=el.querySelectorAll('.sleeve')
-  const leaf=leaves[direction>0?leaves.length-1:0]
-  leaf.style.transformOrigin=direction<0?'right center':'left center'
-  animate(leaf,[
-    {transform:'perspective(1400px) rotateY('+(-65*direction)+'deg)',opacity:.25},
-    {transform:'perspective(1400px) rotateY('+(3*direction)+'deg)',opacity:1,offset:.8},
-    {transform:'perspective(1400px) rotateY(0)',opacity:1}
-  ],380)
-}
 // Keep the old photo on screen until the new side faces the reader.
 export function flip(before,after,direction){
   if(!before||!after?.animate||reduced())return

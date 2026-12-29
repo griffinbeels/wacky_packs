@@ -77,7 +77,7 @@ function blankCollection(source, owner) {
   }
   return {
     album, frames: { version: 1, previewWidth: 900, pages: {} },
-    series, wants, stickers: {}, puzzles, unplaced: {}, market
+    series, wants, stickers: {}, puzzles, previews: source.previews, unplaced: {}, market
   }
 }
 
@@ -88,7 +88,7 @@ function publicFiles() {
     '.gitignore', 'package-lock.json', 'site/index.html', 'site/.nojekyll',
     'site/art/doodles.svg', 'site/art/icon.webp', 'site/art/wacky-packages.png',
     'site/art/worm.webp', 'site/fonts/OFL.txt', 'site/binder.js',
-    'docs/new-album.md', 'docs/data.md', 'docs/artwork.md',
+    'docs/new-album.md', 'docs/data.md', 'docs/artwork.md', 'docs/puzzle-art.md',
     'tools/build.mjs', 'tools/catalogue.mjs', 'tools/serve.mjs', 'tools/new-album.mjs', 'tools/smoke.mjs',
     'tools/market/check.mjs', 'tools/reference/check.mjs', 'tools/photos/package.json',
     'tools/photos/package-lock.json', 'tools/photos/check.mjs', 'tools/photos/import.mjs',
@@ -120,6 +120,7 @@ function create(target, owner) {
   const collection = blankCollection(readCollection(root), owner)
   const checked = assemble(collection)
   const files = publicFiles()
+  for (const art of Object.values(checked.data.previews)) files.push('site/' + art.file)
   const photos = read('docs/photos.md').split('## Notes on this album')[0]
     .replace('The site already has its card pictures. ', '')
   const priceGuide = read('docs/market.md').split('## Updating prices')[1]?.split('\n## ')[0]

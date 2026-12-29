@@ -35,6 +35,10 @@ test('A new project starts empty, opens offline and can be copied again', t => {
   assert.deepEqual(output.stickers, {})
   assert.deepEqual(output.unplaced, {})
   assert.deepEqual(output.series, initial.series)
+  assert.deepEqual(output.previews, initial.previews)
+  for (const image of Object.values(output.previews)) {
+    assert(existsSync(join(draft, 'site', image.file)), 'Missing offline picture ' + image.file)
+  }
   assert.deepEqual(output.album.stickersWithPuzzles, initial.album.stickersWithPuzzles)
   const wanted = Object.values(output.wants)
   assert.equal(wanted.length, Object.keys(initial.wants).length + Object.keys(initial.stickers).length)

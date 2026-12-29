@@ -10,6 +10,7 @@
 | Photo ID | `tools/photos/frames.mjs` joins a picture number and a pocket number, such as `7001-2`. A copy can have two photo IDs. |
 | Pocket | One of nine places on a sheet. `collection/frames.json` counts left to right from the upper left of the original picture. |
 | Checklist | Topps printed the titles in a series on one side of a card. The other side often shows part of a picture. `collection/puzzles.json` links the two views. |
+| Full puzzle preview | A picture of the finished puzzle from a collector archive. `collection/previews.json` links it to the puzzle. It never changes the number or price of owned cards. |
 | Position | The place a piece fills in an upright puzzle. `src/model.js` counts across each row, starting at 1. A sideways page can give a different pocket number. |
 | Short print | A position that appeared fewer times on a printing sheet. `tools/catalogue.mjs` flags these positions for vintage puzzles. See the [printing sheet guide](https://wackypackages.org/checklists/shortprints.html). |
 | Matching sale | A seller recorded a sale of the selected design or puzzle. `collection/market.json` keeps the price, date, condition and public source. |
