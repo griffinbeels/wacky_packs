@@ -42,3 +42,21 @@ test('A bonus never takes a regular sticker price just because of its series',()
   const data=assemble(copy).data
   assert.equal(data.cards.find(c=>c.id==='bonus').price,undefined)
 })
+
+test('Both sides of the first sticker and a duplicate link to two physical copies',()=>{
+  const copy=structuredClone(source)
+  const design='test-two-sided-sticker'
+  const sheet='9000000'
+  copy.frames.pages[sheet]={slots:Array(4).fill([0,0,250,0,250,350,0,350])}
+  copy.stickers[sheet+'-1']={
+    id:design,name:'Two-sided sticker',series:Object.keys(copy.series)[0],
+    back:sheet+'-2',backRotate:180,
+    extraCopies:[{photo:sheet+'-3',back:sheet+'-4',backRotate:90}]
+  }
+  const m=indexAlbum(assemble(copy).data)
+  const c=m.byId.get(design)
+  assert.equal(quantity(c,makeProfile(m.album.owner,true)),2)
+  assert.equal(m.byPhoto.get(sheet+'-2').back,true)
+  assert.equal(m.byPhoto.get(sheet+'-4').index,1)
+  assert.deepEqual(c.copies.map(x=>x.backRotate),[180,90])
+})

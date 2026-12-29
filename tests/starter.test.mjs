@@ -51,7 +51,8 @@ test('A new project starts empty, opens offline and can be copied again', t => {
   }
   if (initial.album.id === 'wacky-packs') {
     assert.deepEqual(output.market.stickers['os4-choke-wagon'], initial.market.stickers['6148-1'])
-    assert.equal(output.market.stickers['os1-weakies'].usd, null)
+    assert.equal(output.market.stickers['os1-weakies'].usd, 2.25)
+    assert.equal(output.market.stickers['os5-cram'].usd, 1.75)
     assert.equal(output.market.stickers['ans2-easy-burn'].usd, null)
     assert.deepEqual(output.market.pieces['hookey-8'], initial.market.pieces['hookey-8'])
   }

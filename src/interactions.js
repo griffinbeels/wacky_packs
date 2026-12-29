@@ -17,8 +17,27 @@ export function turn(direction){
     {transform:'perspective(1400px) rotateY(0)',opacity:1}
   ],380)
 }
+// Keep the old photo on screen until the new side faces the reader.
+export function flip(before,after,direction){
+  if(!before||!after?.animate||reduced())return
+  const side=before.querySelector('.rotated')
+  before.textContent=''
+  before.appendChild(side)
+  before.classList.add('outgoing')
+  before.setAttribute('aria-hidden','true')
+  after.parentNode.appendChild(before)
+  const angle=direction*89.9
+  const flat='perspective(980px) rotateY(0deg) scale(1)'
+  const edge=a=>'perspective(980px) rotateY('+a+'deg) scale(.79)'
+  const half=190
+  const outgoing=before.animate([{transform:flat,opacity:1},{transform:edge(angle),opacity:1}],
+    {duration:half,easing:'ease-in'})
+  outgoing.onfinish=()=>before.remove()
+  after.animate([{transform:edge(-angle),opacity:0},{transform:edge(-angle*.94),opacity:1,offset:.04},{transform:flat,opacity:1}],
+    {duration:half+40,delay:half,easing:'ease-out',fill:'backwards'})
+}
 export function pop(el){
-  animate(el,[{transform:'scale(1)'},{transform:'scale(1.26)',color:'#ad171c'},{transform:'scale(1)'}],300)
+  animate(el,[{transform:'scale(1)'},{transform:'scale(1.26)'},{transform:'scale(1)'}],300)
 }
 export function onSwipe(root,change){
   let start=null,ignoreClick=0

@@ -18,7 +18,7 @@
 .owned .tile-num{background:#d6f4e6;color:#10503c}
 .tile:focus{z-index:2;outline-offset:-3px}
 .board-caption,.amounts,.series-year,.assembly-actions,.missing,.piece-price{display:flex;align-items:center;justify-content:space-between}
-.board-caption{padding:11px 12px 6px}
+.board-caption{padding:11px 12px 6px;flex-wrap:wrap}
 .board-name{font-size:1.68rem;color:var(--navy);line-height:1.1}
 .seal{display:inline-flex;align-items:center;flex:none;justify-content:center;background:#ffe992;padding:5px 8px;border-radius:5px;color:#482d00;line-height:1.3;font-size:.82rem;font-weight:bold;margin-left:4px}
 .seal.done{color:#fff;background:var(--good)}
@@ -35,6 +35,7 @@
 .mystery img{width:48px;height:auto;box-shadow:0 1px 2px #0006;margin-right:12px}
 .modern>p{margin:8px 0 16px;max-width:750px}
 .number-puzzles>div{padding:13px;background:#f7efd5;border:1px solid #a7977d;border-radius:4px}
+.number-board button{min-width:0;overflow-wrap:anywhere}
 .number-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-gap:4px;margin-top:10px}
 .number-board button{background:#fff;color:var(--blue);border:1px solid #98948d}
 .number-board .got{color:white;background:var(--good);border-color:var(--good)}
@@ -62,8 +63,8 @@
 .market .currency{font-size:.8rem}.market p b{color:var(--good)}
 .value-columns{grid-template-columns:1.1fr 1fr;grid-gap:29px;line-height:1.46}
 .value-columns>div{min-width:0}
-.totals{display:flex;color:white;background:linear-gradient(115deg,#11275d,#104489);padding:17px 4px;box-shadow:2px 3px var(--ink);border:2px solid var(--ink);border-radius:5px}
-.totals section{flex:1;text-align:center;padding:3px 8px}
+.totals{display:flex;flex-wrap:wrap;color:white;background:linear-gradient(115deg,#11275d,#104489);padding:17px 4px;box-shadow:2px 3px var(--ink);border:2px solid var(--ink);border-radius:5px}
+.totals section{flex:1 1 8.1rem;min-width:0;text-align:center;padding:3px 8px}
 .totals section+section{border-left:1px dashed #b8cde2}
 .totals h3{font-size:.99rem;line-height:1.35}
 .totals strong{display:block;font-family:var(--comic);font-weight:400;letter-spacing:.04em;font-size:2.5rem;color:var(--yellow);margin:5px 0;overflow-wrap:anywhere}
@@ -112,7 +113,7 @@
 }
 @media(max-width:600px){
  .section-intro h2{font-size:2rem}.section-intro{padding:4px 2px 13px;font-size:.93rem;line-height:1.42}
- .board-grid{grid-gap:11px}.board-art{height:168px;padding:6px}
+ .board-grid{grid-gap:11px;grid-template-columns:repeat(auto-fit,minmax(9.25rem,1fr))}.board-art{height:168px;padding:6px}
  .board-art .mosaic{width:107px}
  .board-caption{flex-wrap:wrap;padding:7px 7px 5px}
  .board-name{font-size:1.26rem;width:100%;min-height:27px}.seal{font-size:.74rem;margin:4px 0 0;padding:3px 6px}

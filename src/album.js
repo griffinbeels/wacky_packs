@@ -16,11 +16,13 @@ export function select(id,label,choices,chosen,css='',art='') {
 }
 
 export function stats(s){
-  return `<b>${plural(s.n,'card')}</b><i></i>${plural(s.complete,'puzzle')} complete<i></i>${s.priced?'<b>'+dollars(s.cost)+'</b> est.':'No estimate'}`
+  return `<span><b>${plural(s.n,'card')}</b></span><span>${plural(s.complete,'puzzle')} complete</span><span>${s.priced?'<b>'+dollars(s.cost)+'</b> est.':'No estimate'}</span>`
 }
 
 export function shell(model,p,s,tab,content,temporary){
   const name=esc(p.name)
+  const tabs=Object.entries(routes).map(([key,[name,art]])=>
+    action(key,name,art,'tab '+key+'-tab',true,key===tab?'aria-current="page"':''))
   return `<main class="album window">
     <div class="bar app-bar">
       <span>${icon('binder',23)} <span>Wacky Packages <span class="long-title">Sticker Album</span></span></span>
@@ -39,10 +41,12 @@ export function shell(model,p,s,tab,content,temporary){
       </div>
       ${mascot}
     </header>
-    ${temporary&&!p.readOnly?`<aside class="notice">This browser cannot save changes. ${action('download','Save a backup','download','textlink')}</aside>`:''}
+    ${!p.readOnly?`<aside class="notice" id="storage-notice"${temporary?'':' hidden'}>This browser cannot save changes. ${action('download','Save a backup','download','textlink')}</aside>`:''}
     ${p.readOnly?`<aside class="readonly">${icon('eye',19)} You’re viewing a shared binder. ${action('my','Open mine','arrow','textlink')}</aside>`:''}
-    <nav class="tabs" aria-label="Sections">${Object.entries(routes).map(([key,[name,art]])=>
-      action(key,name,art,'tab '+key+'-tab',true,key===tab?'aria-current="page"':'')).join('')}</nav>
+    <nav class="tabs" aria-label="Sections">
+      <div class="tab-pair">${tabs.slice(0,2).join('')}</div>
+      <div class="tab-pair">${tabs.slice(2).join('')}</div>
+    </nav>
     <section id="panel" class="panel ${tab}-view" aria-label="${routes[tab][0]}">${content}</section>
     <footer class="statusline">
       <span>${p.owner?icon('heart',16):icon('save',16)} ${p.owner?esc(model.album.dedication):p.readOnly?'Only the owner can edit their copy.':'Your binder saves in this browser.'}</span>
@@ -56,7 +60,7 @@ function placeholder(c){
 }
 export function cardButton(c,loc,n,slot=''){
   const photo=loc.photo,copy=c.copies[loc.index],active=n>loc.index
-  const title=c.name+(loc.back?' · Checklist':'')+(c.copies.length>1?' · Copy '+(loc.index+1):'')
+  const title=c.name+(loc.back?c.pos?' · Checklist':' · Back':'')+(c.copies.length>1?' · Copy '+(loc.index+1):'')
   const rotation=loc.back?copy.backRotate:copy?.rotate||0
   return `<button class="pocket${active?'':' absent'}" data-act="card" data-id="${c.id}" data-photo="${photo||''}" title="${esc(title)}" aria-label="${esc((slot?slot+'. ':'')+title)}. ${plural(n,'copy','copies')}.">
     ${photo?thumb(photo,'',rotation===180?'upside':''):placeholder(c)}
@@ -72,6 +76,12 @@ function sleeve(model,p,page,index){
   </section>`
 }
 export function empty(model,p){
+  if(p.readOnly)return `<section class="blank">${mascot}
+    <div><h2>This binder is empty.</h2>
+      <p>You can browse the catalogue or open your own binder.</p>
+      ${action('catalogue','Browse cards','catalogue','primary')}
+      ${action('my','Open mine','user','textlink')}</div>
+  </section>`
   return `<section class="blank">
     ${mascot}
     <div><h2>Ready for your first card?</h2>
@@ -83,17 +93,18 @@ export function empty(model,p){
 }
 export function binder(model,p,state){
   const pages=makePages(model,p,state.order)
-  if(!pages.length)return empty(model,p)
+  state.pageMax=pages.length
+  if(!pages.length){state.page=0;return empty(model,p)}
   const step=state.spread?2:1
   let index=Math.min(pages.length-1,Math.max(0,state.page||0))
   index-=index%step
   state.page=index
-  state.pageMax=pages.length
+  const short=window.innerWidth/parseFloat(getComputedStyle(document.documentElement).fontSize)<23
   const choices=[]
   for(let i=0;i<pages.length;i+=step){
     const end=step===2&&pages[i+1]?'–'+(i+2):''
     const label=pages[i].extra?'Extras ':pages[i].added?'Added ':end?'Pages ':'Page '
-    choices.push([i,(state.spread||window.innerWidth>=370?label:'')+(i+1)+end+(state.spread?' of ':' / ')+pages.length])
+    choices.push([i,(short?'':label)+(i+1)+end+(state.spread?' of ':short?'/':' / ')+pages.length])
   }
   const controls=`<div class="page-steps">
     ${action('prev','Previous page','left','bevel',false,index?'':'disabled')}

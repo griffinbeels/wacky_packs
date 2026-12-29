@@ -23,7 +23,7 @@ function stage(model,p,c,view){
   const copies=c.copies.length>1?select('copy-menu','Select a photographed copy',c.copies.map((x,i)=>[i,
     'Copy '+(i+1)+' of '+c.copies.length+(x.marked?' · Marked':x.uncertain?' · Check back':'')]),loc.index):''
   const buttons=photo?`<div class="image-controls">
-    ${copy?.back?action('flip',loc.back?'Picture':'Flip','flip','bevel'):''}
+    ${copy?.back?action('flip','Flip','flip','bevel'):''}
     ${action('rotate','Turn the card','turn','bevel',false)}
     ${action('zoom','Zoom in','zoom','bevel',false)}
     ${!reduced()?action('shine','Move the light','light','bevel',false):''}
@@ -35,10 +35,10 @@ function stage(model,p,c,view){
       <span>${spot?(p.owner?'':'Sample · ')+where:sequence.length>1?(i+1)+' / '+sequence.length:'Checklist entry'}</span>
       ${sequence.length>1?action('following','Next card','right','tool',false,i>=sequence.length-1?'disabled':''):''}
     </div>
-    <div class="stand">
+    <div class="stand${copy?.back?' paired':''}">
       ${photo?`<div class="card-pad ${angle%180?'sideways':''}">
         <div class="specimen">
-          ${art(photo,angle,c.name+(loc.back?', checklist side':''))}
+          ${art(photo,angle,c.name+(loc.back?c.pos?', checklist side':', back':''))}
           <div class="laminate"><div class="glare"></div></div>
         </div>
       </div>`:
@@ -92,7 +92,7 @@ export function cardRoom(model,p,view){
   const key=priceKey(c,view.loc.index,p)
   const q=quoteFor(model,c,view.loc.index,p)
   const reference=cents(q)
-  const title=p.owner&&c.copies.length>1?'This photo':'Each'
+  const title=p.owner&&(c.copies.length>1||key!==c.price)?'This photo':'Each'
   return `<div class="inspector">
     ${stage(model,p,c,view)}
     <div class="notes">
@@ -108,6 +108,11 @@ export function cardRoom(model,p,view){
       ${!p.owner&&copy?`<p class="side-note">This example photo is from ${esc(model.album.owner)}’s binder. Your quantity is separate.</p>`:''}
       ${facts(model,p,c,copy)}
       ${evidence(model,key)}
+      ${p.owner&&key!==c.price?`<section id="added-sales"${n<=c.copies.length?' hidden':''}>
+        <h3>Extra copies</h3>
+        <p>Copies you add beyond the photos use the standard price for this design.</p>
+        ${evidence(model,c.price)}
+      </section>`:''}
     </div>
   </div>`
 }

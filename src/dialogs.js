@@ -4,7 +4,8 @@ import {boardRoom,picture} from './collection.js'
 import {bindSales} from './evidence.js'
 import {bindTilt} from './tilt.js'
 import {about,profile,sharing,confirmRestore,numberForm} from './settings.js'
-import {animate} from './interactions.js'
+import {quantity} from './model.js'
+import {animate,flip} from './interactions.js'
 
 const $=id=>document.getElementById(id)
 const focusable='button:not(:disabled),select,input:not([hidden]),textarea,a[href],summary'
@@ -14,7 +15,7 @@ function arrange(el){
   tiles.forEach((tile,i)=>{
     const x=i%3-1,y=Math.floor(i/3)-1
     animate(tile,[
-      {transform:`translate(${x*35}%,${y*35}%) rotate(${(i%2?1:-1)*11}deg) scale(.83)`,opacity:.44},
+      {transform:`translate(${x*17}%,${y*17}%) rotate(${(i%2?1:-1)*8}deg) scale(.72)`,opacity:.44},
       {transform:'translate(0,0) rotate(0) scale(1)',opacity:1}
     ],540,37*((i*7)%9))
   })
@@ -96,7 +97,8 @@ export function dialogs(model,getProfile,refresh){
       case 'quantity':body=numberForm(p,view.card);title='Edit quantity';symbol='pen';break
     }
     const closeTitle=stack.length>1?'Go back':'Close'
-    layer.innerHTML=`<div class="shade">
+    const nested=!!content() && !layer.querySelector('.closing')
+    layer.innerHTML=`<div class="shade${nested?' steady':''}">
       <div class="window dialog ${view.kind}-dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title" tabindex="-1">
         <div class="bar"><span id="dialog-title">${icon(symbol,22)}<span>${esc(title)}</span></span>
           ${action('close',closeTitle,stack.length>1?'left':'close','tool',false)}</div>
@@ -117,8 +119,8 @@ export function dialogs(model,getProfile,refresh){
       $('amount').focus();$('amount').select()
     }else (next||layer.querySelector('[role=dialog]')).focus({preventScroll:true})
     if(!back&&!focusAct)animate(layer.querySelector('.dialog'),[
-      {transform:'translateY(16px) scale(.945)',opacity:.3},{transform:'translateY(0) scale(1)',opacity:1}
-    ],255)
+      {transform:'translateY(14px) scale(.96)',opacity:.94},{transform:'translateY(0) scale(1)',opacity:1}
+    ],240)
   }
   function open(view){
     if(!stack.length){
@@ -147,7 +149,12 @@ export function dialogs(model,getProfile,refresh){
     stack.length=depth
     if(depth){render(true,active().returnAct||'');return}
     stop()
-    layer.innerHTML=''
+    const shade=layer.firstElementChild
+    shade.classList.add('closing')
+    shade.setAttribute('inert','')
+    const exit=animate(shade,[{opacity:1},{opacity:0}],135)
+    if(exit)exit.onfinish=()=>shade.remove()
+    else shade.remove()
     document.body.style.overflow=priorOverflow
     root.removeAttribute('aria-hidden')
     root.removeAttribute('inert')
@@ -182,13 +189,16 @@ export function dialogs(model,getProfile,refresh){
     if(act==='assemble'){arrange(layer.querySelector('.mosaic'));return}
     if(act==='flip'||act==='rotate'){
       const loc=view.loc
+      const before=layer.querySelector('.card-pad')
       if(act==='flip'){loc.back=!loc.back;loc.spin=0}
       else loc.spin=((loc.spin||0)+90)%360
       view.scroll=content().scrollTop
       render(true,act)
       const el=layer.querySelector('.card-pad')
-      animate(el,[{transform:act==='flip'?'perspective(850px) rotateY(-86deg)':'rotate(-90deg) scale(.78)'},{transform:'none'}],360)
-      if(act==='flip')announce(loc.back?'Checklist side':'Picture side')
+      if(act==='flip'){
+        flip(before,el,loc.back?1:-1)
+        announce(loc.back?'Back of card':'Front of card')
+      }else animate(el,[{transform:'rotate(-90deg) scale(.78)'},{transform:'none'}],360)
     }else if(act==='zoom'||act==='expand-puzzle'){
       open({kind:'zoom',loc:view.loc,board:view.board})
     }else if(act==='larger'||act==='smaller'||act==='fit'){
@@ -203,7 +213,11 @@ export function dialogs(model,getProfile,refresh){
     $('copy-menu').focus({preventScroll:true})
   }
   function update(c){
-    if(active()?.kind==='card'&&active().loc.id===c.id)$('card-total').textContent=cardTotal(model,getProfile(),c)
+    if(active()?.kind!=='card'||active().loc.id!==c.id)return
+    const p=getProfile()
+    $('card-total').textContent=cardTotal(model,p,c)
+    const extra=$('added-sales')
+    if(extra)extra.hidden=quantity(c,p)<=c.copies.length
   }
   window.addEventListener('resize',()=>{if(active()?.kind==='zoom')zoom(active().level)})
   window.addEventListener('popstate',e=>hideTo(e.state?.albumDialog===token?e.state.level:0))

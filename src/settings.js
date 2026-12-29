@@ -12,6 +12,8 @@ export function about(model){
     <p>Tap a card. Drag it to move the light. Use ${icon('zoom',18)} to read the small print. Flip appears when we have both sides of the same card.</p>
     <h3>Count your cards</h3>
     <p>Use + or − in the catalogue. Tap a number to type a quantity. A picture and its checklist count once. The original binder keeps the photos even if you set a count to zero.</p>
+    <h3>Read the dates and prices</h3>
+    <p>The year shows when the series came out. The exact day a card was printed is often unknown. Rarity describes a design in that series. A photo alone can’t confirm the condition or the paper backing.</p>
     <h3>Keep a copy</h3>
     <p>Use the person button ${icon('user',18)} to download a backup or switch names. Clearing this browser’s data can erase changes. Each device keeps its own counts.</p>
     <h3>About this album</h3>

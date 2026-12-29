@@ -15,6 +15,7 @@
     ]
   },
   "6148-2": {
+    "id": "wb1-kook-aid",
     "name": "Kook-Aid",
     "series": "wb1",
     "variant": "Full Topps copyright",
@@ -82,6 +83,7 @@
     ]
   },
   "6148-7": {
+    "id": "os1-weakies",
     "name": "Weakies",
     "series": "os1",
     "product": "Wheaties",
@@ -121,6 +123,7 @@
     ]
   },
   "6149-1": {
+    "id": "os1-minute-lice",
     "name": "Minute Lice",
     "series": "os1",
     "variant": "Backing unclear",
@@ -135,6 +138,7 @@
     ]
   },
   "6149-2": {
+    "id": "os1-6-up",
     "name": "6-Up",
     "series": "os1",
     "variant": "Backing unclear",
@@ -222,6 +226,7 @@
     ]
   },
   "6149-8": {
+    "id": "os1-pure-hex",
     "name": "Pure Hex",
     "series": "os1",
     "variant": "Backing unclear",
@@ -592,6 +597,7 @@
     ]
   },
   "6153-6": {
+    "id": "os2-nertz",
     "name": "Nertz",
     "series": "os2",
     "rotate": 270,
@@ -1712,6 +1718,7 @@
     ]
   },
   "6165-9": {
+    "id": "os5-cram",
     "name": "Cram",
     "series": "os5",
     "rotate": 90,
@@ -2426,6 +2433,7 @@
     ]
   },
   "6175-2": {
+    "id": "os10-ruden-s",
     "name": "Ruden's",
     "series": "os10",
     "rotate": 90,
@@ -2442,6 +2450,7 @@
     ]
   },
   "6175-3": {
+    "id": "os10-diet-frite",
     "name": "Diet Frite",
     "series": "os10",
     "product": "Diet Rite cola",
@@ -2467,6 +2476,7 @@
     ]
   },
   "6175-5": {
+    "id": "os10-nutt-s-apple-sauce",
     "name": "Nutt's Apple Sauce",
     "series": "os10",
     "product": "Mott’s applesauce",

@@ -11767,6 +11767,260 @@
           "condition": "No grade given"
         }
       ]
+    },
+    "wb1-kook-aid": {
+      "usd": 1.25,
+      "source": "wb1",
+      "kind": "sold",
+      "note": "These prices are for regular copies on their original paper.",
+      "comparables": [
+        {
+          "usd": 1.25,
+          "date": "2026-11-29",
+          "url": "https://wackypackages.org/wackypacks.php/stores/char_boy/images/wonderbread/IMG_20261129_0003_PAIR_card03_u1795986473_9693.php",
+          "condition": "Excellent"
+        }
+      ],
+      "samples": 1,
+      "date": "2026-11-29",
+      "url": "https://wackypackages.org/wackypacks.php/stores/char_boy/images/wonderbread/IMG_20261129_0003_PAIR_card03_u1795986473_9693.php",
+      "condition": "Excellent"
+    },
+    "os1-weakies": {
+      "usd": 2.25,
+      "source": "os1",
+      "kind": "sold",
+      "note": "These prices are for regular copies on their original paper.",
+      "comparables": [
+        {
+          "usd": 1.25,
+          "date": "2026-09-18",
+          "url": "https://wackypackages.org/wackypacks.php/stores/char_boy/images/1st/1st_weakies29.php",
+          "condition": "Excellent minus, off center"
+        },
+        {
+          "usd": 2.25,
+          "date": "2025-04-26",
+          "url": "https://wackypackages.org/wackypacks.php/stores/char_boy/images/1st/1st_weakies23.php",
+          "condition": "Excellent plus, slightly off center"
+        },
+        {
+          "usd": 2.6,
+          "date": "2025-02-28",
+          "url": "https://wackypackages.org/wackypacks.php/stores/char_boy/images/1st/1st_weakies26.php",
+          "condition": "Near mint minus"
+        }
+      ],
+      "samples": 3,
+      "date": "2026-09-18",
+      "url": "https://wackypackages.org/wackypacks.php/stores/char_boy/images/1st/1st_weakies29.php",
+      "condition": "Mixed condition",
+      "low": 1.25,
+      "high": 2.6
+    },
+    "os2-nertz": {
+      "usd": 1.8,
+      "source": "os2",
+      "kind": "sold",
+      "note": "These prices are for regular copies on their original paper.",
+      "comparables": [
+        {
+          "usd": 1.75,
+          "date": "2026-06-04",
+          "url": "https://wackypackages.org/wackypacks.php/stores/char_boy/images/2nd/2nd_nertz5_1.php",
+          "condition": "Excellent plus"
+        },
+        {
+          "usd": 1.85,
+          "date": "2026-04-13",
+          "url": "https://wackypackages.org/wackypacks.php/stores/char_boy/images/2nd/2nd_nertz12.php",
+          "condition": "Excellent to near mint"
+        }
+      ],
+      "samples": 2,
+      "date": "2026-06-04",
+      "url": "https://wackypackages.org/wackypacks.php/stores/char_boy/images/2nd/2nd_nertz5_1.php",
+      "condition": "Mixed condition",
+      "low": 1.75,
+      "high": 1.85
+    },
+    "os5-cram": {
+      "usd": 1.75,
+      "source": "os5",
+      "kind": "sold",
+      "note": "This sale was for the regular cut. A square corner may mean the sticker has the Maggie cut.",
+      "comparables": [
+        {
+          "usd": 1.75,
+          "date": "2026-07-11",
+          "url": "https://wackypackages.org/wackypacks.php/stores/char_boy/images/5th/5th_cram8.php",
+          "condition": "Regular cut, excellent to near mint"
+        }
+      ],
+      "samples": 1,
+      "date": "2026-07-11",
+      "url": "https://wackypackages.org/wackypacks.php/stores/char_boy/images/5th/5th_cram8.php",
+      "condition": "Regular cut, excellent to near mint"
+    },
+    "os10-ruden-s": {
+      "usd": 1.15,
+      "source": "os10",
+      "kind": "sold",
+      "note": "These prices are for regular copies on their original paper.",
+      "comparables": [
+        {
+          "usd": 1.45,
+          "date": "2026-06-20",
+          "url": "https://wackypackages.org/wackypacks.php/stores/char_boy/images/10th/10th_rudens3.php",
+          "condition": "Off center"
+        },
+        {
+          "usd": 0.85,
+          "date": "2026-01-05",
+          "url": "https://wackypackages.org/wackypacks.php/stores/char_boy/images/10th/10th_rudens1.php",
+          "condition": "Off center"
+        }
+      ],
+      "samples": 2,
+      "date": "2026-06-20",
+      "url": "https://wackypackages.org/wackypacks.php/stores/char_boy/images/10th/10th_rudens3.php",
+      "condition": "Off center",
+      "low": 0.85,
+      "high": 1.45
+    },
+    "os10-diet-frite": {
+      "usd": 1.85,
+      "source": "os10",
+      "kind": "sold",
+      "note": "These prices are for regular copies on their original paper.",
+      "comparables": [
+        {
+          "usd": 1.25,
+          "date": "2026-05-18",
+          "url": "https://wackypackages.org/wackypacks.php/stores/char_boy/images/10th/IMG_20260326_0023_PAIR_card05.php",
+          "condition": "Excellent minus"
+        },
+        {
+          "usd": 3.25,
+          "date": "2026-04-21",
+          "url": "https://wackypackages.org/wackypacks.php/stores/char_boy/images/10th/IMG_20260326_0023_PAIR_card06.php",
+          "condition": "Near mint, no roller marks"
+        },
+        {
+          "usd": 1.85,
+          "date": "2025-12-18",
+          "url": "https://wackypackages.org/wackypacks.php/stores/char_boy/images/10th/10th_dietfrite4.php",
+          "condition": "Excellent plus"
+        }
+      ],
+      "samples": 3,
+      "date": "2026-05-18",
+      "url": "https://wackypackages.org/wackypacks.php/stores/char_boy/images/10th/IMG_20260326_0023_PAIR_card05.php",
+      "condition": "Mixed condition",
+      "low": 1.25,
+      "high": 3.25
+    },
+    "os10-nutt-s-apple-sauce": {
+      "usd": 1.95,
+      "source": "os10",
+      "kind": "sold",
+      "note": "These prices are for regular copies on their original paper.",
+      "comparables": [
+        {
+          "usd": 2.35,
+          "date": "2026-07-11",
+          "url": "https://wackypackages.org/wackypacks.php/stores/char_boy/images/10th/IMG_20260326_0011_PAIR_card08.php",
+          "condition": "Near mint minus, faint roller marks"
+        },
+        {
+          "usd": 1.85,
+          "date": "2026-06-20",
+          "url": "https://wackypackages.org/wackypacks.php/stores/char_boy/images/10th/IMG_20260326_0011_PAIR_card05.php",
+          "condition": "Near mint minus, light roller marks"
+        },
+        {
+          "usd": 1.95,
+          "date": "2026-05-28",
+          "url": "https://wackypackages.org/wackypacks.php/stores/char_boy/images/10th/IMG_20260326_0011_PAIR_card02.php",
+          "condition": "Excellent plus, light corner wear and roller marks"
+        }
+      ],
+      "samples": 3,
+      "date": "2026-07-11",
+      "url": "https://wackypackages.org/wackypacks.php/stores/char_boy/images/10th/IMG_20260326_0011_PAIR_card08.php",
+      "condition": "Mixed condition",
+      "low": 1.85,
+      "high": 2.35
+    },
+    "os1-minute-lice": {
+      "usd": 2.63,
+      "source": "os1",
+      "kind": "sold",
+      "note": "These prices are for regular copies on their original paper.",
+      "comparables": [
+        {
+          "usd": 3.5,
+          "date": "2025-04-07",
+          "url": "https://wackypackages.org/wackypacks.php/stores/char_boy/images/1st/1st_minutelice19.php",
+          "condition": "Excellent to near mint"
+        },
+        {
+          "usd": 1.75,
+          "date": "2025-02-09",
+          "url": "https://wackypackages.org/wackypacks.php/stores/char_boy/images/1st/1st_minutelice20.php",
+          "condition": "Excellent minus"
+        }
+      ],
+      "samples": 2,
+      "date": "2025-04-07",
+      "url": "https://wackypackages.org/wackypacks.php/stores/char_boy/images/1st/1st_minutelice19.php",
+      "condition": "Mixed condition",
+      "low": 1.75,
+      "high": 3.5
+    },
+    "os1-6-up": {
+      "usd": 0.8,
+      "source": "os1",
+      "kind": "sold",
+      "note": "These prices are for regular copies on their original paper.",
+      "comparables": [
+        {
+          "usd": 0.85,
+          "date": "2026-03-10",
+          "url": "https://wackypackages.org/wackypacks.php/stores/char_boy/images/1st/1st_6up15.php",
+          "condition": "Very good"
+        },
+        {
+          "usd": 0.75,
+          "date": "2025-03-02",
+          "url": "https://wackypackages.org/wackypacks.php/stores/char_boy/images/1st/1st_6up12.php",
+          "condition": "Very good"
+        }
+      ],
+      "samples": 2,
+      "date": "2026-03-10",
+      "url": "https://wackypackages.org/wackypacks.php/stores/char_boy/images/1st/1st_6up15.php",
+      "condition": "Very good",
+      "low": 0.75,
+      "high": 0.85
+    },
+    "os1-pure-hex": {
+      "usd": 1.95,
+      "source": "os1",
+      "kind": "sold",
+      "note": "These prices are for regular copies on their original paper.",
+      "comparables": [
+        {
+          "usd": 1.95,
+          "date": "2025-02-09",
+          "url": "https://wackypackages.org/wackypacks.php/stores/char_boy/images/1st/1st_purehex23.php",
+          "condition": "Excellent"
+        }
+      ],
+      "samples": 1,
+      "date": "2025-02-09",
+      "url": "https://wackypackages.org/wackypacks.php/stores/char_boy/images/1st/1st_purehex23.php",
+      "condition": "Excellent"
     }
   },
   "pieces": {
@@ -13473,7 +13727,7 @@
     "boozo-1": {
       "usd": 1.75,
       "source": "os7",
-      "kind": "sold",
+      "kind": "guide",
       "date": "2025-12-01",
       "samples": 1,
       "url": "https://wackypackages.org/wackypacks.php/stores/char_boy/images/7th/7th_checklist_TL3.php",
@@ -13486,7 +13740,8 @@
           "url": "https://wackypackages.org/wackypacks.php/stores/char_boy/images/7th/7th_checklist_TL3.php",
           "condition": "Near mint"
         }
-      ]
+      ],
+      "proxy": true
     },
     "boozo-2": {
       "usd": 1.75,
@@ -13621,7 +13876,7 @@
     "boozo-9": {
       "usd": 1.75,
       "source": "os7",
-      "kind": "sold",
+      "kind": "guide",
       "date": "2025-12-01",
       "samples": 1,
       "url": "https://wackypackages.org/wackypacks.php/stores/char_boy/images/7th/7th_checklist_TL3.php",
@@ -13634,7 +13889,8 @@
           "url": "https://wackypackages.org/wackypacks.php/stores/char_boy/images/7th/7th_checklist_TL3.php",
           "condition": "Near mint"
         }
-      ]
+      ],
+      "proxy": true
     },
     "6185-4": {
       "usd": 0.45,

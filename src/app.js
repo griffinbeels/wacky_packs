@@ -26,6 +26,7 @@ function begin(){
 }
 function load(profile,ask=false){
   p=profile
+  if(p)previous=null
   pending=''
   answer=ask
   tab='binder'
@@ -38,7 +39,7 @@ function load(profile,ask=false){
 }
 function render(){
   if(!p){
-    root.innerHTML=welcome(model,answer,pending)
+    root.innerHTML=welcome(model,answer,pending,previous?.name)
     document.title='Wacky Packages Sticker Album'
     if(answer)focus($('hello'))
     return
@@ -119,7 +120,12 @@ function setQuantity(c,n){
   const before=quantity(c,p)
   const old=c.puzzle?summarize(model,p).puzzles.find(item=>item.board.id===c.puzzle):null
   if(!setCount(c,p,n))return
+  const wasTemporary=store.isTemporary()
   store.save(p,{cardId:c.id})
+  if(wasTemporary!==store.isTemporary()){
+    const notice=$('storage-notice')
+    if(notice)notice.hidden=!store.isTemporary()
+  }
   updateCounts(c,n)
   const finished=old && n===1 && before===0 && old.missing.length===1 && old.missing[0]===c.pos
   announce(finished?c.board.name+' is complete!':c.name+' · '+n+(n===1?' copy':' copies'),finished)
@@ -183,6 +189,7 @@ document.addEventListener('click',async event=>{
   if(ui.active()&&root.contains(el))return
   if(act==='about'){ui.open({kind:'about'});return}
   if(act==='visit'){startSharingView('#album');return}
+  if(act==='resume'){load(previous);return}
   if(act==='my'){startSharingView('');return}
   if(act==='mom'||act==='other'){load(store.load(pending,act==='mom'));return}
   if(act==='back-name'){answer=false;render();$('your-name').focus();return}

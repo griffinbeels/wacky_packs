@@ -63,13 +63,13 @@ export function quoteFor(model,card,index=0,profile) {
 }
 export const cents=q=>q && Number.isFinite(q.usd) && q.kind!=='asking'?Math.round(q.usd*100):null
 export function subtotal(model,card,n,profile) {
-  const row={n,priced:0,proxy:0,cost:0,older:0}
+  const row={n,priced:0,proxy:0,proxyCost:0,cost:0,older:0}
   const add=(q,count)=>{
     const price=cents(q)
     if(price==null)return
     row.cost+=price*count
     row.priced+=count
-    if(q.proxy || q.kind==='guide') row.proxy+=count
+    if(q.proxy || q.kind==='guide'){row.proxy+=count;row.proxyCost+=price*count}
     if(q.date && Number(q.date.slice(0,4))<Number(model.market.asOf.slice(0,4)))row.older+=count
   }
   for(let i=0;i<Math.min(n,card.copies.length);i++) add(quoteFor(model,card,i,profile),1)
@@ -97,7 +97,7 @@ export function boardStatus(model,board,profile) {
 }
 
 export function summarize(model,profile){
-  const result={n:0,priced:0,cost:0,proxy:0,older:0,stickers:0,types:0,extra:0,bySeries:{},unpriced:[]}
+  const result={n:0,priced:0,cost:0,proxy:0,proxyCost:0,older:0,stickers:0,types:0,extra:0,bySeries:{},unpriced:[]}
   for(const card of model.cards){
     const n=quantity(card,profile)
     if(!n)continue
@@ -107,7 +107,7 @@ export function summarize(model,profile){
     result.types++
     result.extra+=n-1
     const id=card.series||'other'
-    const group=result.bySeries[id] || (result.bySeries[id]={...card.set,n:0,priced:0,cost:0,proxy:0,older:0,id})
+    const group=result.bySeries[id] || (result.bySeries[id]={...card.set,n:0,priced:0,cost:0,proxy:0,proxyCost:0,older:0,id})
     for(const key of Object.keys(row)){group[key]+=row[key];result[key]+=row[key]}
   }
   result.puzzles=model.boards.map(b=>boardStatus(model,b,profile))
@@ -118,6 +118,7 @@ export function summarize(model,profile){
   return result
 }
 
+const compareNames=new Intl.Collator('en',{numeric:true}).compare
 export function filterCards(model,profile,{query='',series='',order='binder',show='all'}={}){
   const words=query.trim().split(/\s+/).map(normalize)
   const price=card=>cents(quoteFor(model,card,0,profile))
@@ -138,7 +139,7 @@ export function filterCards(model,profile,{query='',series='',order='binder',sho
       if(x!==y) return x==null?1:y==null?-1:(x-y)*dir
       if(year&&a.series!==b.series)return Object.keys(model.series).indexOf(a.series)-Object.keys(model.series).indexOf(b.series)
     }
-    return a.name.localeCompare(b.name,'en',{numeric:true})||a.slot-b.slot
+    return compareNames(a.name,b.name)||a.slot-b.slot
   })
 }
 export function makePages(model,profile,order='binder') {

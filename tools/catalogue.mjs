@@ -62,11 +62,14 @@ export function assemble({album,frames,stickers,series,puzzles,unplaced,wants,ma
   }
 
   for (const [photo,s] of Object.entries(stickers)) {
-    const {id,rotate=0,extraCopies=[],...data}=s
-    const copies=[{photo,rotate},...extraCopies].map(c=>({
-      ...c,price:first('s-'+c.photo,id?'s-'+id:null,/^[0-9]+$/.test(s.number)?'s-'+s.series:null)
+    const {id,rotate=0,back,backRotate,extraCopies=[],...data}=s
+    // When the design has a stable checklist ID its general rate is independent
+    // of a discount or special cut on the photographed copy.
+    const price=first('s-'+(id||photo),/^[0-9]+$/.test(s.number)?'s-'+s.series:null)
+    const copies=[{photo,rotate,back,backRotate},...extraCopies].map(c=>({
+      ...c,price:first('s-'+c.photo,price)
     }))
-    add({...data,id:id||photo,kind:'sticker',copies,price:copies[0].price})
+    add({...data,id:id||photo,kind:'sticker',copies,price})
   }
   for (const [id,s] of Object.entries(wants)) {
     add({...s,id,kind:'sticker',copies:[],price:first('s-'+id,/^[0-9]+$/.test(s.number)?'s-'+s.series:null)})

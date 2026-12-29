@@ -13,13 +13,6 @@ const root = fileURLToPath(new URL('../', import.meta.url))
 const read = file => readFileSync(join(root, file), 'utf8')
 const json = value => JSON.stringify(value, null, 2) + '\n'
 
-// These original sales were selected to match damage or a particular die cut.
-// A new collector needs to inspect their own copy before a price can be assigned.
-const specialCopies = new Set([
-  'wb1-kook-aid', 'os1-weakies', 'os2-nertz', 'os5-cram',
-  'os10-ruden-s', 'os10-diet-frite', 'os10-nutt-s-apple-sauce'
-])
-
 function designID(card) {
   const name = card.name.normalize('NFD').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
   if (!name) throw Error('Assign an explicit design ID to ' + card.name)
@@ -57,10 +50,10 @@ function blankCollection(source, owner) {
     const common = prices.stickers[id]
     if (common) {
       market.stickers[id] = common
-    } else if (base.id === 'wacky-packs' && photographed) {
+    } else if (base.id === 'wacky-packs' && photographed && !card.id) {
       const quote = prices.stickers[key]
       if (!quote) continue
-      market.stickers[id] = quote.usd == null || specialCopies.has(id)
+      market.stickers[id] = quote.usd == null
         ? { usd: null, source: quote.source, note: 'Check the edition and condition before choosing a matching sale.' }
         : quote
     }

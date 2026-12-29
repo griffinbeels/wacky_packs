@@ -2,7 +2,7 @@ import {escape,icon,thumb,action} from './ui.js'
 export const brand = '<img class="logo" src="art/wacky-packages.png" width="288" height="272" alt="Wacky Packages">'
 export const mascot = '<img class="worm" src="art/worm.webp" width="458" height="458" alt="">'
 
-export function welcome(data,confirm=false,previous='') {
+export function welcome(data,confirm=false,previous='',returnName='') {
   const {album}=data
   const covers=matchMedia('(min-width:901px)').matches?album.cover.map(id=>thumb(id)).join(''):''
   return `<main class="splash">
@@ -36,7 +36,7 @@ export function welcome(data,confirm=false,previous='') {
             <button class="primary open-book" type="submit">Open my binder ${icon('arrow',25)}</button>
           </form>
           <div class="or"><span>or</span></div>
-          ${action('visit','View '+album.owner+'’s binder','eye','textlink visitor')}`}
+          ${returnName?action('resume','Back to '+returnName+'’s binder','left','textlink visitor'):action('visit','View '+album.owner+'’s binder','eye','textlink visitor')}`}
         </div>
       </div>
       <div class="statusline">${icon('save',17)} <span>Your binder saves on this device.</span><i></i></div>

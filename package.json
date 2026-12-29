@@ -6,6 +6,7 @@
   "type": "module",
   "engines": {"node": ">=22.12"},
   "scripts": {
+    "deploy": "npm run check && node tools/publish.mjs",
     "new-album": "node tools/new-album.mjs",
     "build": "node tools/build.mjs",
     "start": "node tools/serve.mjs",

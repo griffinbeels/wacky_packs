@@ -11,12 +11,24 @@ function validProfile(value,model) {
 export function profiles(model,warn) {
   const prefix='wp:'+model.album.id+':1:'
   const key=p=>prefix+(p.owner?'owner':'reader-'+p.name.trim().toLowerCase())
-  let temporary=false
-  const memory=new Map(), protectedKeys=new Set()
+  const current=prefix+'current'
+  let selected=''
+  const memory=new Map(), protectedKeys=new Set(), unsaved=new Set()
   function get(k){
-    if(temporary&&memory.has(k))return memory.get(k)
-    try{return localStorage.getItem(k)}catch{temporary=true;return memory.get(k)}
+    if(unsaved.has(k))return memory.get(k)
+    try{return localStorage.getItem(k)}
+    catch{unsaved.add(k);return memory.get(k)}
   }
+  function put(k,value){
+    // A successful save to a second binder must never discard a pending edit to the first.
+    memory.set(k,value)
+    try{
+      if(protectedKeys.has(k))throw Error()
+      localStorage.setItem(k,value)
+      unsaved.delete(k)
+    }catch{unsaved.add(k)}
+  }
+  const isTemporary=()=>unsaved.has(selected)||unsaved.has(current)
   function read(k){
     if(!k||!k.startsWith(prefix))return null
     const raw=get(k)
@@ -28,7 +40,7 @@ export function profiles(model,warn) {
     // Keep old data intact when a new edition has retired a card or changed format.
     if(!protectedKeys.has(k)){
       try{localStorage.setItem(k+':previous:'+Date.now(),raw)}
-      catch{temporary=true;protectedKeys.add(k)}
+      catch{unsaved.add(k);protectedKeys.add(k)}
       warn('This binder came from another version. Check your counts before saving a backup.')
     }
     if(!data?.counts||typeof data.counts!=='object')return null
@@ -55,18 +67,16 @@ export function profiles(model,warn) {
         p.counts=latest.counts
       }
     }
-    const serialized=JSON.stringify(p)
-    memory.set(id,serialized)
-    if(!patch)memory.set(prefix+'current',id)
-    try{
-      if(protectedKeys.has(id))throw Error()
-      localStorage.setItem(id,serialized)
-      if(!patch)localStorage.setItem(prefix+'current',id)
-      temporary=false
-    }catch{temporary=true;warn('This browser could not save your binder. Download a copy before leaving.')}
+    selected=id
+    put(id,JSON.stringify(p))
+    if(!patch||unsaved.has(current))put(current,id)
+    if(isTemporary())warn('This browser could not save your binder. Download a copy before leaving.')
   }
   return {
-    current:()=>read(get(prefix+'current')),
+    current:()=>{
+      selected=get(current)
+      return read(selected)
+    },
     load(name,owner){
       const p=makeProfile(owner?model.album.owner:name,owner)
       const next=read(key(p))||p
@@ -78,7 +88,7 @@ export function profiles(model,warn) {
       const latest=read(eventKey)
       return latest&&JSON.stringify(latest.counts)!==JSON.stringify(p.counts)?latest:null
     },
-    save, isTemporary:()=>temporary
+    save, isTemporary
   }
 }
 

@@ -43,7 +43,7 @@ function modern(model,p){
     const set=model.series[id]
     return `<section class="modern">
       <h2>${esc(set.name)} · ${set.year}</h2>
-      <p>These puzzle pieces are on sticker backs. We used the ${link(family.source,'printed numbers')} to place them. The photos show the fronts. Each sticker counts once.</p>
+      <p>These puzzle pieces are on sticker backs. We used the ${link(family.source,'printed numbers')} to place them. Each sticker counts once.</p>
       <div class="number-puzzles">${model.modern.filter(b=>b.series===id).map(({color,name,members})=>{
         const filled=members.filter(c=>quantity(c,p)>0).length
         return `<div>
@@ -100,7 +100,7 @@ export function boardRoom(model,p,board){
       <section class="comparison">
         <h3>What could one set bring?</h3>
         ${amounts(s)}
-        ${delta!=null?`<p>${!delta?'Both estimates are the same.':'A full puzzle sold for about <b>'+dollars(Math.abs(delta))+' '+(delta>0?'more':'less')+'</b> than the nine single prices added up.'}</p>`:''}
+        ${delta!=null?`<p>${!delta?'Both estimates are the same.':'A full puzzle’s estimated price is <b>'+dollars(Math.abs(delta))+' '+(delta>0?'more':'less')+'</b> than the nine single prices added up.'}</p>`:''}
         <p>${s.complete?'This compares one of each piece. Extras stay separate.':'These are reference prices for all nine positions. Missing pieces stay out of your total.'}</p>
         ${s.owned?`<p>The ${s.matched} priced pieces here add up to <b>${dollars(s.pricedPieces)}</b>, including extras.</p>`:''}
       </section>
@@ -125,17 +125,23 @@ export function value(model,p,s){
   const sections=Object.values(s.bySeries).sort((a,b)=>b.cost-a.cost)
   const high=filterCards(model,p,{order:'high',show:'owned'}).filter(c=>cents(quoteFor(model,c,0,p))!=null).slice(0,4)
   const complete=s.puzzles.filter(row=>row.complete&&row.whole!=null)
+  const direct=s.priced-s.proxy
+  const lines=[
+    direct?plural(direct,'card')+(direct===1?' has':' have')+' matching sales ('+dollars(s.cost-s.proxyCost)+').':'',
+    s.proxy?s.proxy+(s.proxy===1?' uses':' use')+' similar sales ('+dollars(s.proxyCost)+').':'',
+    s.older?s.older+(s.older===1?' relies':' rely')+' on sales before '+model.market.asOf.slice(0,4)+'.':''
+  ].filter(Boolean)
   return `<div class="section-intro"><h2>What’s in this binder?</h2>
     <p>${plural(s.stickers,'sticker')} and ${plural(s.n-s.stickers,'puzzle card')}. Prices in US dollars, checked ${date(model.market.asOf)}.</p>
     </div>
     <div class="value-columns">
       <div>
         <div class="totals">
-          <section><h3>Sold one by one</h3><strong>${s.priced?dollars(s.cost):'—'}</strong><p>${s.priced} of ${s.n} cards priced</p></section>
+          <section><h3>Sold one by one</h3><strong>${s.priced?dollars(s.cost):'—'}</strong><p>${s.priced} of ${plural(s.n,'card')} priced</p></section>
           ${complete.length?`<section><h3>With whole puzzles</h3><strong>${dollars(s.grouped)}</strong><p>${plural(complete.reduce((n,row)=>n+row.complete,0),'complete set')} counted together</p></section>`:''}
         </div>
-        <p class="explain">${s.priced-s.proxy} cards have matching sales. ${s.proxy} use similar sales. ${s.older} rely on sales before ${model.market.asOf.slice(0,4)}.</p>
-        ${s.unpriced.length?action('filter','See '+(s.n-s.priced)+' without prices','search','textlink',true,'data-show="unknown"'):''}
+        <p class="explain">${lines.join(' ')}</p>
+        ${s.unpriced.length?action('filter','See '+plural(s.n-s.priced,'unpriced card'),'search','textlink',true,'data-show="unknown"'):''}
         <p class="caution">One offer for this binder may be lower. Most prices come from one Wacky Mall seller. Wear, writing and backs can change the price.</p>
         ${auctionNotes(model)}
         <details class="method"><summary>How the estimate works</summary>

@@ -23,25 +23,26 @@ test('Photo accounting and uncertain positions stay visible',()=>{
   assert.equal(card('6168-4').copies[0].rotate,270)
   assert.equal(card('6169-3').kind,'unknown')
   assert.equal(card('6162-6').kind,'unknown')
-  assert.equal(card('6148-2').series,'wb1')
+  assert.equal(card('wb1-kook-aid').series,'wb1')
   assert.equal(quantity(card('worm-5'),p),6)
 })
 test('Photo values are in cents, excluded prices stay unknown, whole pictures replace just 36 pieces',()=>{
   const p=photoAlbum(),s=summarize(model,p)
-  assert.deepEqual([s.n,s.stickers,s.priced,s.proxy,s.older,s.extra],[324,212,317,76,99,57])
+  assert.deepEqual([s.n,s.stickers,s.priced,s.proxy,s.older,s.extra],[324,212,317,78,99,57])
   assert.equal(s.unpriced.reduce((a,x)=>a+x.count,0),7)
   assert.equal(s.complete,4)
   assert.deepEqual(s.puzzles.filter(b=>b.complete).map(b=>[b.board.id,b.singles,b.whole]),[
     ['worm',1755,1500],['big-baddy',995,1497],['mold-rush',1845,1499],['hookey',1855,1250]
   ])
   assert.equal(s.cost,56905)
+  assert.equal(s.proxyCost,10030)
   assert.equal(s.grouped,56905-(1755+995+1845+1855)+(1500+1497+1499+1250))
   assert.equal(s.groupedCount,317)
   assert.deepEqual(s.puzzles.find(b=>b.board.id==='boozo').missing,[3,6])
   assert.equal(cents({kind:'asking',usd:400}),null)
   assert.equal(cents(quoteFor(model,card('big-baddy-9'),1,p)),null)
   assert.equal(cents(quoteFor(model,card('6148-1'))),7000)
-  assert.equal(cents(quoteFor(model,card('6149-1'))),null)
+  assert.equal(cents(quoteFor(model,card('os1-minute-lice'))),null)
   assert.equal(cents(quoteFor(model,card('6190-4'))),null)
   setCount(card('6148-1'),p,2)
   assert.equal(summarize(model,p).cost,63905)
@@ -51,7 +52,7 @@ test('Every listed design is searchable, sorted, and available to a new collecto
   assert.equal(filterCards(model,p,{show:'stickers'}).length,396)
   assert.equal(filterCards(model,p,{show:'missing',series:'os2'}).filter(c=>c.kind==='sticker').length,0)
   assert.equal(filterCards(model,p,{show:'stickers',series:'os2'}).length,33)
-  assert.equal(filterCards(model,p,{query:'kool aid'}).some(c=>c.id==='6148-2'),true)
+  assert.equal(filterCards(model,p,{query:'kool aid'}).some(c=>c.id==='wb1-kook-aid'),true)
   assert.equal(filterCards(model,p,{show:'unknown'}).length,7)
   assert.equal(filterCards(model,p,{order:'high',show:'owned'})[0].name,'Choke Wagon')
   assert.equal(filterCards(model,p,{order:'newest'})[0].set.year,2005)
@@ -147,4 +148,46 @@ test('Storage unavailable, two names, and page turns in two tabs',()=>{
   assert(temp.isTemporary()&&warns)
   assert.equal(temp.current().name,'Jill')
   delete global.localStorage
+})
+
+test('A save failure in one binder survives a completed save to a different binder',()=>{
+  const c=card('6148-1'),values=new Map(),messages=[]
+  let denyAlice=false
+  global.localStorage={
+    getItem:k=>values.get(k),
+    setItem(k,v){
+      if(denyAlice && k.endsWith('reader-alice'))throw new Error('out of space')
+      values.set(k,v)
+    }
+  }
+  try{
+    const session=profiles(model,m=>messages.push(m))
+    const alice=session.load('Alice',false)
+    setCount(c,alice,2);session.save(alice,{cardId:c.id})
+    denyAlice=true
+    setCount(c,alice,10);session.save(alice,{cardId:c.id})
+    assert.equal(session.isTemporary(),true)
+    assert.equal(session.load('Bob',false).name,'Bob')
+    assert.equal(session.isTemporary(),false)
+    const recovered=session.load('Alice',false)
+    assert.equal(quantity(c,recovered),10)
+    assert.equal(session.isTemporary(),true)
+    denyAlice=false
+    session.save(recovered)
+    assert.equal(session.isTemporary(),false)
+    assert.equal(quantity(c,profiles(model,()=>{}).current()),10)
+    assert(messages.length>0)
+  }finally{delete global.localStorage}
+})
+
+test('Only a pictured copy gets its own damage or printing adjustment',()=>{
+  const p=photoAlbum(),reader=makeProfile('Sam')
+  const cases=[['6148-7',75,225],['6165-9',225,175],['6149-1',null,263],['6175-3',50,185]]
+  for(const [photo,own,regular] of cases){
+    const c=model.byId.get(model.byPhoto.get(photo).id)
+    assert.equal(cents(quoteFor(model,c,0,p)),own)
+    assert.equal(cents(quoteFor(model,c,0,reader)),regular)
+    assert.equal(subtotal(model,c,2,p).cost,(own||0)+regular)
+    assert.equal(subtotal(model,c,3,reader).cost,regular*3)
+  }
 })
