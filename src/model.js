@@ -35,11 +35,11 @@ export function indexAlbum(data) {
 }
 
 export function normalize(value) {
-  return value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^0-9a-z]/g,'')
+  return value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[\u0000-\u002f\u003a-\u0040\u005b-\u0060\u007b-\u009f\u2000-\u206f\u3000-\u303f]/g,'')
 }
 export function eligible(name,album) {
   const key=normalize(name)
-  return album.aliases.some(alias=>key.includes(normalize(alias)))
+  return album.aliases.map(normalize).some(alias=>alias && key.includes(alias))
 }
 
 export function initialCount(card,owner) {

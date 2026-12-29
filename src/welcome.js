@@ -4,7 +4,7 @@ export const mascot = '<img class="worm" src="art/worm.webp" width="458" height=
 
 export function welcome(data,confirm=false,previous='') {
   const {album}=data
-  const covers=album.cover.map(id=>thumb(id)).join('')
+  const covers=matchMedia('(min-width:901px)').matches?album.cover.map(id=>thumb(id)).join(''):''
   return `<main class="splash">
     <div class="fan" aria-hidden="true">${covers}</div>
     <section class="window invite" role="dialog" aria-modal="true" aria-labelledby="hello">

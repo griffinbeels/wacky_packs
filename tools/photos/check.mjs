@@ -3,14 +3,20 @@ import { readdir, readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { output, readFrames, sizes } from './frames.mjs'
 
-const pages = await readFrames()
+const pages = await readFrames([], true)
 const keys = new Set(pages.flatMap(page => page.slots.map(slot => slot.key + '.webp')))
 
 for (const { path, width, height } of sizes) {
   const folder = join(output, path)
   const missing = new Set(keys)
   let total = 0
-  for (const entry of await readdir(folder, { withFileTypes: true })) {
+  let entries
+  try { entries = await readdir(folder, { withFileTypes: true }) }
+  catch (error) {
+    if (!keys.size && error.code === 'ENOENT') continue
+    throw error
+  }
+  for (const entry of entries) {
     if (entry.isDirectory() && !path && entry.name === 't') continue
     if (!entry.isFile() || !missing.delete(entry.name)) {
       throw new Error('Unexpected file in site/photos: ' + join(path, entry.name))

@@ -1,5 +1,6 @@
 import {announce} from './ui.js'
-export const reduced=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches
+const motionPreference=window.matchMedia('(prefers-reduced-motion: reduce)')
+export const reduced=()=>motionPreference.matches
 export function animate(el,frames,ms=280,delay=0){
   if(!el || !el.animate || reduced())return
   return el.animate(frames,{duration:ms,easing:'cubic-bezier(.3,0,.22,1)',fill:'backwards',delay})

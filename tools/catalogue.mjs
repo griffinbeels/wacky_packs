@@ -1,6 +1,6 @@
 // Join evidence once. Each side of each photographed card must be accounted for.
 import assert from 'node:assert/strict'
-import {readFileSync} from 'node:fs'
+import {readFileSync,writeFileSync} from 'node:fs'
 import {join} from 'node:path'
 
 export function readCollection(root) {
@@ -64,7 +64,7 @@ export function assemble({album,frames,stickers,series,puzzles,unplaced,wants,ma
   for (const [photo,s] of Object.entries(stickers)) {
     const {id,rotate=0,extraCopies=[],...data}=s
     const copies=[{photo,rotate},...extraCopies].map(c=>({
-      ...c,price:first('s-'+c.photo,id?'s-'+id:null,'s-'+s.series)
+      ...c,price:first('s-'+c.photo,id?'s-'+id:null,/^[0-9]+$/.test(s.number)?'s-'+s.series:null)
     }))
     add({...data,id:id||photo,kind:'sticker',copies,price:copies[0].price})
   }
@@ -113,4 +113,12 @@ export function assemble({album,frames,stickers,series,puzzles,unplaced,wants,ma
   const {asOf,currency,sources}=market
   for(const item of Object.values(sources)) if(item.url) assert(/^https?:\/\//.test(item.url))
   return {data:{album,pages,cards,series,boards,market:{asOf,currency,sources,quotes}},references}
+}
+
+// Plain scripts also let someone open a downloaded copy without a local server.
+export function writeCatalogue(site,{data,references}){
+  for(const [file,global,content] of [['catalogue','WACKY_DATA',data],['evidence','WACKY_SALES',references]]){
+    const code='window.'+global+'='+JSON.stringify(content).replaceAll('<','\\u003c')+';\n'
+    writeFileSync(join(site,file+'.js'),code)
+  }
 }

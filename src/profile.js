@@ -115,7 +115,7 @@ export function shareURL(base,p) {
   return root+'#view='+btoa(chars).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')
 }
 export function fromLink(hash,model) {
-  if(hash==='#album'||hash==='#kim')return {...makeProfile(model.album.owner,true),readOnly:true}
+  if(hash==='#album'||hash==='#'+encodeURIComponent(model.album.owner.toLowerCase()))return {...makeProfile(model.album.owner,true),readOnly:true}
   if(!hash.startsWith('#view='))return null
   try{
     if(hash.length>64000)throw Error()

@@ -26,7 +26,6 @@ export function bindTilt(stage){
     const strength=Math.min(1,Math.sqrt(x*x+y*y))
     const factor=reduced()?0:1
     card.style.transform='perspective(1050px) rotateX('+(-y*13*factor)+'deg) rotateY('+(x*17*factor)+'deg) translateZ('+(strength*14*factor)+'px)'
-    card.style.boxShadow=(-6*x)+'px '+(7-5*y)+'px '+(13+strength*12)+'px #030c329e,0 0 0 1px #29212b'
     light.style.opacity=String(strength*.63)
     light.style.transform='translate('+x*28+'%,'+y*27+'%) rotate('+(x*17-30)+'deg)'
     if(sweep||x!==tX||y!==tY)frame=requestAnimationFrame(draw)

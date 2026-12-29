@@ -11,13 +11,13 @@ export const sizes = [
   { path: 't', width: 250, height: 350, quality: 77 }
 ]
 
-export async function readFrames(selected = []) {
+export async function readFrames(selected = [], allowEmpty = false) {
   const config = JSON.parse(await readFile(join(root, 'collection', 'frames.json'), 'utf8'))
   if (config.version !== 1 || config.previewWidth !== previewWidth) {
     throw new Error('Expected frames version 1 and a 900-pixel preview width')
   }
   const ids = selected.length ? selected : Object.keys(config.pages)
-  if (!ids.length) throw new Error('There are no photos to import.')
+  if (!ids.length && !allowEmpty) throw new Error('There are no photos to import.')
   return ids.map(id => {
     const page = config.pages[id]
     if (!/^\d+$/.test(id) || !page || !Array.isArray(page.slots) ||

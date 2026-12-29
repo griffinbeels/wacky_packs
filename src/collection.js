@@ -142,7 +142,7 @@ export function value(model,p,s){
           <p>We use the middle price of the recorded sales. Two middle prices get averaged. Open a card for the dates and sources. The prices stay fixed until the next review.</p>
           <p>We count each card once. The sticker side and checklist side can both have a photo. An extra copy adds another price. No price means we leave that card out.</p>
           <p>These photos cannot tell us an exact grade. Prices leave out shipping, fees and taxes.</p>
-          ${p.owner?'<p>Kim’s photographed copies come first. Lowering the count removes the last copy first. Additional puzzle pieces use the usual rate for that position.</p>':''}
+          ${p.owner?'<p>The photographed copies come first. Lowering the count removes the last copy first. Additional puzzle pieces use the usual rate for that position.</p>':''}
         </details>
         ${complete.length?`<section class="compare-sets"><h2>Puzzle prices</h2>
           <p>The second estimate replaces each set of nine with one whole-puzzle price. Extra pieces still count on their own.</p>
