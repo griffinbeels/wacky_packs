@@ -1,0 +1,15 @@
+.DS_Store
+.tasks/
+.planning/
+.iteration/
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.env*
+private/
+originals/
+*.heic
+*.HEIC
+IMG_*.JPG
+IMG_*.jpg
