@@ -1,4 +1,6 @@
+# Build tools and local work.
 .DS_Store
+Thumbs.db
 .tasks/
 .planning/
 .iteration/
@@ -6,13 +8,49 @@ node_modules/
 .venv/
 __pycache__/
 *.pyc
+
+# Local authentication and machine settings.
 .env*
+.npmrc
+.netrc
+.git-credentials
+.codex/auth.json
+.ssh/
+.aws/
+*.pem
+*.key
+*.p8
+*.p12
+*.pfx
+*.keystore
+id_rsa
+id_ed25519
+credentials*.json
+*-credentials.json
+service-account*.json
+.claude/settings.local.json
+.codex/config.toml
+*.log
+
+# Family records, camera originals and exports. Only reviewed site art belongs in Git.
 private/
 originals/
-*.heic
-*.HEIC
-IMG_*.JPG
-IMG_*.jpg
+wacky-binder-*.json
+*.[hH][eE][iI][cCfF]
+*.[jJ][pP][gG]
+*.[jJ][pP][eE][gG]
+*.[pP][nN][gG]
+*.[wW][eE][bB][pP]
+*.[tT][iI][fF]
+*.[tT][iI][fF][fF]
+*.[dD][nN][gG]
+*.zip
+!/site/art/icon.webp
+!/site/art/worm.webp
+!/site/art/wacky-packages.png
+!/site/art/puzzles/*.jpg
+!/site/photos/[0-9]*-[1-9].webp
+!/site/photos/t/[0-9]*-[1-9].webp
 
 # Local-only working directories (worktrees, round ledgers, plans, tasks).
 .claude/worktrees/

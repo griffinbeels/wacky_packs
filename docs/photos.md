@@ -1,6 +1,6 @@
 # Turn binder photos into individual cards
 
-The site already has its card pictures. You only need these tools when adding photos or changing a crop. They run locally. No API key or upload is needed.
+You only need these tools when adding photos or changing a crop. They run locally. No API key or upload is needed.
 
 ## 1. Prepare the originals
 
@@ -57,7 +57,3 @@ Compare `private/proofs/7001.jpg` with the original. The proof keeps blank space
 The importer corrects perspective and writes a 750 × 1050 WebP and a 250 × 350 WebP thumbnail. Large images go to `site/photos/` and thumbnails to `site/photos/t/`. Only RGB pixels pass to the encoder. Camera and GPS metadata stay behind. The check verifies the expected files, dimensions and single image chunk without needing Sharp or the originals. Run `node --test tools/photos/geometry.test.mjs` after changing the crop math.
 
 The pictures still need [catalogue records](data.md). Never infer ownership from a checklist mark or fill in illegible text from a guess. Keep all artwork true to the photo, including damage. Ask for a clearer photo if the edition depends on something you cannot see.
-
-## Notes on this album
-
-The 41 supplied photos have 368 visible positions, including reverse views. The last photo has an empty upper-left space. Glare from the sleeves remains visible. A fingertip covers part of the lower-left Hookey piece in `6187-7`. The first two pieces in `6185` show Hookey, while the corresponding reverse positions in `6186` show sixth-series Mold Rush checklists. Those pictures cannot establish a front-to-back match.

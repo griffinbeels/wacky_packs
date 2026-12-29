@@ -10,7 +10,7 @@ All source records live in [collection](../collection/). Use UTF-8 JSON. Keep th
 
 ## Configure the album and series
 
-`album.json` has `schema: 1`, a unique `id`, the collector’s `owner` name, `aliases`, a yes or no `question` and a `dedication`. Use `cover` for up to three photo IDs and `extras` for page IDs of loose cards. Use strings for IDs. A name containing an alias opens the question. An alias cannot protect private information. `repo` and `auctionNotes` are optional. The project generator assigns a fresh album ID.
+`album.json` has `schema: 1`, a unique `id`, the collector’s `owner` name, `aliases`, a yes or no `question` and a `dedication`. Use `cover` for up to three photo IDs and `extras` for page IDs of loose cards. Use strings for IDs. A name containing an alias opens the question. An alias cannot protect private information. `repo` and `auctionNotes` are optional. The project generator assigns a fresh album ID. Once anyone has saved counts or shared a link, keep both `id` and `owner` unchanged. Add alternate spellings to `aliases`. Changing the owner can make existing owner backups and links unreadable.
 
 In `series.json` give each issue a distinct key, `name`, earliest supported `year`, display date in `released`, `history`, a brief `rarity` explanation and `sources` as a list of public links. The original US series use `os1` through `os10` here. A release window is often the best available date. Avoid claiming an exact factory date. Check any new issue’s numbering and expected size in `tools/reference/check.mjs`.
 
@@ -61,6 +61,6 @@ Each entry needs a `file` of `art/puzzles/<key>.jpg` and the original HTTPS page
 
 ## Prices and checks
 
-Use [the price guide](market.md#updating-prices) to update `market.json`. A photo-specific price takes priority over the design price. A numbered regular sticker can fall back to a series estimate. A bonus cannot. A puzzle copy can have its own price. The first copy can use the position price, and extra copies can use a general estimate for that puzzle. Use an explicit `usd: null` with the reason to block a fallback. A complete picture substitutes for nine pieces only in the grouped estimate.
+Use [the price guide](updating-prices.md) to update `market.json`. A photo-specific price takes priority over the design price. A numbered regular sticker can fall back to a series estimate. A bonus cannot. A puzzle copy can have its own price. The first copy can use the position price, and extra copies can use a general estimate for that puzzle. Use an explicit `usd: null` with the reason to block a fallback. A complete picture substitutes for nine pieces only in the grouped estimate.
 
 Run `npm run check`. It verifies the source records, photo dimensions, metadata, matching of photos and positions, totals and browser flows. Inspect the resulting website too. A successful build cannot identify a misread copyright or decide which back belongs to which front. The compiled scripts in `site/` are outputs. Edit the source and rebuild.

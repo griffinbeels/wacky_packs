@@ -57,3 +57,7 @@ All three subjects appear on sticker fronts. Only [11 Count Funkula](https://wac
 2. Compare the package, tiny print, border and any visible back to the linked checklists. Reuse the issue key in `collection/series.json` only if it fits. If the print remains unclear, explain what to look for and lower the confidence. Include the actual reference URLs.
 3. Keep missing sticker titles in `collection/wants.json`. When a photo fills a gap, move its details to the photo record and set the sticker’s `id` to the old want key to keep saved quantities. Review price evidence under the new photo ID. Keep other editions separate.
 4. Run `node tools/reference/check.mjs` to check series links, numbers and overlapping titles. Add `--complete` to require sources and check known full checklist sizes. This checks the data offline. Open the references and compare the photos yourself before calling a new issue confirmed.
+
+## Notes on the photographed pages
+
+The 41 supplied photos have 368 visible positions, including reverse views. The last photo has an empty upper-left space. Glare from the sleeves remains visible. A fingertip covers part of the lower-left Hookey piece in `6187-7`. The first two pieces in `6185` show Hookey, while the corresponding reverse positions in `6186` show sixth-series Mold Rush checklists. Those pictures cannot establish a front-to-back match.

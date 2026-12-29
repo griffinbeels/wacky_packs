@@ -126,9 +126,16 @@ export function assemble({album,frames,stickers,series,puzzles,previews={},unpla
 }
 
 // Plain scripts also let someone open a downloaded copy without a local server.
-export function writeCatalogue(site,{data,references}){
-  for(const [file,global,content] of [['catalogue','WACKY_DATA',data],['evidence','WACKY_SALES',references]]){
-    const code='window.'+global+'='+JSON.stringify(content).replaceAll('<','\\u003c')+';\n'
-    writeFileSync(join(site,file+'.js'),code)
+export function catalogueScripts({data,references}){
+  const script=(name,value)=>'window.'+name+'='+JSON.stringify(value).replaceAll('<','\\u003c')+';\n'
+  return {
+    'catalogue.js': script('WACKY_DATA',data),
+    'evidence.js': script('WACKY_SALES',references)
+  }
+}
+
+export function writeCatalogue(site,album){
+  for(const [file,code] of Object.entries(catalogueScripts(album))){
+    writeFileSync(join(site,file),code)
   }
 }

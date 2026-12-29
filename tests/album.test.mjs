@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {fileURLToPath} from 'node:url'
+import {blankCollection} from '../tools/blank-collection.mjs'
 import {assemble,readCollection} from '../tools/catalogue.mjs'
 import {indexAlbum,eligible,quantity,setCount,makePages,filterCards,summarize,boardStatus,subtotal,cents,quoteFor} from '../src/model.js'
 import {makeProfile,profiles,fromLink,shareURL,restore,backup} from '../src/profile.js'
@@ -8,6 +9,15 @@ const source=readCollection(fileURLToPath(new URL('..',import.meta.url)))
 const model=indexAlbum(assemble(source).data)
 const photoAlbum=()=>makeProfile('Kim',true)
 const card=id=>model.byId.get(id)
+
+test('The starter keeps ordinary sales and excludes photo-specific prices',()=>{
+  const output=blankCollection(source,'Alex')
+  assert.deepEqual(output.market.stickers['os4-choke-wagon'], source.market.stickers['6148-1'])
+  assert.equal(output.market.stickers['os1-weakies'].usd, 2.25)
+  assert.equal(output.market.stickers['os5-cram'].usd, 1.75)
+  assert.equal(output.market.stickers['ans2-easy-burn'].usd, null)
+  assert.deepEqual(output.market.pieces['hookey-8'], source.market.pieces['hookey-8'])
+})
 
 test('Photo accounting and uncertain positions stay visible',()=>{
   const p=photoAlbum()

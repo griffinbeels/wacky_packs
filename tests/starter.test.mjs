@@ -53,13 +53,6 @@ test('A new project starts empty, opens offline and can be copied again', t => {
     assert(!board.unplaced && !board.note)
     assert(!output.market.pieces[id + '-0'])
   }
-  if (initial.album.id === 'wacky-packs') {
-    assert.deepEqual(output.market.stickers['os4-choke-wagon'], initial.market.stickers['6148-1'])
-    assert.equal(output.market.stickers['os1-weakies'].usd, 2.25)
-    assert.equal(output.market.stickers['os5-cram'].usd, 1.75)
-    assert.equal(output.market.stickers['ans2-easy-burn'].usd, null)
-    assert.deepEqual(output.market.pieces['hookey-8'], initial.market.pieces['hookey-8'])
-  }
   const script = read(join(draft, 'site/catalogue.js'))
   const data = JSON.parse(script.split('window.WACKY_DATA=')[1].trim().slice(0, -1))
   const model = indexAlbum(data)
@@ -67,17 +60,41 @@ test('A new project starts empty, opens offline and can be copied again', t => {
     const total = summarize(model, person)
     assert.deepEqual([total.n, total.cost, total.complete], [0, 0, 0])
   }
-  for (const path of ['.git', '.tasks', 'private', 'originals', 'node_modules', 'tests/album.test.mjs', 'tools/smoke-fixture.mjs']) {
+  for (const path of ['.git', '.tasks', 'node_modules', 'tests/album.test.mjs', 'tools/smoke-fixture.mjs']) {
     assert(!existsSync(join(draft, path)), path + ' leaked into the project')
   }
+  for (const dir of ['originals', 'private']) assert.deepEqual(readdirSync(join(draft, dir)), [])
+  assert.match(read(join(draft, 'README.md')), /Give this to your coding agent/)
+  const setup = run(draft, 'tools/doctor.mjs', '--json')
+  assert.equal(setup.status, 0, setup.stderr)
+  const report = JSON.parse(setup.stdout)
+  assert.equal(report.mode, 'portable')
+  assert.equal(report.collection.cards, 0)
+  const dry = run(draft, 'tools/publish.mjs', '--site-only', '--dry-run')
+  assert.equal(dry.status, 1)
+  assert.match(dry.stderr, /no Git history/)
+  assert.doesNotMatch(dry.stderr, /\n +at /)
   assert.deepEqual(readdirSync(join(draft, 'site/photos')), ['t'])
   assert.deepEqual(readdirSync(join(draft, 'site/photos/t')), [])
-  for (const file of ['site/index.html', 'site/binder.js', 'site/evidence.js', 'tools/photos/import.mjs', 'docs/new-album.md', 'docs/market.md']) {
+  for (const file of ['site/index.html', 'site/binder.js', 'site/evidence.js', 'tools/photos/import.mjs', 'docs/new-album.md', 'docs/updating-prices.md']) {
     assert(read(join(draft, file)).length > 0)
   }
-  for (const args of [['tools/market/check.mjs'], ['tools/reference/check.mjs'], ['tools/photos/check.mjs']]) {
+  for (const args of [['tools/market/check.mjs'], ['tools/reference/check.mjs'], ['tools/check-public.mjs']]) {
     const verified = run(draft, ...args)
     assert.equal(verified.status, 0, verified.stderr)
+  }
+
+  // The public files can still contain a removed personal note or an old sales URL.
+  // Detect both stale outputs without printing anything from either script.
+  for (const file of ['catalogue.js', 'evidence.js']) {
+    const path = join(draft, 'site', file)
+    const current = read(path)
+    writeFileSync(path, current + '// PRIVATE_EXAMPLE')
+    const stale = run(draft, 'tools/check-public.mjs')
+    assert.equal(stale.status, 1)
+    assert.match(stale.stderr, /npm run build/)
+    assert.doesNotMatch(stale.stderr, /PRIVATE_EXAMPLE/)
+    writeFileSync(path, current)
   }
 
   // Follow the guide for one photographed design. Ownership changes without
@@ -103,6 +120,16 @@ test('A new project starts empty, opens offline and can be copied again', t => {
   assert.deepEqual(second.stickers, {})
   assert(!read(join(next, 'site/catalogue.js')).includes('Personal memory for one copy.'))
 
+  const empty = join(scratch, 'empty')
+  mkdirSync(empty)
+  assert.match(newAlbum(root, empty, 'Lee').stderr, /already exists/)
+  assert.deepEqual(readdirSync(empty), [])
+  const missing = join(scratch, 'missing')
+  assert.match(newAlbum(root, join(missing, 'child'), 'Lee').stderr, /existing parent/)
+  assert(!existsSync(missing))
+  const nested = join(draft, 'site', 'new')
+  assert.match(newAlbum(draft, nested, 'Lee').stderr, /outside this project/)
+  assert(!existsSync(nested))
   const existing = newAlbum(root, draft, 'Another person')
   assert.notEqual(existing.status, 0)
   assert.match(existing.stderr, /already exists/)
