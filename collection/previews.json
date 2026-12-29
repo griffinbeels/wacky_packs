@@ -1,0 +1,54 @@
+{
+  "gadzooka": {
+    "file": "art/puzzles/gadzooka.jpg",
+    "source": "https://www.lostwackys.com/Wacky-Packages/1st-series/puzzle.htm"
+  },
+  "sugarmess": {
+    "file": "art/puzzles/sugarmess.jpg",
+    "source": "https://www.lostwackys.com/Wacky-Packages/2nd-series/puzzle.htm"
+  },
+  "beanball": {
+    "file": "art/puzzles/beanball.jpg",
+    "source": "https://www.lostwackys.com/Wacky-Packages/3rd-series/puzzle.htm"
+  },
+  "worm": {
+    "file": "art/puzzles/worm.jpg",
+    "source": "https://www.lostwackys.com/Wacky-Packages/4th-series/puzzlea.htm"
+  },
+  "big-baddy": {
+    "file": "art/puzzles/big-baddy.jpg",
+    "source": "https://www.lostwackys.com/Wacky-Packages/5th-series/puzzle.htm"
+  },
+  "mold-rush": {
+    "file": "art/puzzles/mold-rush.jpg",
+    "source": "https://www.lostwackys.com/images/original-series/6th/6th-puzzle-frontsB.jpg"
+  },
+  "boozo": {
+    "file": "art/puzzles/boozo.jpg",
+    "source": "https://www.lostwackys.com/Wacky-Packages/7th-series/puzzle.htm"
+  },
+  "kong-fu": {
+    "file": "art/puzzles/kong-fu.jpg",
+    "source": "https://www.lostwackys.com/Wacky-Packages/8th-series/puzzle.htm"
+  },
+  "hookey": {
+    "file": "art/puzzles/hookey.jpg",
+    "source": "https://www.lostwackys.com/Wacky-Packages/9th-series/puzzle.htm"
+  },
+  "badzooka": {
+    "file": "art/puzzles/badzooka.jpg",
+    "source": "https://www.lostwackys.com/Wacky-Packages/10th-series/puzzle.htm"
+  },
+  "ans2-red": {
+    "file": "art/puzzles/ans2-red.jpg",
+    "source": "https://wackypackages.org/stickers/2nd_2005/scans/new/28_back_mrsrash_small.html"
+  },
+  "ans2-green": {
+    "file": "art/puzzles/ans2-green.jpg",
+    "source": "https://wackypackages.org/stickers/2nd_2005/scans/new/31_back_chokininthesea_small.html"
+  },
+  "ans2-blue": {
+    "file": "art/puzzles/ans2-blue.jpg",
+    "source": "https://wackypackages.org/stickers/2nd_2005/scans/new/33_back_pignewtons_small.html"
+  }
+}
