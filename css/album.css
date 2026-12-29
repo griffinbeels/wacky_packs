@@ -1,6 +1,7 @@
 /* Window frame and section tabs */
 .album{width:calc(100% - 42px);max-width:1110px;margin:18px auto 25px}
 .app-bar,.tools,.mast,.tabs,.quick,.notice,.readonly,.hint,.book-tools,.page-steps,.find,.filters,.result-top,.result-bottom,.list-pager,.row-controls,.counter{display:flex;align-items:center}
+.read-mode{display:none}
 .app-bar .tools{margin-left:5px}
 .app-bar .tool{margin-left:4px;min-height:44px}
 .app-bar .tool.share,.app-bar .tool.me{width:auto;padding:0 12px;font-size:.91rem}
@@ -57,16 +58,18 @@
 .book.spread{background-image:linear-gradient(90deg,#0a306b 0%,#14488b 43%,#082456 48%,#061b3e 50%,#082456 52%,#10478b 57%,#0d356d 100%)}
 .sleeve{position:relative;flex:1;min-width:0;background-color:#bfc8c9;background-image:linear-gradient(123deg,#f7fbff87,#ccd1d31a 15%,#9ea5ad40 50%,#fbfcff70 85%,#cfcfda88);border:1px solid #dce3ef;border-radius:3px;padding:3px 4px 14px;box-shadow:0 2px #697b8b,0 4px #e3edf1,0 5px #1d2330,1px 7px 3px #0005;transform-origin:0 50%}
 .spread .sleeve+.sleeve{margin-left:36px}
+.end-paper{display:flex;justify-content:center;align-items:center;background:#10437e;border-color:#0c2c5a;box-shadow:inset 1px 1px 4px #061a38}
+.end-paper .logo{position:absolute;width:42%;height:auto;opacity:.52;transform:rotate(-8deg);filter:grayscale(1);mix-blend-mode:luminosity}
 .sockets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 .pouch{position:relative;border:1px dashed #63788576;box-shadow:inset 1px 1px #fff9,inset -1px -1px #c1d2df}
 .pouch::before{content:'';padding-top:139.5%;display:block}
-.pocket{position:absolute;left:3%;top:2.4%;width:94%;height:95.2%;min-height:0;border-radius:2px;background:#f8f3e6;box-shadow:0 1px 2px #162131aa,0 0 0 1px #2213043d;transition:box-shadow .2s var(--bounce),transform .2s var(--bounce)}
-.pocket img{height:100%;width:100%;border-radius:inherit;object-fit:fill}
+.print{display:flex;justify-content:center;align-items:center;position:absolute;left:3%;top:2.4%;width:94%;height:95.2%;min-height:0;border-radius:2px;background:#f8f3e6;box-shadow:0 1px 2px #162131aa,0 0 0 1px #2213043d;transition:box-shadow .2s var(--bounce),transform .2s var(--bounce)}
+.print img{height:100%;width:100%;border-radius:inherit;object-fit:fill}
 .upside{transform:rotate(180deg)}
-.pocket::after{content:'';pointer-events:none;position:absolute;top:0;right:0;bottom:0;left:0;background:linear-gradient(125deg,#fff1 5%,#fffffe29 14%,#fff0 27%,transparent 71%,#ffffff16 78%,#fff0 89%);box-shadow:inset 0 1px 0 #fff9}
-.pocket .badge{position:absolute;top:3px;right:3px;background:#ffe34a;border:2px solid var(--ink);border-radius:11px;color:var(--ink);padding:2px 5px;box-shadow:1px 1px var(--ink);font-size:.9rem;z-index:1}
-.pocket.absent img{opacity:.35;filter:grayscale(.8)}
-.pocket.absent .badge{font-size:.75rem;background:white;right:auto}
+.print::after{content:'';pointer-events:none;position:absolute;top:0;right:0;bottom:0;left:0;background:linear-gradient(125deg,#fff1 5%,#fffffe29 14%,#fff0 27%,transparent 71%,#ffffff16 78%,#fff0 89%);box-shadow:inset 0 1px 0 #fff9}
+.print .badge{position:absolute;top:3px;right:3px;background:#ffe34a;border:2px solid var(--ink);border-radius:11px;color:var(--ink);padding:2px 5px;box-shadow:1px 1px var(--ink);font-size:.9rem;z-index:1}
+.print.absent img{opacity:.35;filter:grayscale(.8)}
+.print.absent .badge{font-size:.75rem;background:white;right:auto}
 .card-label{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3%;color:#643e29;background:repeating-linear-gradient(#fff4cc,#fff4cc 19px,#dbc69e 20px);height:100%;width:100%;overflow:hidden;border:2px dashed #ac745a;font-size:.95rem}
 .card-label b{font:1.35rem/1.15 var(--comic);letter-spacing:.02em;margin:6% auto;color:var(--navy);max-width:100%}
 .number{position:absolute;bottom:0;left:0;width:100%;font-size:.66rem;text-align:center;color:#20283a;line-height:14px;font-weight:bold}
@@ -84,15 +87,7 @@
  .pocket:hover{z-index:2;transform:scale(1.045) rotate(-.45deg);box-shadow:0 4px 12px #0711299e,0 0 0 2px #fadc38}
  .card-title:hover{text-decoration:underline}
 }
-@media(min-width:840px) and (max-height:1000px){
- .album{margin-top:9px;max-width:1040px}.mast{min-height:84px;padding-top:5px;padding-bottom:5px}
- .greeting h1{font-size:2.65rem}.book.spread{max-width:calc(132vh - 353px)}
- .book.single{max-width:calc(66vh - 165px)}
- .desk{padding:8px 12px 12px}.book-tools{padding-top:7px;padding-bottom:8px}
-}
-@media(min-width:840px) and (max-height:795px){
- .book.spread{min-width:700px}.book.single{min-width:365px}
-}
+.book-tools,.desk{animation:none}
 @media(max-width:839px){
  .album{width:calc(100% - 20px);margin:9px auto 16px}.mast{padding:7px 96px;min-height:90px}
  .mast .twinkle{display:none}.mast .logo{left:3%}.mast .worm{right:3%}
@@ -122,7 +117,7 @@
  .sorter .sort svg:last-child{display:none}.sorter .sort svg:first-child{left:11px}
  .book.single{padding:6px 6px 10px 20px;border-radius:9px}
  .single .rings{left:8px;width:38px}.rings i{height:14px}.rings i::after{height:15px;width:15px;right:-5px}
- .sleeve{padding:1px 2px 14px}.pocket{width:95%;left:2.5%;height:96.4%;top:1.8%}
+ .sleeve{padding:1px 2px 14px}.print{width:95%;left:2.5%;height:96.4%;top:1.8%}
  .card-label b{font-size:1.06rem}.card-label small{font-size:.75rem}
  .desk{padding:5px 4px 10px}
  .hint{font-size:.8rem}.album footer{font-size:.77rem}.album footer button{min-width:54px}
