@@ -1,0 +1,7 @@
+{
+  "name": "wacky-binder-photo-import",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.12" },
+  "dependencies": { "sharp": "0.35.5" }
+}
