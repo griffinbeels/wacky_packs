@@ -138,11 +138,40 @@ async function mobile(){
   await page.close()
   console.log('Phone entry, touch, page memory, motion, zoom, sales, sharing and backup passed.')
 }
+async function checkPageTurn(page,action){
+  const positions=await page.evaluate(action=>{
+    document.querySelector('[data-act="'+action+'"]').click()
+    const book=document.querySelector('#book')
+    const sheet=book.querySelector('.turn')
+    if(!sheet)return []
+    const motions=sheet.getAnimations({subtree:true})
+    const center=el=>{const r=el.getBoundingClientRect();return r.left+r.width/2}
+    const axis=center(book.querySelector('.rings'))
+    const faces=Array.from(sheet.querySelectorAll('.number')).filter(n=>/^Page [23]$/.test(n.innerText))
+    // Track the printed numbers on both faces through the spine. The covers stay put.
+    const positions=[.2,.5,.8].map(progress=>{
+      for(const a of motions){a.pause();a.currentTime=a.effect.getTiming().duration*progress}
+      return faces.map(n=>Math.round(center(n)-axis))
+    })
+    for(const a of motions)a.finish()
+    return positions
+  },action)
+  assert.equal(positions.length,3,'A turning sheet must carry both printed faces')
+  const [right,edge,left]=action==='next'?positions:positions.reverse()
+  assert.equal(right.length,2)
+  for(const i of [0,1]){
+    assert(right[i]>0&&left[i]<0,'The page number must cross the rings')
+    assert(Math.abs(edge[i])<Math.min(right[i],-left[i]),'The middle of a turn must pass near the spine')
+  }
+  await page.waitForSelector('#book .turn',{state:'detached'})
+}
 async function desktop(){
   const page=await newPage(1440,900)
   await greet(page,'Kim')
   assert.equal(await page.locator('.pocket').count(),18)
   await layout(page,'wide-binder')
+  await checkPageTurn(page,'next')
+  await checkPageTurn(page,'prev')
   for(const [width,height] of [[1468,800],[1280,720]]){
     await page.setViewportSize({width,height})
     for(const tab of ['catalogue','puzzles','value','binder']){
@@ -217,6 +246,11 @@ async function desktop(){
   assert.equal(await page.locator(a('flip')).count(),0)
   await page.goBack()
   await ready(page,'.assembly')
+  await page.click('.assembly [data-id=worm-6]')
+  await ready(page,'.specimen')
+  await page.goBack()
+  await ready(page,'.assembly')
+  assert.equal(await page.evaluate(()=>document.activeElement.dataset.id),'worm-6')
   await page.click(a('expand-puzzle'))
   await ready(page,'#zoom-photo')
   assert.equal(await page.locator('#zoom-photo img').count(),9)
@@ -273,6 +307,9 @@ async function guests(){
   await page.click(a('profile'));await page.click(a('switch'))
   await page.fill('#your-name','Kim');await page.click('.open-book');await page.click(a('mom'))
   await layout(page,'small-binder')
+  await page.tap(a('next'))
+  assert.equal(await page.inputValue('#jump'),'1')
+  assert.equal(await page.locator('#book .turn').count(),0)
   for(const name of ['catalogue','puzzles','value']){
     await page.click(a(name));await layout(page,'small-'+name)
   }
