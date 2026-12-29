@@ -14,7 +14,7 @@ node tools/new-album.mjs ../family-album "Alex Lee"
 
 The parent folder must exist. Use a new folder outside the website. The tool refuses to replace any existing folder. It works locally and leaves the original project in place.
 
-Open `family-album/site/index.html` in a browser. Enter **Alex Lee** and choose **Yes** to see the new photo binder. Its first count is zero. The tool keeps the known sticker designs, series histories, puzzle layouts and general sales. It leaves out the other family’s names, photos, copy notes, marks and counts. It gives each new album its own ID so saved counts stay separate.
+Open `family-album/site/index.html` in a browser. Enter **Alex Lee** and choose **Yes** to see the new photo binder. Its first count is zero. The tool keeps the known sticker designs, series histories, puzzle layouts, [finished puzzle pictures](puzzle-art.md) and general sales. It leaves out the other family’s names, photos, copy notes, marks and counts. It gives each new album its own ID so saved counts stay separate.
 
 ## Give the new folder to your agent
 

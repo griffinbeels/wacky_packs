@@ -25,7 +25,7 @@ export function shell(model,p,s,tab,content,temporary){
     action(key,name,art,'tab '+key+'-tab',true,key===tab?'aria-current="page"':''))
   return `<main class="album window">
     <div class="bar app-bar">
-      <span>${icon('binder',23)} <span>Wacky Packages <span class="long-title">Sticker Album</span></span></span>
+      <span>${icon('binder',23)} <span>Wacky Packages <span class="long-title">Sticker Album</span></span>${p.readOnly?`<span class="read-mode">${icon('eye',17)} View only</span>`:''}</span>
       <div class="tools">
         ${action('share','Share','share','tool share')}
         ${p.readOnly?action('my','My binder','user','tool me'):action('profile','My binder and backups','user','tool',false)}
@@ -62,7 +62,7 @@ export function cardButton(c,loc,n,slot=''){
   const photo=loc.photo,copy=c.copies[loc.index],active=n>loc.index
   const title=c.name+(loc.back?c.pos?' · Checklist':' · Back':'')+(c.copies.length>1?' · Copy '+(loc.index+1):'')
   const rotation=loc.back?copy.backRotate:copy?.rotate||0
-  return `<button class="pocket${active?'':' absent'}" data-act="card" data-id="${c.id}" data-photo="${photo||''}" title="${esc(title)}" aria-label="${esc((slot?slot+'. ':'')+title)}. ${plural(n,'copy','copies')}.">
+  return `<button class="pocket print${active?'':' absent'}" data-act="card" data-id="${c.id}" data-photo="${photo||''}" title="${esc(title)}" aria-label="${esc((slot?slot+'. ':'')+title)}. ${plural(n,'copy','copies')}.">
     ${photo?thumb(photo,'',rotation===180?'upside':''):placeholder(c)}
     ${n>1&&active?'<span class="badge">×'+n+'</span>':''}
     ${active?'':'<span class="badge">Removed</span>'}
@@ -112,36 +112,46 @@ export function binder(model,p,state){
     ${action('next','Next page','right','bevel',false,index+step>=pages.length?'disabled':'')}
   </div>`
   const visible=pages.slice(index,index+step)
+  const spread=state.spread&&pages.length>1
   return `<div class="book-tools">
     <div class="sorter">${select('book-sort','Sort the binder',sortChoices,state.order,'sort','sort')}</div>
     ${controls}
     <div class="find">${action('find','Find a card','search','bevel')}</div>
   </div>
   <div class="desk">
-    <div class="book ${visible.length===2?'spread':'single'}" id="book">
+    <div class="book ${spread?'spread':'single'}" id="book">
       <div class="rings" aria-hidden="true"><i></i><i></i><i></i></div>
       ${visible.map((page,i)=>sleeve(model,p,page,index+i)).join('')}
+      ${spread&&visible.length===1?`<div class="sleeve end-paper" aria-hidden="true">${brand}</div>`:''}
     </div>
   </div>
   <div class="hint">${icon('zoom',20)} <span>Tap a card to see it up close. <span class="swipe-hint">Swipe to turn the page.</span></span></div>`
 }
 
-export const pageSize=12
-
-export function seriesIndex(model,p){
-  const rows=Object.keys(model.series).map(id=>{
+function seriesRows(model,p){
+  return Object.keys(model.series).map(id=>{
     const cards=model.cards.filter(c=>c.series===id&&c.kind==='sticker')
     const count=cards.filter(c=>quantity(c,p)>0).length
     return {id,set:model.series[id],count,n:cards.length}
   }).filter(s=>s.n)
-  const completed=rows.filter(r=>r.count===r.n)
-  const badge=completed.length===1?esc(completed[0].set.name)+' complete!':completed.length?completed.length+' sets complete!':''
-  return `<summary>Sticker checklists ${badge?'<span>'+icon('check',16)+' '+badge+'</span>':''}</summary>
+}
+export function checklistLabel(model,p,series){
+  const rows=seriesRows(model,p)
+  const focus=rows.find(s=>s.id===series)
+  const full=rows.filter(r=>r.count===r.n)
+  const badge=focus?esc(focus.set.name)+' · '+focus.count+' of '+focus.n:
+    full.length===1?esc(full[0].set.name)+' complete!':full.length?full.length+' sets complete!':''
+  return `${icon('list',19)} <span>Sticker checklists</span>${badge?' <small>'+(focus&&focus.n!==focus.count?'':icon('check',16))+' '+badge+'</small>':''}`
+}
+export function seriesIndex(model,p,series){
+  const set=model.series[series]
+  return `<div class="simple">
+    ${set?`<h2>${esc(set.name)} · ${set.year}</h2><p>${esc(set.history)}</p><p>${esc(set.rarity)}</p>`:''}
     <p>Each design counts once. Choose a series to see all its stickers.</p>
-    <div class="checklist-grid">${rows.map(({id,set,count,n})=>`<button class="set-meter" data-act="filter" data-series="${id}" data-show="stickers">
+    <div class="checklist-grid">${seriesRows(model,p).map(({id,set,count,n})=>`<button class="set-meter" data-act="filter" data-series="${id}" data-show="stickers">
       <span>${esc(set.name)} · ${set.year}</span><b>${count===n?icon('check',17):''} ${count} / ${n}</b>
       <i><u style="width:${100*count/n}%"></u></i>
-    </button>`).join('')}</div>`
+    </button>`).join('')}</div></div>`
 }
 export function catalogue(model,p,f){
   const sets=[['','All series'],...Object.entries(model.series).map(([id,s])=>[id,s.name+' · '+s.year])]
@@ -153,29 +163,29 @@ export function catalogue(model,p,f){
     ${select('series','Filter by series',sets,f.series,'sets')}
     ${select('show','Show cards',filters,f.show,'show','filter')}
     ${select('order','Sort the catalogue',sortChoices,f.order,'sort','sort')}
-    </div><details id="checklists" class="series-summary">${seriesIndex(model,p)}</details><div id="results">${results(model,p,f)}</div>`
+    </div>
+    <div id="results">
+      <div class="result-top">
+        <button id="checklists" data-act="checklists" aria-haspopup="dialog">${checklistLabel(model,p,f.series)}</button>
+        <div id="pager"></div>${action('reset-filters','Reset','turn','textlink')}
+      </div>
+      <div id="cards"></div><div class="result-bottom"></div>
+    </div>`
 }
 export function results(model,p,f){
   const cards=filterCards(model,p,f)
-  if(f.start>=cards.length)f.start=Math.floor((cards.length-1)/pageSize)*pageSize
+  const size=f.size
+  if(f.start>=cards.length)f.start=Math.floor((cards.length-1)/size)*size
   f.start=Math.max(0,f.start)
-  const rows=cards.slice(f.start,f.start+pageSize)
+  const rows=cards.slice(f.start,f.start+size)
   const n=cards.length
   f.nextId=cards[f.start+rows.length]?.id
-  const paged=n>pageSize || f.start>0
+  const paged=n>size || f.start>0
   const count=paged?(f.start+1)+'–'+(f.start+rows.length)+' of '+n+' cards':plural(n,'card')
-  let context=''
-  if(f.series&&model.series[f.series]){
-    const set=model.series[f.series]
-    const series=model.cards.filter(c=>c.kind==='sticker'&&c.series===f.series)
-    const owned=series.filter(c=>quantity(c,p)>0).length
-    context=`<details class="series-summary"><summary>${esc(set.name)} · <span id="set-count">${owned}</span> of ${series.length} sticker designs</summary><p>${esc(set.history)}</p><p>${esc(set.rarity)}</p></details>`
-  }
-  const pageButtons=paged?`<div class="list-pager">${action('back-list','Previous cards','left','bevel',false,f.start?'':'disabled')}<span>${count}</span>${action('more-list','Next cards','right','bevel',false,f.start+pageSize<n?'':'disabled')}</div>`:`<strong>${count}</strong>`
-  return `${context}<div class="result-top"><span class="help-copy">${p.readOnly?'Select a card to see its story.':'Use + and − to count copies.'}</span>${pageButtons}${action('reset-filters','Reset','turn','textlink')}</div>
-    ${n?`<div class="entry-list">${rows.map(c=>entry(model,p,c,f.show)).join('')}</div>`:
-    `<div class="no-results"><h2>No matches</h2><p>Try part of the name or clear the filters.</p>${action('reset-filters','Show all cards','turn','bevel')}</div>`}
-    ${paged?`<div class="result-bottom">${pageButtons}</div>`:''}`
+  const pager=paged?`<div class="list-pager">${action('back-list','Previous cards','left','bevel',false,f.start?'':'disabled')}<span>${count}</span>${action('more-list','Next cards','right','bevel',false,f.start+size<n?'':'disabled')}</div>`:`<strong>${count}</strong>`
+  const entries=n?rows.map(c=>entry(model,p,c,f.show)).join(''):
+    `<div class="no-results"><h2>No matches</h2><p>Try part of the name or clear the filters.</p>${action('reset-filters','Show all cards','turn','bevel')}</div>`
+  return {pager,entries,count,paged}
 }
 export function entry(model,p,c,show){
   const n=quantity(c,p)

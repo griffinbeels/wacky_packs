@@ -35,7 +35,9 @@ Set `CHROME_PATH` if Chrome is installed elsewhere. `ALBUM_SCREENSHOTS=private/s
 | Counts, puzzle grouping, sorting and totals | `src/model.js` |
 | Local profiles, backups and view links | `src/profile.js` |
 | Entry, navigation, quantities | `src/app.js` and `src/welcome.js` |
-| Binder pages and searchable list | `src/album.js` |
+| Binder pages and searchable list | `src/album.js` and `src/layout.js` |
+| Page turns | `src/turn.js` and `site/css/turn.css` |
+| Full puzzle previews | `collection/previews.json`, [picture sources](docs/puzzle-art.md) and `src/dialogs.js` |
 | Puzzle and value views | `src/collection.js` |
 | Card details and sale links | `src/card.js` and `src/evidence.js` |
 | Dialogs, light, gestures and settings | `src/dialogs.js`, `src/tilt.js`, `src/interactions.js` and `src/settings.js` |
@@ -48,7 +50,9 @@ Regenerate `site/binder.js`, `site/catalogue.js` and `site/evidence.js`. Keep th
 
 Use relative paths. Test from a project subfolder. The phone should fetch only the thumbnails in view and fetch a large picture on demand. Preserve the Chrome 65 JavaScript target. Provide fallbacks for newer browser APIs and CSS. Honor reduced motion. Check press states, keyboard and phone Back, light by touch, the 320-pixel layout and 200% text. Give frequent actions at least 44 CSS pixels of room.
 
-The name question only selects a starting album. Everything shipped is public. A link contains a display name and counts, never a password. Maintain the old backup and link readers when changing formats. Do not add accounts, analytics or a server unless the owner asks.
+Keep the surprise intact. Show just the name prompt and action, then the personal question and two answers for a matching name. The question only selects a starting album. Everything shipped is public. A link contains a display name and counts, never a password. Maintain the old backup and link readers when changing formats. Do not add accounts, analytics or a server unless the owner asks.
+
+On a desktop, check all four main views at 1280 × 720 and 1468 × 800. A page of results should fit without scrolling. Preserve vertical scrolling on phones and for larger text. Verify that both faces turn around the rings and that the correct cards open after the sheet lands. Opening a full puzzle picture must leave the saved pieces and prices untouched.
 
 ## Release
 

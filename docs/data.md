@@ -51,6 +51,14 @@ In `puzzles.json` each puzzle key names a board. Use `name`, `series`, `product`
 * If even the series is unclear, add the record under its photo ID in `unplaced.json` with a `name` and `note`. Leave its price unknown.
 * `album.json` also has `stickersWithPuzzles` for pictures on the backs of numbered stickers. Each issue has a `source`, color-to-title `names` and a `boards` array of nine printed numbers per color. A sticker counts once, even when it completes a picture.
 
+## Full puzzle previews
+
+A [finished picture](puzzle-art.md) can help a collector see what is missing. The album only loads it when someone chooses **Show full puzzle**. It has no quantity or price.
+
+Keep the original JPEG in `site/art/puzzles/` and credit its source in `previews.json`. Use the puzzle key for a vintage board. For a numbered sticker puzzle, join the series key and lowercase color with a hyphen. For example, `ans2-green` refers to the green puzzle from All-New Series 2.
+
+Each entry needs a `file` of `art/puzzles/<key>.jpg` and the original HTTPS page as `source`. Use an upright image you have permission to share. To omit a preview, leave out that entry. Check the folder before publishing. Only the files in the preview list get copied to a new album.
+
 ## Prices and checks
 
 Use [the price guide](market.md#updating-prices) to update `market.json`. A photo-specific price takes priority over the design price. A numbered regular sticker can fall back to a series estimate. A bonus cannot. A puzzle copy can have its own price. The first copy can use the position price, and extra copies can use a general estimate for that puzzle. Use an explicit `usd: null` with the reason to block a fallback. A complete picture substitutes for nine pieces only in the grouped estimate.

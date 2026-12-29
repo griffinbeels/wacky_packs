@@ -5,7 +5,7 @@ import {fileURLToPath,pathToFileURL} from 'node:url'
 
 const root = fileURLToPath(new URL('../site/',import.meta.url))
 const types = {'.js':'text/javascript','.html':'text/html','.css':'text/css','.json':'application/json',
-  '.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml','.ttf':'font/ttf','.woff2':'font/woff2'}
+  '.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml','.ttf':'font/ttf','.woff2':'font/woff2'}
 export function preview(port=0, prefix='/') {
   const server=createServer(async(req,res)=>{
     try {

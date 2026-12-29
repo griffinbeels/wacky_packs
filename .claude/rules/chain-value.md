@@ -20,6 +20,8 @@ A price follows the actual copy, the printed design or a related sale. The colle
 
 In a scratch copy of the data, give a sticker an explicit design ID and a regular comparison. Set its first photo quote to a different sale. Test that the photo owner gets the special value once. A new collector and all further copies should get the regular rate. The regression test named “Only a pictured copy” demonstrates this with known examples. When updating real prices review the dated evidence and any pinned snapshot expectations together.
 
+To check the value of a partial puzzle, open **Puzzles**, then **Show full puzzle** on Boozo. Go back. Kim still has seven positions and needs 3 and 6. The picture has no value or quantity. **Value** shows the same estimates, and **Puzzle prices** lists the four finished sets. The browser check saves and compares the counts and total across this visit.
+
 ## Failure catalogue
 
 - December 29, 2026. Release review found that the first photo’s rate went to a new collector as well. The test observed 75 cents in place of 225 cents. Separate design and photo prices now enter the model independently.

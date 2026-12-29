@@ -1,0 +1,23 @@
+/* A single temporary, non-interactive sheet rotates around the center of the rings. */
+.binder-view .desk{overflow:visible}
+.album:not(.fitted) .binder-view{overflow:hidden}
+.turn,.turn-shadow,.fold,.foil,.reflection,.turn .resting{position:absolute;top:0;bottom:0;left:0;pointer-events:none}
+.turn{right:0;z-index:1}
+.turn .resting{width:var(--sheet);margin:0}
+.turn-shadow{left:var(--axis);width:calc(var(--gap) + var(--sheet));transform-origin:left;background:linear-gradient(to right,#080c21e0,#080c2190 80%,#080c21b0);box-shadow:9px 6px 19px 9px #0b12378c}
+.fold{left:100%;transform-origin:left center;transform-style:preserve-3d}
+.fold.column-0{left:var(--axis)}
+.foil{right:-.45px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:linear-gradient(122deg,#d9e2e7,#bdc6c9 40%,#d0d8dc);border-top:1px solid #fff;border-bottom:1px solid #fff;padding:3px 0 14px;box-shadow:0 2px 1px #6a778e}
+.foil.reverse{transform:rotateY(180deg)}
+.column-0>.foil{left:var(--gap);padding-left:var(--pad)}
+.column-0>.foil.reverse{padding:3px var(--pad) 14px 0}
+.column-2>.foil{padding-right:var(--pad)}
+.column-2>.foil.reverse{padding:3px 0 14px var(--pad)}
+.foil .sockets{height:100%;grid-template-columns:100%;grid-template-rows:repeat(3,minmax(0,1fr))}
+.foil .pouch::before{display:none}
+.turn .print{font-weight:bold;text-align:center;line-height:1.2}
+.reflection{left:-75%;right:-75%;background:linear-gradient(112deg,#080f3969 9%,#19234435 30%,#e6efff14 40%,#ffffffa6 48%,#dae4f255 54%,#1c285d2b 73%,#21316663)}
+.paging .pocket{pointer-events:none}
+@media(max-width:640px){
+ .foil,.column-0>.foil.reverse,.column-2>.foil.reverse{padding-top:1px}
+}

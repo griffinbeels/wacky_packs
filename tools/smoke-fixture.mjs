@@ -19,9 +19,11 @@ async function mobile(){
   const page=await newPage(375,740)
   await page.goto(url)
   await layout(page,'phone-welcome')
+  assert.doesNotMatch(await page.innerText('#root'),/Kim|Griffin|select yes|choose yes|save|browser/i)
   await page.fill('#your-name','  a KIMberly  ')
   await page.click('.open-book')
   await layout(page,'phone-question')
+  assert.doesNotMatch(await page.innerText('#root'),/Kim|load|start a|empty|save|browser/i)
   await page.click(a('mom'))
   await ready(page,'#book')
   assert.equal(await page.innerText('.mast h1'),'Welcome Kim!')
@@ -136,18 +138,56 @@ async function mobile(){
   await page.close()
   console.log('Phone entry, touch, page memory, motion, zoom, sales, sharing and backup passed.')
 }
+async function checkPageTurn(page,action){
+  const positions=await page.evaluate(action=>{
+    document.querySelector('[data-act="'+action+'"]').click()
+    const book=document.querySelector('#book')
+    const sheet=book.querySelector('.turn')
+    if(!sheet)return []
+    const motions=sheet.getAnimations({subtree:true})
+    const center=el=>{const r=el.getBoundingClientRect();return r.left+r.width/2}
+    const axis=center(book.querySelector('.rings'))
+    const faces=Array.from(sheet.querySelectorAll('.number')).filter(n=>/^Page [23]$/.test(n.innerText))
+    // Track the printed numbers on both faces through the spine. The covers stay put.
+    const positions=[.2,.5,.8].map(progress=>{
+      for(const a of motions){a.pause();a.currentTime=a.effect.getTiming().duration*progress}
+      return faces.map(n=>Math.round(center(n)-axis))
+    })
+    for(const a of motions)a.finish()
+    return positions
+  },action)
+  assert.equal(positions.length,3,'A turning sheet must carry both printed faces')
+  const [right,edge,left]=action==='next'?positions:positions.reverse()
+  assert.equal(right.length,2)
+  for(const i of [0,1]){
+    assert(right[i]>0&&left[i]<0,'The page number must cross the rings')
+    assert(Math.abs(edge[i])<Math.min(right[i],-left[i]),'The middle of a turn must pass near the spine')
+  }
+  await page.waitForSelector('#book .turn',{state:'detached'})
+}
 async function desktop(){
   const page=await newPage(1440,900)
   await greet(page,'Kim')
   assert.equal(await page.locator('.pocket').count(),18)
   await layout(page,'wide-binder')
+  await checkPageTurn(page,'next')
+  await checkPageTurn(page,'prev')
+  for(const [width,height] of [[1468,800],[1280,720]]){
+    await page.setViewportSize({width,height})
+    for(const tab of ['catalogue','puzzles','value','binder']){
+      await page.click(a(tab))
+      await layout(page,width+'-'+tab)
+      assert(await page.evaluate(()=>document.documentElement.scrollHeight<=innerHeight),tab+' should fit at '+width)
+    }
+  }
+  await page.setViewportSize({width:1440,height:900})
   await page.keyboard.press('ArrowRight')
   assert.equal(await page.inputValue('#jump'),'2')
   await page.keyboard.press('ArrowLeft')
   await page.click(a('catalogue'))
   await ready(page,'.entry')
   await layout(page,'wide-catalogue')
-  assert.match(await page.innerText('#checklists summary'),/Original Series 2 complete/)
+  assert.match(await page.innerText('#checklists'),/Original Series 2 complete/)
   await page.fill('#query','kool aid')
   assert.match(await page.innerText('#results'),/Kook-Aid/)
   await page.fill('#query','')
@@ -185,6 +225,17 @@ async function desktop(){
   await ready(page,'.board-grid')
   await layout(page,'wide-puzzles')
   assert.equal(await page.locator('.board-grid .seal.done').count(),4)
+  const snapshot=()=>page.evaluate(()=>[document.querySelector('#quick').innerText,JSON.stringify(localStorage)])
+  const before=await snapshot()
+  assert(![...requests].some(r=>r.includes('/art/puzzles/')),'Only fetch an archive scan on request')
+  await page.click('[data-act=reveal][data-id=boozo]')
+  await ready(page,'.full-puzzle')
+  assert.match(await page.locator('.full-puzzle').getAttribute('src'),/boozo\.jpg$/)
+  await layout(page,'wide-full-puzzle')
+  await page.goBack()
+  await page.waitForSelector('.dialog',{state:'hidden'})
+  assert.deepEqual(await snapshot(),before)
+  assert.equal(await page.evaluate(()=>document.activeElement.dataset.id),'boozo')
   await page.click('[data-act=puzzle][data-id=worm]')
   await ready(page,'.assembly')
   await layout(page,'wide-worm')
@@ -195,6 +246,11 @@ async function desktop(){
   assert.equal(await page.locator(a('flip')).count(),0)
   await page.goBack()
   await ready(page,'.assembly')
+  await page.click('.assembly [data-id=worm-6]')
+  await ready(page,'.specimen')
+  await page.goBack()
+  await ready(page,'.assembly')
+  assert.equal(await page.evaluate(()=>document.activeElement.dataset.id),'worm-6')
   await page.click(a('expand-puzzle'))
   await ready(page,'#zoom-photo')
   assert.equal(await page.locator('#zoom-photo img').count(),9)
@@ -251,6 +307,9 @@ async function guests(){
   await page.click(a('profile'));await page.click(a('switch'))
   await page.fill('#your-name','Kim');await page.click('.open-book');await page.click(a('mom'))
   await layout(page,'small-binder')
+  await page.tap(a('next'))
+  assert.equal(await page.inputValue('#jump'),'1')
+  assert.equal(await page.locator('#book .turn').count(),0)
   for(const name of ['catalogue','puzzles','value']){
     await page.click(a(name));await layout(page,'small-'+name)
   }

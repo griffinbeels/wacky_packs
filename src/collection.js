@@ -17,7 +17,7 @@ export function picture(model,p,board,interactive=false){
   }).join('')}</span>`
 }
 function progress(s){
-  return `<span class="seal ${s.complete?'done':''}">${s.complete?icon('check',17)+' Complete':s.slots+' / 9'}</span>`
+  return `<span class="seal ${s.complete?'done':''}">${s.complete?icon('check',17)+'<span>Complete</span>':s.slots+' / 9'}</span>`
 }
 function amounts(s){
   return `<div class="amounts">
@@ -25,15 +25,24 @@ function amounts(s){
     <div><span>Full puzzle</span> <b>${dollars(s.whole)}</b></div>
   </div>`
 }
+function reveal(board){
+  return `<button type="button" data-act="reveal" data-id="${board.id}" class="bevel reveal"
+    aria-label="Show full puzzle for ${esc(board.name)}">${icon('eye')}<span>Show full puzzle</span></button>`
+}
+function needsPicture(s){
+  return s.board.preview&&(!s.complete||s.board.cards.some(c=>!c.copies.length))
+}
 function tile(model,p,s){
   const {board}=s
+  const set=model.series[board.series]
+  const series=esc(set.name).replace(/^Original /,'<span class="original">Original </span>')
   return `<article class="board-card">
     <button data-act="puzzle" data-id="${board.id}" class="board-link" aria-label="Open ${esc(board.name)}, ${s.slots} of 9">
       <span class="board-art">${picture(model,p,board)}</span>
       <span class="board-caption"><span class="board-name display">${esc(board.name)}</span>${progress(s)}</span>
-      <span class="series-year">${esc(model.series[board.series].name)} · ${model.series[board.series].year} ${icon('right',17)}</span>
+      <span class="series-year"><span>${series} · ${set.year}</span>${icon('right',17)}</span>
     </button>
-    ${amounts(s)}
+    ${needsPicture(s)?reveal(board):amounts(s)}
   </article>`
 }
 function modern(model,p){
@@ -43,8 +52,9 @@ function modern(model,p){
     const set=model.series[id]
     return `<section class="modern">
       <h2>${esc(set.name)} · ${set.year}</h2>
-      <p>These puzzle pieces are on sticker backs. We used the ${link(family.source,'printed numbers')} to place them. Each sticker counts once.</p>
-      <div class="number-puzzles">${model.modern.filter(b=>b.series===id).map(({color,name,members})=>{
+      <p>The ${link(family.source,'sticker numbers')} show where each back fits. Each sticker counts once.</p>
+      <div class="number-puzzles">${model.modern.filter(b=>b.series===id).map(board=>{
+        const {color,name,members}=board
         const filled=members.filter(c=>quantity(c,p)>0).length
         return `<div>
           <h3>${esc(name)}</h3><small>${esc(color)} puzzle · ${filled} of 9</small>
@@ -52,25 +62,37 @@ function modern(model,p){
             const n=quantity(c,p)
             return `<button data-act="card" data-id="${c.id}" aria-label="${esc(c.name+', #'+c.number+(n?', in binder':', missing'))}" class="${n?'got':''}">${n?icon('check',17):''}#${esc(c.number)}</button>`
           }).join('')}</div>
+          ${board.preview?reveal(board):''}
         </div>`
       }).join('')}</div>
     </section>`
   }).join('')
 }
-export function puzzles(model,p,s){
+// Keep the overview and its detail lists in the same place while switching groups.
+function sections(title,groups,current){
+  const items=groups.filter(Boolean)
+  const selected=items.some(([key])=>current===key)?current:items[0][0]
+  return `<div class="section-intro"><h2>${title}</h2>
+    ${items.length>1?`<div class="section-choices" role="group" aria-label="${esc(title)}">${items.map(([key,name])=>
+      action('section',name,null,'choice',true,'data-key="'+key+'" aria-pressed="'+(key===selected)+'"')).join('')}</div>`:''}
+    </div>
+    ${items.map(([key,,content])=>`<div class="chapter ${key}" data-section="${key}"${key===selected?'':' hidden'}>${content}</div>`).join('')}`
+}
+export function puzzles(model,p,s,current){
   const sorted=s.puzzles.slice().sort((a,b)=>Number(!!b.complete)-Number(!!a.complete)||b.slots-a.slots||Number(!!b.unplaced)-Number(!!a.unplaced))
   const known=sorted.filter(row=>row.slots || row.unplaced)
   const unseen=sorted.filter(row=>!row.slots&&!row.unplaced)
   const others=model.cards.filter(c=>c.kind==='unknown'&&quantity(c,p))
-  const grid=items=>`<div class="board-grid">${items.map(row=>tile(model,p,row)).join('')}</div>`
-  return `<div class="section-intro"><h2>Nine cards, one picture!</h2>
-    <p>Turn over nine checklists and line them up. Tap a puzzle to see the pieces, the gaps and the prices.</p></div>
-    ${known.length?grid(known):grid(sorted)}
-    ${others.length?`<aside class="mystery"><h3>Where do these go?</h3><p>Both sides would help place these blue pieces.</p>
+  const grid=items=>`<div class="board-grid" data-columns="${Math.min(5,Math.max(2,Math.ceil(items.length/2)))}">${items.map(row=>tile(model,p,row)).join('')}</div>`
+  const first=known.length?known:sorted
+  return sections('Nine cards, one picture!',[
+    ['vintage',(known.length?'In binder':'Vintage')+' ('+first.length+')',grid(first)],
+    known.length&&unseen.length&&['remaining','Other vintage ('+unseen.length+')',grid(unseen)],
+    model.modern.length&&['backs','Sticker backs ('+model.modern.length+')',modern(model,p)],
+    others.length&&['unplaced','Unplaced ('+others.length+')',`<aside class="mystery"><h3>Where do these go?</h3><p>Both sides would help place these blue pieces.</p>
       ${others.map(c=>`<button data-act="card" data-id="${c.id}">${thumb(c.copies[0].photo)}<span>${esc(c.name)} ${icon('right',16)}</span></button>`).join('')}
-    </aside>`:''}
-    ${known.length&&unseen.length?`<details class="absent-boards"><summary>Other vintage puzzles (${unseen.length})</summary>${grid(unseen)}</details>`:''}
-    ${modern(model,p)}`
+    </aside>`]
+  ],current)
 }
 export function boardRoom(model,p,board){
   const s=boardStatus(model,board,p)
@@ -81,7 +103,7 @@ export function boardRoom(model,p,board){
   return `<div class="joined">
     <section class="assembly">
       ${picture(model,p,board,true)}
-      <div class="assembly-actions">${action('assemble','Put it together','puzzle','bevel')}
+      <div class="assembly-actions">${needsPicture(s)?reveal(board):action('assemble','Put it together','puzzle','bevel')}
         ${action('expand-puzzle','Zoom in','zoom','bevel',false)}</div>
       <p>Tap a square to see that piece.</p>
     </section>
@@ -114,15 +136,31 @@ export function boardRoom(model,p,board){
 function auctionNotes(model){
   const sales=model.album.auctionNotes
   if(!sales?.length)return ''
-  return `<details class="auction"><summary>What did other collections sell for?</summary>
+  return `<section class="auction"><h3>What did other collections sell for?</h3>
     <p>Each group had different cards and wear. These auction results give context. They stay out of this binder’s estimate.</p>
     ${sales.map(a=>`<div class="lot"><b>${dollars(Math.round(a.usd*100))}</b> ${esc(a.note)}<br>${link(a.url,a.venue+' · '+date(a.date))}</div>`).join('')}
-    </details>`
+    </section>`
 }
 
-export function value(model,p,s){
+function priceTables(rows,headings,rowHtml){
+  const split=rows.length>5?Math.ceil(rows.length/2):rows.length
+  const groups=[rows.slice(0,split),rows.slice(split)].filter(group=>group.length)
+  const header=headings.map(name=>`<span>${name}</span>`).join('')
+  return `<div class="price-tables">${groups.map(group=>`<div class="price-table">
+    <div class="price-head">${header}</div>
+    ${group.map(rowHtml).join('')}
+  </div>`).join('')}</div>`
+}
+
+function seriesTotals(rows){
+  return priceTables(rows,['Series','Priced','Singles'],row=>
+    `<button data-act="filter" data-show="owned" data-series="${row.id}">
+      <span>${esc(row.name)}</span><span>${row.priced} / ${row.n}</span><span>${dollars(row.priced?row.cost:null)} ${icon('right',16)}</span></button>`)
+}
+
+export function value(model,p,s,current){
   if(!s.n)return empty(model,p)
-  const sections=Object.values(s.bySeries).sort((a,b)=>b.cost-a.cost)
+  const series=Object.values(s.bySeries).sort((a,b)=>b.cost-a.cost)
   const high=filterCards(model,p,{order:'high',show:'owned'}).filter(c=>cents(quoteFor(model,c,0,p))!=null).slice(0,4)
   const complete=s.puzzles.filter(row=>row.complete&&row.whole!=null)
   const direct=s.priced-s.proxy
@@ -131,42 +169,41 @@ export function value(model,p,s){
     s.proxy?s.proxy+(s.proxy===1?' uses':' use')+' similar sales ('+dollars(s.proxyCost)+').':'',
     s.older?s.older+(s.older===1?' relies':' rely')+' on sales before '+model.market.asOf.slice(0,4)+'.':''
   ].filter(Boolean)
-  return `<div class="section-intro"><h2>What’s in this binder?</h2>
-    <p>${plural(s.stickers,'sticker')} and ${plural(s.n-s.stickers,'puzzle card')}. Prices in US dollars, checked ${date(model.market.asOf)}.</p>
+  const overview=`<div class="value-columns">
+    <div>
+      <div class="totals">
+        <section><h3>Sold one by one</h3><strong>${s.priced?dollars(s.cost):'—'}</strong><p>${s.priced} of ${plural(s.n,'card')} priced</p></section>
+        ${complete.length?`<section><h3>With whole puzzles</h3><strong>${dollars(s.grouped)}</strong><p>${plural(complete.reduce((n,row)=>n+row.complete,0),'complete set')} counted together</p></section>`:''}
+      </div>
+      <p class="composition">${plural(s.stickers,'sticker')} and ${plural(s.n-s.stickers,'puzzle card')}. Prices in US dollars, checked ${date(model.market.asOf)}.</p>
+      ${lines.length?`<p class="explain">${lines.join(' ')}</p>`:''}
+      ${s.unpriced.length?action('filter','See '+plural(s.n-s.priced,'unpriced card'),'search','textlink',true,'data-show="unknown"'):''}
     </div>
-    <div class="value-columns">
-      <div>
-        <div class="totals">
-          <section><h3>Sold one by one</h3><strong>${s.priced?dollars(s.cost):'—'}</strong><p>${s.priced} of ${plural(s.n,'card')} priced</p></section>
-          ${complete.length?`<section><h3>With whole puzzles</h3><strong>${dollars(s.grouped)}</strong><p>${plural(complete.reduce((n,row)=>n+row.complete,0),'complete set')} counted together</p></section>`:''}
-        </div>
-        <p class="explain">${lines.join(' ')}</p>
-        ${s.unpriced.length?action('filter','See '+plural(s.n-s.priced,'unpriced card'),'search','textlink',true,'data-show="unknown"'):''}
-        <p class="caution">One offer for this binder may be lower. Most prices come from one Wacky Mall seller. Wear, writing and backs can change the price.</p>
-        ${auctionNotes(model)}
-        <details class="method"><summary>How the estimate works</summary>
-          <p>We use the middle price of the recorded sales. Two middle prices get averaged. Open a card for the dates and sources. The prices stay fixed until the next review.</p>
-          <p>We count each card once. The sticker side and checklist side can both have a photo. An extra copy adds another price. No price means we leave that card out.</p>
-          <p>These photos cannot tell us an exact grade. Prices leave out shipping, fees and taxes.</p>
-          ${p.owner?'<p>The photographed copies come first. Lowering the count removes the last copy first. Additional puzzle pieces use the usual rate for that position.</p>':''}
-        </details>
-        ${complete.length?`<section class="compare-sets"><h2>Puzzle prices</h2>
-          <p>The second estimate replaces each set of nine with one whole-puzzle price. Extra pieces still count on their own.</p>
-          <div class="price-table">
-            <div class="price-head"><span>Picture</span><span>9 singles</span><span>Full set</span></div>
-            ${complete.map(row=>`<button data-act="puzzle" data-id="${row.board.id}"><span>${esc(row.board.name)}</span><span>${dollars(row.singles)}</span><span>${dollars(row.whole)} ${icon('right',16)}</span></button>`).join('')}
-          </div></section>`:''}
-      </div>
-      <div>
-        ${high.length?`<h3>Highest single prices</h3><div class="top-cards">${high.map(c=>`<button data-act="card" data-id="${c.id}">
-          ${c.copies.length?thumb(c.copies[0].photo):icon('list',42)}<span>${esc(c.name)}</span><b>${dollars(cents(quoteFor(model,c,0,p)))}</b>
-        </button>`).join('')}</div>${action('filter','See all by price','sort','textlink',true,'data-show="owned" data-order="high"')}`:''}
-        <h3 class="series-header">Totals by series</h3>
-        <div class="price-table series-table">
-          <div class="price-head"><span>Series</span><span>Priced</span><span>Singles</span></div>
-          ${sections.map(row=>`<button data-act="filter" data-show="owned" data-series="${row.id}">
-          <span>${esc(row.name)}</span><span>${row.priced} / ${row.n}</span><span>${dollars(row.priced?row.cost:null)} ${icon('right',16)}</span></button>`).join('')}
-        </div>
-      </div>
-    </div>`
+    <div>
+      ${high.length?`<h3>Highest single prices</h3><div class="top-cards">${high.map(c=>`<button data-act="card" data-id="${c.id}">
+        ${c.copies.length?thumb(c.copies[0].photo):icon('list',42)}<span>${esc(c.name)}</span><b>${dollars(cents(quoteFor(model,c,0,p)))}</b>
+      </button>`).join('')}</div>${action('filter','See all by price','sort','textlink',true,'data-show="owned" data-order="high"')}`:''}
+      <p class="caution">One offer for this binder may be lower. Most prices come from one Wacky Mall seller. Wear, writing and backs can change the price.</p>
+    </div>
+  </div>`
+  const compare=`<section class="compare-sets">
+    <p>The second estimate replaces each set of nine with one whole-puzzle price. Extra pieces still count on their own.</p>
+    ${priceTables(complete,['Picture','9 singles','Full set'],row=>
+      `<button data-act="puzzle" data-id="${row.board.id}"><span>${esc(row.board.name)}</span><span>${dollars(row.singles)}</span><span>${dollars(row.whole)} ${icon('right',16)}</span></button>`)}
+    </section>`
+  const method=`<div class="value-columns">
+    <section><h3>How the estimate works</h3>
+      <p>We use the middle price of the recorded sales. Two middle prices get averaged. Open a card for the dates and sources. The prices stay fixed until the next review.</p>
+      <p>We count each card once, even if both sides have a photo. An extra copy adds another price. We leave unpriced cards out of the total.</p>
+      <p>Photos cannot tell us an exact grade. Prices leave out shipping, fees and taxes.</p>
+      ${p.owner?'<p>The photographed copies come first. Lowering the count removes the last copy first. Additional puzzle pieces use the usual rate for that position.</p>':''}
+    </section>
+    ${auctionNotes(model)}
+  </div>`
+  return sections('What’s in this binder?',[
+    ['summary','Overview',overview],
+    ['series-totals','By series',seriesTotals(series)],
+    complete.length&&['puzzle-prices','Puzzle prices',compare],
+    ['guide','Price guide',method]
+  ],current)
 }

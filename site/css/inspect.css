@@ -67,13 +67,18 @@
 .zoom-dialog{height:100%;width:1120px}
 .zoom-dialog .body{height:100%;overflow:hidden;scrollbar-gutter:auto}
 .magnify{height:100%;display:flex;flex-direction:column}
-.magnify-tools{padding:5px 8px 7px;justify-content:center;flex:none}
+.magnify-tools{padding:5px 8px 7px;justify-content:center;flex:none;flex-wrap:wrap}
+.magnify-tools>*{flex:none;white-space:nowrap}
 .magnify-tools button+button{margin-left:6px}
-#zoom-label{width:59px;margin-left:9px;font-size:.9rem;font-weight:bold;color:var(--navy)}
+#zoom-label{min-width:59px;margin-left:9px;font-size:.9rem;font-weight:bold;color:var(--navy)}
 .pan{overflow:auto;overscroll-behavior:contain;cursor:grab;min-height:0;flex:1;display:flex;padding:10px}
 .pan:active{cursor:grabbing}
 #zoom-photo{flex:none;margin:auto;box-shadow:2px 3px 10px #0008;user-select:none}
 #zoom-photo img{pointer-events:none}
+.full-puzzle{display:block;width:100%;height:auto}
+.magnify-tools a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;font-size:.9rem;margin-left:10px}
+.magnify-tools a svg{margin-left:3px}
+@media(max-width:420px){.magnify-tools a{margin-left:7px;font-size:.81rem}.magnify-tools a svg{display:none}.magnify-tools{padding-left:2px;padding-right:2px}#zoom-label{margin-left:4px;min-width:46px;font-size:.83rem}}
 @media(min-width:791px){
  .inspector,.joined{background:linear-gradient(90deg,#142663 50%,transparent 50%);min-height:calc(100vh - 104px)}
  .stage,.assembly{min-height:calc(100vh - 105px);padding-bottom:15px}

@@ -19,7 +19,7 @@ export function indexAlbum(data) {
     })
   }
   const boards=Object.keys(data.boards).map(id=>({
-    id,...data.boards[id],cards:posNames.slice(1).map((_,i)=>byId.get(id+'-'+(i+1))),
+    id,...data.boards[id],preview:data.previews?.[id],cards:posNames.slice(1).map((_,i)=>byId.get(id+'-'+(i+1))),
     list:byId.get(id+'-list')
   }))
   const modern=[]
@@ -28,7 +28,8 @@ export function indexAlbum(data) {
     const titles=data.cards.filter(c=>c.series===id)
     for(const color of Object.keys(family.boards)){
       const members=family.boards[color].map(n=>titles.find(c=>c.number===String(n)))
-      modern.push({series:id,color,name:family.names?.[color]||color,members})
+      const key=id+'-'+color.toLowerCase()
+      modern.push({id:key,preview:data.previews?.[key],series:id,color,name:family.names?.[color]||color,members})
     }
   }
   return {...data,byId,byPhoto,boards,modern}
