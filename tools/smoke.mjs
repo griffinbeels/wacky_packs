@@ -2,17 +2,10 @@
 import {chromium} from 'playwright-core'
 import {strict as assert} from 'node:assert'
 import {existsSync,mkdirSync} from 'node:fs'
+import {findChrome} from './browser.mjs'
 import {preview} from './serve.mjs'
 
-const binaries=[
-  process.env.CHROME_PATH,
-  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
-  '/Applications/Chromium.app/Contents/MacOS/Chromium',
-  '/usr/bin/google-chrome','/usr/bin/chromium','/usr/bin/chromium-browser',
-  process.env.PROGRAMFILES+'\\Google\\Chrome\\Application\\chrome.exe',
-  chromium.executablePath()
-]
-const executablePath=binaries.find(p=>p&&existsSync(p))
+const executablePath=findChrome(chromium)
 assert(executablePath,'Install Chrome or set CHROME_PATH to a Chromium browser.')
 const errors=[],requests=new Set()
 const snap=process.env.ALBUM_SCREENSHOTS
