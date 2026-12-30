@@ -1,16 +1,16 @@
 import {build} from 'esbuild'
 import {fileURLToPath} from 'node:url'
 import {statSync} from 'node:fs'
+import {reviewPublicFiles} from './public-files.mjs'
 import {join} from 'node:path'
-import './photos/check.mjs'
 import {assemble,readCollection,writeCatalogue} from './catalogue.mjs'
 
 const root=fileURLToPath(new URL('..',import.meta.url))
 const site=join(root,'site')
-const {data,references}=assemble(readCollection(root))
-for(const {file} of Object.values(data.previews)){
-  if(!statSync(join(site,file)).size)throw Error('Empty puzzle preview '+file)
-}
+const source=readCollection(root)
+reviewPublicFiles(root,source,{building:true})
+await import('./photos/check.mjs')
+const {data,references}=assemble(source)
 const images=data.pages.flatMap(page=>page.photos).filter(Boolean)
 await build({entryPoints:[join(root,'src/app.js')],bundle:true,minify:true,legalComments:'none',
   outfile:join(site,'binder.js'),target:['chrome65','safari15','firefox67'],format:'iife'})

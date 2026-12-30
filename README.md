@@ -1,25 +1,88 @@
 # Kim’s Wacky Packages sticker album
 
-[Open the album](https://griffinbeels.github.io/wacky_packs/) · [See Kim’s binder](https://griffinbeels.github.io/wacky_packs/#album) · [Make a separate album](docs/new-album.md)
+Kim started collecting when she was four. Flip through her **324 cards** in binder order, turn over a puzzle piece to find its checklist, and see the whole Boozo picture even with two pieces missing.
 
-Kim started collecting when she was four. These 41 photographs keep her binder in page order, right down to the last loose cards. Turn a page, look at the print up close and see which pieces form a picture.
+**[Explore Kim’s binder](https://griffinbeels.github.io/wacky_packs/#album)** · [Start your own](https://griffinbeels.github.io/wacky_packs/) · [Use your photos](#make-your-own-album) · [Agent guide](AGENTS.md)
 
-## Open a binder
+## Watch the tour
 
-* [Open the album](https://griffinbeels.github.io/wacky_packs/) to start. The site remembers your name on this device.
-* **Friends** can use the view link above. To fill your own binder, search the catalogue and tap **+**. Tap the number between the buttons to enter a count.
-* **Share** makes a view-only link with the name and counts. Send a new link after making changes. The person button lets you save a backup, open a backup or switch collectors. Download a backup before you clear the browser or move to another phone.
+https://github.com/user-attachments/assets/5b00cd28-6718-4721-b90e-0f1a95d7855c
 
-There are no accounts or server database. The name question chooses a starting collection. Anyone can see the published photos and starting counts. Edits stay in the browser that made them. A shared link cannot edit the sender’s copy.
+<details>
+<summary>Read the 69-second tour</summary>
 
-## What’s in the pictures?
+| Time | What happens |
+| --- | --- |
+| 0:00 | Flip through the album in the order Kim kept her cards. |
+| 0:07 | Open Choke Wagon, a rare early printing from 1973. Drag to change the light and zoom in on the dog. Five sales put the median price at $70. |
+| 0:19 | Check the sticker lists. Kim has all 33 designs in Original Series 2. Sort by year or price. Search for **Kool Aid** to see two versions of Kook-Aid. |
+| 0:29 | Add a copy with **+**. The count rises to 325 and the estimate goes up by $3.25. Tap **−** to undo it. |
+| 0:34 | Put Wormy Packages together. Flip a piece to see its checklist. Boozo is missing two pieces. **Show full puzzle** reveals the picture and keeps the count at seven. |
+| 0:46 | Compare estimates for 317 cards by series and by puzzle. Seven cards still need prices. Big Baddy’s nine cards add up to $9.95. The estimate for the full set is $14.97. |
+| 0:55 | Save a backup. Share a view-only link and open it on a phone. |
+| 1:03 | Start a fresh binder. Tap **+** in the Catalogue to add your first card. The browser saves the count on that device. |
+
+</details>
+
+## Make your own album
+
+**Just keeping count?** [Open the album](https://griffinbeels.github.io/wacky_packs/), enter a name and tap **+** in **Catalogue**. Your changes stay in that browser. Use the person button to download a backup before you switch devices.
+
+**Have photos of your own binder?** Make a separate project. You can open it offline or share it as a website. You need Node.js 22.12 or newer to create the files. No account, database or API key is needed to use the album.
+
+### Give this to a coding agent
+
+Replace **Alex Lee** with a display name. Start with one page. Read the [privacy checklist](SECURITY.md) and check your agent’s settings before giving it the originals.
+
+```text
+Help me build a Wacky Packages binder for Alex Lee.
+Start at https://github.com/griffinbeels/wacky_packs
+Read AGENTS.md and run node tools/doctor.mjs --json.
+If this is the sample, create a separate album and work there.
+If this is my existing album, keep its IDs.
+Follow docs/new-album.md. Keep photos in originals/ in page order.
+Show me the first page and flag uncertain matches.
+Count each physical card once, even if both sides appear.
+Keep originals, backups and notes private. Build and test locally.
+Wait for my approval before publishing.
+```
+
+### Make the project yourself
+
+[Download the source ZIP](https://github.com/griffinbeels/wacky_packs/archive/refs/heads/main.zip) and extract it, or clone this repository. From the extracted project folder, replace **Alex Lee** with the name you want on the album. Let the command create `family-album` for you.
+
+```sh
+node tools/new-album.mjs ../family-album "Alex Lee"
+cd ../family-album
+node tools/doctor.mjs
+```
+
+Open `site/index.html` in that new folder. The project keeps the checklists, puzzle references and price history. It leaves out Kim’s card photos and counts. Put your own photos in `originals/`. Keep backups and notes in `private/`.
+
+[Follow the full photo guide](docs/photos.md) or [publish your project](CONTRIBUTING.md#publishing). The greeting and the starting collection are visible to everyone with the files. See [what is public](SECURITY.md) before sharing.
+
+## Run the example
+
+Open `site/index.html` offline with the rest of `site/` beside it, or run `npm start` in the source folder and open the local address. Neither needs a package install. The static HTML, CSS and JavaScript load larger images and sale records on demand.
+
+For edits, run `npm ci` and `npm run check:core`. Use `npm run check` for the full checks with Chrome or Chromium. The [contributor guide](CONTRIBUTING.md) maps [where to edit](CONTRIBUTING.md#where-to-edit), how to test and how to publish.
+
+## Using the binder
+
+* Swipe through pages. Tap a card to zoom, rotate, move the light or flip to a verified back. On supported phones, tap the phone symbol for tilt. Drag works without a motion sensor.
+* Search by title, product or year. Sort by year or price. Tap the number between **−** and **+** to enter a count. Open **Sticker checklists** to see your progress.
+* In **Puzzles**, choose **Show full puzzle** for a [picture of the finished puzzle](docs/puzzle-art.md). You can zoom in and go back without changing your cards.
+* In **Value**, compare selling pieces and whole sets. **By series** breaks down the total. Open a card to see its sale dates and prices.
+* **Share** makes a view-only link with a name and counts. Owner links follow the published collection. Send a new link after changing your own counts. Use the person button to download a backup before switching phones or clearing your browser. Changes stay in that browser.
+
+## Inside Kim’s collection
 
 The photos show **324 physical cards**. The album matches 44 front and back pairs across 368 visible pockets. It counts 212 stickers and 112 puzzle pieces or checklists. That includes 57 extra copies under the same entries. The [sticker guide](docs/reference.md) covers all 396 sticker designs in the 12 issues represented here. All 33 designs from Original Series 2 appear in the photos.
 
-* In **Binder**, swipe or use the arrows to turn a page. Tap a card to zoom, rotate, move the light or flip to a verified back. On supported phones, tap the phone symbol to turn on tilt. Drag works without a motion sensor.
-* In **Catalogue**, search by title, product or year. Each desktop page has as many whole rows as the window can fit. Open **Sticker checklists** to see your progress. Sort by year or price, see missing titles and look up the sources behind an edition or rarity. A year gives the first known release of the issue. Some copies need a clearer view of the back.
-* In **Puzzles**, choose **Show full puzzle** for a [picture of the finished puzzle](docs/puzzle-art.md). You can zoom in and go back without changing your cards. Tap a puzzle to see each position, the story and the prices. Four pictures fit together. **Wormy Packages** even has two different checklists in the same picture. **Boozo** lacks the top-right and middle-right pieces. Two pieces in that group belong to **Hookey**.
-* In **Value**, choose **Puzzle prices** to compare selling the pieces and whole sets. **By series** breaks down the total. Open an individual card to check its sale dates and prices.
+Four pictures fit together. **Wormy Packages** even has two different checklists in the same picture. **Boozo** lacks the top-right and middle-right pieces. Two pieces in that group belong to **Hookey**. A year gives the first known release of the issue. Some copies need a clearer view of the back.
+
+<details>
+<summary>See the puzzle prices, estimate and seven cards that need more evidence</summary>
 
 | Complete picture | Nine individual cards | Sold as one set |
 | --- | ---: | ---: |
@@ -38,23 +101,10 @@ Seven cards stay outside the estimate. Pocket numbers run from left to right, st
 | 14 · 6 and 21 · 3, 5 | Check the backs of two blue pieces and a possible second Big Baddy corner. |
 | 39 · 4 | Look for a separate sale of loose Easy Burn B3. The comparison was sealed. |
 
-## Run or update the site
+</details>
 
-Open `site/index.html` from a downloaded copy for offline use. Keep the rest of `site/` alongside it. External references and sharing need a connection. For an HTTP preview or to edit, use Node 22.12 or later and Chrome.
+## License and credits
 
-```sh
-npm ci
-npm start
-```
+The [MIT license](LICENSE) covers **original software code only**. It excludes card photos, scans, artwork, names, trademarks, collection records, prices, written content and the video. Fonts and third-party software keep their own licenses. See the [scope notice](site/LICENSE.txt) and [artwork credits](docs/artwork.md).
 
-Open the local address printed by the server. Follow the [agent guide](AGENTS.md), [photo guide](docs/photos.md), [collection format](docs/data.md) and [price update instructions](docs/market.md#updating-prices). The website uses static HTML, CSS and JavaScript. It loads larger images and sale records on demand. It has no runtime service or API key.
-
-For someone else’s collection, start in an empty, separate folder. Give your agent [the starter guide](docs/new-album.md) and your own pictures.
-
-```sh
-npm run new-album -- ../family-album "Alex"
-```
-
-For a release, run `npm run check`. Review and commit the sources, card crops and generated site together. From a clean `main` with `origin` pointing to your repository, run `node tools/publish.mjs --dry-run` to preview the Git trees. `npm run deploy` checks again and pushes the source to `main` and just the website to `gh-pages`. Git must include `git subtree`. Select the root of `gh-pages` in [GitHub Pages settings](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site). Verify the public address with `ALBUM_URL=https://your-host.example/album/ npm run smoke`.
-
-This is an independent fan album. Topps made Wacky Packages. See [artwork and credits](docs/artwork.md) for the logo, lettering and original worm.
+Topps made Wacky Packages. This is an independent fan album.

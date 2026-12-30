@@ -6,13 +6,17 @@
   "type": "module",
   "engines": {"node": ">=22.12"},
   "scripts": {
+    "doctor": "node tools/doctor.mjs",
     "deploy": "npm run check && node tools/publish.mjs",
+    "deploy:site": "npm run check && node tools/publish.mjs --site-only",
     "new-album": "node tools/new-album.mjs",
     "build": "node tools/build.mjs",
     "start": "node tools/serve.mjs",
     "test": "node --test tests/*.test.mjs tools/photos/geometry.test.mjs",
     "smoke": "node tools/smoke.mjs",
-    "check": "node tools/reference/check.mjs --complete && node tools/market/check.mjs && npm run build && npm test && npm run smoke"
+    "check:public": "node tools/check-public.mjs",
+    "check:core": "node tools/reference/check.mjs --complete && node tools/market/check.mjs && npm run build && npm test",
+    "check": "npm run check:core && npm run smoke"
   },
   "devDependencies": {"esbuild": "0.28.2", "playwright-core": "1.66.1"}
 }
