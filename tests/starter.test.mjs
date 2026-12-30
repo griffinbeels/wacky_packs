@@ -60,7 +60,7 @@ test('A new project starts empty, opens offline and can be copied again', t => {
     const total = summarize(model, person)
     assert.deepEqual([total.n, total.cost, total.complete], [0, 0, 0])
   }
-  for (const path of ['.git', '.tasks', 'node_modules', 'tests/album.test.mjs', 'tools/smoke-fixture.mjs']) {
+  for (const path of ['.git', '.tasks', 'node_modules', 'tests/album.test.mjs', 'tools/smoke-fixture.mjs', 'docs/wacky-packages-tour.mp4']) {
     assert(!existsSync(join(draft, path)), path + ' leaked into the project')
   }
   for (const dir of ['originals', 'private']) assert.deepEqual(readdirSync(join(draft, dir)), [])

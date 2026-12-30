@@ -74,11 +74,12 @@ test('Git ignores personal files and the public check catches a previously track
   assert.equal(init.status, 0, init.stderr)
   copyFileSync(new URL('../.gitignore', import.meta.url), join(root, '.gitignore'))
   const backup = 'wacky-binder-2026-12-29.json'
-  for (const path of [backup, 'private/notes.txt', 'originals/one.jpg', 'page01.HEIC', 'scan.JPEG', 'screen.MOV', 'tour.mp4', 'test.webm', 'loop.gif',
+  for (const path of [backup, 'private/notes.txt', 'originals/one.jpg', 'page01.HEIC', 'scan.JPEG', 'screen.MOV', 'tour.mp4',
+    'docs/rough-cut.mp4', 'private/wacky-packages-tour.mp4', 'test.webm', 'loop.gif',
     'cover.PNG', 'family.zip', '.env.local', '.npmrc', 'client.pem', 'credentials.json', '.codex/auth.json']) {
     assert.equal(git('check-ignore', '--quiet', '--', path).status, 0, path)
   }
-  for (const path of ['site/photos/7001-2.webp', 'site/photos/t/7001-2.webp', 'site/art/puzzles/green.jpg']) {
+  for (const path of ['docs/wacky-packages-tour.mp4', 'site/photos/7001-2.webp', 'site/photos/t/7001-2.webp', 'site/art/puzzles/green.jpg']) {
     assert.equal(git('check-ignore', '--quiet', '--', path).status, 1, path)
   }
   writeFileSync(join(root, backup), '{}')

@@ -48,6 +48,12 @@ Read [AGENTS.md](AGENTS.md) for the rules that keep saved albums working. A data
 3. Run the checks for your change and inspect the result. Test desktop and phone layouts after visible changes. When changing page size, check the breakpoints in `src/app.js`, measurements in `src/layout.js` and the corresponding CSS together. Watch a turn in both directions. Verify that the landed card opens.
 4. Follow the [privacy checklist](SECURITY.md). Stage only reviewed paths. Review `git status --short`, `git diff --cached --stat` and `git diff --cached`. Include updated generated files. Describe what changed, how you tested it and any gaps. Use a made-up collector and sample data for reports.
 
+## Update the sample tour
+
+The sample README has a GitHub video player, an MP4 download and a timed text version. Record only reviewed public screens in a fresh browser profile. Keep the captions above the album so the player controls leave them visible when paused. Check the recording and its metadata for personal details. Keep raw takes in `private/`.
+
+For a new cut, replace `docs/wacky-packages-tour.mp4`, update the video attachment and text in the sample README, then test both links signed out on a phone and desktop. The player and the download should show the same cut. The website and new albums do not need the recording.
+
 ## Publishing
 
 Keep [the MIT license](LICENSE) with the original code and [the scope notice](site/LICENSE.txt) with the site. Check [the artwork credits](docs/artwork.md) and obtain permission for materials you share. The software license excludes photos, scans, graphics, text, data and third-party materials.

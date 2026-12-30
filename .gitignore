@@ -32,7 +32,7 @@ service-account*.json
 .codex/config.toml
 *.log
 
-# Family records, camera originals and exports. Only reviewed site art belongs in Git.
+# Family records, camera originals and exports. Keep only reviewed public media.
 private/
 originals/
 wacky-binder-*.json
@@ -49,6 +49,7 @@ wacky-binder-*.json
 *.[mM][pP]4
 *.[wW][eE][bB][mM]
 *.[gG][iI][fF]
+!/docs/wacky-packages-tour.mp4
 !/site/art/icon.webp
 !/site/art/worm.webp
 !/site/art/wacky-packages.png

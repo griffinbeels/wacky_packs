@@ -6,7 +6,9 @@ Kim started collecting when she was four. Flip through her **324 cards** in bind
 
 ## Watch the tour
 
-https://github.com/user-attachments/assets/5b00cd28-6718-4721-b90e-0f1a95d7855c
+https://github.com/user-attachments/assets/bbc5cfff-58dc-4d6a-8141-c053ef628258
+
+[Download the tour as an MP4 (9.2 MB)](https://github.com/griffinbeels/wacky_packs/raw/refs/heads/main/docs/wacky-packages-tour.mp4)
 
 <details>
 <summary>Read the 69-second tour</summary>
