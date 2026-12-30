@@ -7,7 +7,7 @@ This is a static sticker album. It opens offline from `site/index.html`. The bro
 1. From the project root use Node.js 22.12 or later. Run `node tools/doctor.mjs --json` before installing anything. It reports the album, counts, tools, errors and next steps. Missing optional tools do not mean a broken collection.
 2. **sample** includes the photographed example and its regression tests. For a different family, run `node tools/new-album.mjs ../family-album "Alex Lee"` with their preferred display name. The parent must exist and the new folder must not. Change into that folder. The generator leaves this checkout alone.
 3. **portable** is already a separate project. Work here when it belongs to the collector. Only create another folder if this is a handout for a different person. An empty binder has zero cards and can still list hundreds of designs.
-4. Check existing changes and preserve other work. Keep originals in `originals/` and proofs, notes and backups in `private/`. Never commit them or paste credentials into files, commands or chat. A name picks a binder. It offers no privacy. Treat every record and picture you distribute as public.
+4. Check existing changes and preserve other work. Keep originals in `originals/` and proofs, notes and backups in `private/`. Never commit them or paste credentials into files, commands or chat. A name picks a binder. It offers no privacy. Treat every record and picture you distribute as public. The [MIT license](LICENSE) covers original code only. Keep the [scope notice](site/LICENSE.txt) with the site.
 
 ## Pick the smallest useful check
 

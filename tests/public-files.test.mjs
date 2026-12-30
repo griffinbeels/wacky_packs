@@ -74,7 +74,7 @@ test('Git ignores personal files and the public check catches a previously track
   assert.equal(init.status, 0, init.stderr)
   copyFileSync(new URL('../.gitignore', import.meta.url), join(root, '.gitignore'))
   const backup = 'wacky-binder-2026-12-29.json'
-  for (const path of [backup, 'private/notes.txt', 'originals/one.jpg', 'page01.HEIC', 'scan.JPEG',
+  for (const path of [backup, 'private/notes.txt', 'originals/one.jpg', 'page01.HEIC', 'scan.JPEG', 'screen.MOV', 'tour.mp4', 'test.webm', 'loop.gif',
     'cover.PNG', 'family.zip', '.env.local', '.npmrc', 'client.pem', 'credentials.json', '.codex/auth.json']) {
     assert.equal(git('check-ignore', '--quiet', '--', path).status, 0, path)
   }

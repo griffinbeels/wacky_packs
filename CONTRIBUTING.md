@@ -50,6 +50,8 @@ Read [AGENTS.md](AGENTS.md) for the rules that keep saved albums working. A data
 
 ## Publishing
 
+Keep [the MIT license](LICENSE) with the original code and [the scope notice](site/LICENSE.txt) with the site. Check [the artwork credits](docs/artwork.md) and obtain permission for materials you share. The software license excludes photos, scans, graphics, text, data and third-party materials.
+
 Run `npm run check`, review the results and run `npm run check:public` on the folder you intend to publish. For a static host, upload only the contents of `site/`, including its subfolders. Keep the source project for future edits. A public site reveals the greeting, pictures, starting inventory, prices and public notes. Get the collector’s permission first.
 
 ### GitHub Pages
@@ -59,7 +61,7 @@ Use your own empty GitHub repository. Sign in using your usual Git client. No cr
 ```sh
 git init -b main
 npm run check
-git add -- .gitignore AGENTS.md CLAUDE.md CONTRIBUTING.md README.md SECURITY.md package.json package-lock.json collection docs site src tests tools
+git add -- .gitignore AGENTS.md CLAUDE.md CONTRIBUTING.md LICENSE README.md SECURITY.md package.json package-lock.json collection docs site src tests tools
 git status --short
 git diff --cached --stat
 git diff --cached

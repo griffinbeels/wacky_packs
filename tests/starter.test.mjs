@@ -65,6 +65,12 @@ test('A new project starts empty, opens offline and can be copied again', t => {
   }
   for (const dir of ['originals', 'private']) assert.deepEqual(readdirSync(join(draft, dir)), [])
   assert.match(read(join(draft, 'README.md')), /Give this to your coding agent/)
+  const license = read(join(root, 'LICENSE')).trim()
+  assert.match(license, /original software code only/)
+  assert.equal(read(join(draft, 'LICENSE')).trim(), license)
+  const notice = read(join(draft, 'site/LICENSE.txt'))
+  assert(notice.trimEnd().endsWith(license))
+  assert.match(notice, /only to the original software code/)
   const setup = run(draft, 'tools/doctor.mjs', '--json')
   assert.equal(setup.status, 0, setup.stderr)
   const report = JSON.parse(setup.stdout)

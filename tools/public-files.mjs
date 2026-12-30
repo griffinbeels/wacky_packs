@@ -5,7 +5,7 @@ import { join } from 'node:path'
 import { spawnSync } from 'node:child_process'
 
 export const siteTemplate = [
-  '.nojekyll', 'index.html', 'fonts/OFL.txt',
+  '.nojekyll', 'index.html', 'LICENSE.txt', 'fonts/OFL.txt',
   'art/doodles.svg', 'art/icon.webp', 'art/wacky-packages.png', 'art/worm.webp',
   'css/font.css', 'css/base.css', 'css/album.css', 'css/catalogue.css',
   'css/collection.css', 'css/desktop.css', 'css/inspect.css', 'css/turn.css'

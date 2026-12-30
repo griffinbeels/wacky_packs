@@ -1,27 +1,51 @@
 # Kim’s Wacky Packages sticker album
 
-[Open the album](https://griffinbeels.github.io/wacky_packs/) · [See Kim’s binder](https://griffinbeels.github.io/wacky_packs/#album) · [Make your own](#make-your-own-album) · [Agent guide](AGENTS.md)
+Kim started collecting when she was four. Flip through her **324 cards** in binder order, turn over a puzzle piece to find its checklist, and see the whole Boozo picture even with two pieces missing.
 
-<a href="https://griffinbeels.github.io/wacky_packs/#album"><img src="site/photos/t/6148-1.webp" width="88" alt="Choke Wagon"> <img src="site/photos/t/6148-2.webp" width="88" alt="Kook-Aid"> <img src="site/photos/t/6148-3.webp" width="88" alt="Dopey Whip"></a>
+**[Explore Kim’s binder](https://griffinbeels.github.io/wacky_packs/#album)** · [Start your own](https://griffinbeels.github.io/wacky_packs/) · [Use your photos](#make-your-own-album) · [Agent guide](AGENTS.md)
 
-Kim started collecting when she was four. These 41 photographs keep her binder in page order, right down to the last loose cards. Turn a page, inspect a sticker and see which pieces form a picture.
+## Watch the tour
 
-| I want to… | Start here |
+https://github.com/user-attachments/assets/5b00cd28-6718-4721-b90e-0f1a95d7855c
+
+<details>
+<summary>Read the 69-second tour</summary>
+
+| Time | What happens |
 | --- | --- |
-| Keep my own counts on a phone | [Open the album](https://griffinbeels.github.io/wacky_packs/), enter a name and tap **+** in Catalogue. |
-| Make a website with my own photos | [Create a separate album](docs/new-album.md). It starts with zero cards. |
-| Ask a coding agent to help | Copy the [agent request](#give-this-to-a-coding-agent) below. |
-| Work on the app | Read [the contributor guide](CONTRIBUTING.md) and [privacy checklist](SECURITY.md). |
+| 0:00 | Flip through the album in the order Kim kept her cards. |
+| 0:07 | Open Choke Wagon, a rare early printing from 1973. Drag to change the light and zoom in on the dog. Five sales put the median price at $70. |
+| 0:19 | Check the sticker lists. Kim has all 33 designs in Original Series 2. Sort by year or price. Search for **Kool Aid** to see two versions of Kook-Aid. |
+| 0:29 | Add a copy with **+**. The count rises to 325 and the estimate goes up by $3.25. Tap **−** to undo it. |
+| 0:34 | Put Wormy Packages together. Flip a piece to see its checklist. Boozo is missing two pieces. **Show full puzzle** reveals the picture and keeps the count at seven. |
+| 0:46 | Compare estimates for 317 cards by series and by puzzle. Seven cards still need prices. Big Baddy’s nine cards add up to $9.95. The estimate for the full set is $14.97. |
+| 0:55 | Save a backup. Share a view-only link and open it on a phone. |
+| 1:03 | Start a fresh binder. Tap **+** in the Catalogue to add your first card. The browser saves the count on that device. |
+
+</details>
 
 ## Make your own album
 
-You need Node.js 22.12 or newer to create the files. Anyone can open the finished album in a browser. There is no account, database or API key to set up.
+**Just keeping count?** [Open the album](https://griffinbeels.github.io/wacky_packs/), enter a name and tap **+** in **Catalogue**. Your changes stay in that browser. Use the person button to download a backup before you switch devices.
+
+**Have photos of your own binder?** Make a separate project. You can open it offline or share it as a website. You need Node.js 22.12 or newer to create the files. No account, database or API key is needed to use the album.
 
 ### Give this to a coding agent
 
-Replace **Alex Lee** with a display name. Give the agent access to the photos you want it to use. Check [how to keep them private](SECURITY.md) first.
+Replace **Alex Lee** with a display name. Start with one page. Read the [privacy checklist](SECURITY.md) and check your agent’s settings before giving it the originals.
 
-> Help me build a Wacky Packages binder for “Alex Lee” using https://github.com/griffinbeels/wacky_packs. Read AGENTS.md and run `node tools/doctor.mjs --json`. If this is the sample, create a separate album beside it and work in the new folder. If you already have my project, keep its IDs. Put my photos in originals/ in page order. Follow docs/new-album.md. Show me the first page and any uncertain matches. Count each physical card once. Keep my originals and notes private. Build and test locally. Wait for my approval before publishing.
+```text
+Help me build a Wacky Packages binder for Alex Lee.
+Start at https://github.com/griffinbeels/wacky_packs
+Read AGENTS.md and run node tools/doctor.mjs --json.
+If this is the sample, create a separate album and work there.
+If this is my existing album, keep its IDs.
+Follow docs/new-album.md. Keep photos in originals/ in page order.
+Show me the first page and flag uncertain matches.
+Count each physical card once, even if both sides appear.
+Keep originals, backups and notes private. Build and test locally.
+Wait for my approval before publishing.
+```
 
 ### Make the project yourself
 
@@ -41,7 +65,7 @@ Open `site/index.html` in that new folder. The project keeps the checklists, puz
 
 Open `site/index.html` offline with the rest of `site/` beside it, or run `npm start` in the source folder and open the local address. Neither needs a package install. The static HTML, CSS and JavaScript load larger images and sale records on demand.
 
-For edits, run `npm ci` and `npm run check:core`. Use `npm run check` for the full checks with Chrome or Chromium. See [where to edit](CONTRIBUTING.md#where-to-edit).
+For edits, run `npm ci` and `npm run check:core`. Use `npm run check` for the full checks with Chrome or Chromium. The [contributor guide](CONTRIBUTING.md) maps [where to edit](CONTRIBUTING.md#where-to-edit), how to test and how to publish.
 
 ## Using the binder
 
@@ -79,6 +103,8 @@ Seven cards stay outside the estimate. Pocket numbers run from left to right, st
 
 </details>
 
-## Credits
+## License and credits
 
-This is an independent fan album. Topps made Wacky Packages. See [artwork and credits](docs/artwork.md) for the logo, lettering and original worm.
+The [MIT license](LICENSE) covers **original software code only**. It excludes card photos, scans, artwork, names, trademarks, collection records, prices, written content and the video. Fonts and third-party software keep their own licenses. See the [scope notice](site/LICENSE.txt) and [artwork credits](docs/artwork.md).
+
+Topps made Wacky Packages. This is an independent fan album.

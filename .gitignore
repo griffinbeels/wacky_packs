@@ -45,6 +45,10 @@ wacky-binder-*.json
 *.[tT][iI][fF][fF]
 *.[dD][nN][gG]
 *.zip
+*.[mM][oO][vV]
+*.[mM][pP]4
+*.[wW][eE][bB][mM]
+*.[gG][iI][fF]
 !/site/art/icon.webp
 !/site/art/worm.webp
 !/site/art/wacky-packages.png

@@ -1,5 +1,7 @@
 # Album art
 
+The [MIT license](../LICENSE) covers the original software code only. See [the scope notice](../site/LICENSE.txt). Photos, illustrations, marks, video, collection records and price research are outside that grant.
+
 [The first wrapper logo](https://commons.wikimedia.org/wiki/File:Wacky_packages_logo.png) is a Topps mark. The archive credits the original wrappers. This independent fan album has no connection with Topps. The card photographs belong to the photographer. The artwork on the cards belongs to its creators and rights holders. No example card or mark is part of a software license.
 
 [Finished puzzle pictures](puzzle-art.md) come from two collector archives. Each picture links to its source in the zoom view.

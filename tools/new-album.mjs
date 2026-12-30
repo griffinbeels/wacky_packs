@@ -18,7 +18,7 @@ function publicFiles() {
   // Never copy the whole site, tools, docs or checkout. A local copy can contain
   // originals, proof sheets, production settings or an installed photo library.
   return [
-    '.gitignore', 'package-lock.json', 'AGENTS.md', 'CLAUDE.md', 'CONTRIBUTING.md', 'SECURITY.md',
+    '.gitignore', 'LICENSE', 'package-lock.json', 'AGENTS.md', 'CLAUDE.md', 'CONTRIBUTING.md', 'SECURITY.md',
     ...siteTemplate.map(name => 'site/' + name), 'site/binder.js',
     'docs/photos.md', 'docs/updating-prices.md',
     'docs/new-album.md', 'docs/data.md', 'docs/artwork.md', 'docs/puzzle-art.md', 'docs/glossary.md',
@@ -87,6 +87,7 @@ function create(target, owner) {
     'Use Node.js 22.12 or newer. Run `npm start` to preview. Install the editing tools with `npm ci`.',
     'For photo imports also run `npm ci --prefix tools/photos`. Run `npm run check` with Chrome installed.', '',
     'A browser saves counts on that device. Download a backup before changing devices.',
+    'The [MIT license](LICENSE) covers original code only. See [what it covers](site/LICENSE.txt) and [artwork credits](docs/artwork.md).', '',
     'This folder has no Git history or remote. See [publishing options](CONTRIBUTING.md#publishing) and [privacy](SECURITY.md) before sharing.', ''
   ].join('\n'))
   console.log('Created ' + destination + '\nOpen ' + join(destination, 'site/index.html'))
